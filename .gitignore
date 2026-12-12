@@ -1,0 +1,27 @@
+# Local operating context and evidence
+/AGENTS.local.md
+/.codex/
+/local/
+/private/
+/evidence/
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.har
+*.log
+*.mobileprovision
+.DS_Store
+.idea/
+.vscode/
+__pycache__/
+*.py[cod]
+node_modules/
+coverage/
+playwright-report/
+test-results/
+.tmp/
+*.tsbuildinfo
+# Package output stays reproducible until a distribution decision changes this.
+/dist/

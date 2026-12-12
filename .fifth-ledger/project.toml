@@ -1,0 +1,57 @@
+schema = "fifth-ledger.project.v1"
+status = "proposed"
+profile_path = ".fifth-ledger/project.toml"
+visibility = "tracked-public"
+last_verified = "2026-12-12"
+verification_scope = "Routing and placement of contributor-safe files only. Repository visibility, ownership, runtime, publication and release require independent evidence."
+
+routed_paths = [
+  "AGENTS.md",
+  "README.md",
+  "CONTRIBUTING.md",
+  "SECURITY.md",
+  "docs/README.md",
+  "docs/decisions.md",
+  "docs/handoff.md",
+  "docs/product.md",
+  "docs/architecture.md",
+  "docs/pets.md",
+  "docs/privacy.md",
+  "docs/validation.md",
+  "docs/distribution.md",
+  "docs/roadmap.md",
+  "hacs.json",
+  "scripts/check.py",
+  "tests/test_check.py",
+  ".github/workflows/foundation.yml",
+]
+
+evidence_expectations = [
+  "Apply the source map in docs/README.md and the observation tiers in docs/validation.md.",
+  "Identify the exact revision, client, host and artifact for each material claim.",
+]
+surfaces = [
+  "Dashboard launcher and Assist presentation",
+  "Local pet files, storage and configuration",
+  "Documentation, installer metadata, artifacts and catalogue listings",
+]
+protected_invariants = [
+  "Respect the signed-in Home Assistant user and explicit send boundary.",
+  "Separate private evidence from distributable sources.",
+  "Separate local validation, live trials and public promotion.",
+]
+
+[authority]
+project_owner_state = "unavailable"
+project_owner = "unavailable"
+owner_resolution_authority = "An explicit human designation for Floaty recorded in docs/decisions.md."
+profile_acceptance_authority_state = "unavailable"
+profile_acceptance_authority = "unavailable"
+profile_acceptance_resolution_authority = "An explicit Floaty maintainer decision identifying the profile approver."
+
+[lifecycle]
+proposal_decision = "See docs/decisions.md. This proposed router cannot confer acceptance."
+implementation = "See docs/handoff.md for the next bounded work order."
+validation = "See docs/validation.md for independent evidence requirements."
+installation_marketplace = "See docs/distribution.md for client and catalogue gates."
+publication_release = "Separate human decisions govern public visibility and release."
