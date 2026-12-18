@@ -153,4 +153,3 @@ lakeside.innerHTML = `
       <g fill="#ffe68c"><circle cx="714" cy="285" r="2"/><circle cx="671" cy="322" r="3"/><circle cx="748" cy="261" r="3"/></g>
     </svg>
   </div>`;
-
