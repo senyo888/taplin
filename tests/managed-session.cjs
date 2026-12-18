@@ -72,6 +72,7 @@ async function exercise(browser){
       : r.abort());
     await managedClient(page,[],()=>saved);
     const pet=page.locator('button.pet'),dialog=page.getByRole('dialog',{name:'Text Assist'});
+    const ember=page.getByRole('button',{name:'Open text Assist with Ember',exact:true});
     const draft=dialog.getByRole('textbox');
     async function open(path='/rooms/hall',admin=false){
       await page.goto(origin+path);
@@ -81,7 +82,7 @@ async function exercise(browser){
         lab.view.index=0;
         lab.root.lovelace={urlPath:'rooms',editMode:false,current_view:0,config:{views:[{path:'hall'}]}};
       },{id,admin});
-      await connect(page);await pet.waitFor();
+      await connect(page);await ember.waitFor();
       assert.equal(await pet.count(),1);
     }
     async function apply(rules){
@@ -146,6 +147,10 @@ async function exercise(browser){
       await dialog.getByRole('button',{name:'Close',exact:true}).click();
     }
     await apply('resident='+rule);
+    // Finish the restored grant on Hall before navigating. The empty button
+    // mounts before image decoding, which WebKit cancels on document unload.
+    await ember.waitFor();
+    assert.equal(await pet.locator('canvas').count(),1);
 
     // The numbered shortcut points to Hall. Enabling Study for a
     // different resident cannot give that resident control of this chat.
@@ -164,7 +169,6 @@ async function exercise(browser){
     for (const flag of ['taplin','tapling']){
       saved=documentFor('float=/rooms/hall:sprout&'+individual,saved.revision+1);
       await open('/rooms/hall?'+flag+'=1',true);
-      await page.getByRole('button',{name:'Open text Assist with Ember'}).waitFor();
       await apply(individual);
       assert.equal(await pet.count(),0,'removed trial opt-in still active');
       assert.equal(await page.locator('.beacon').count(),0);
