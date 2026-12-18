@@ -202,6 +202,20 @@ async function exercise(browser,width,height,colorScheme,reduced) {
       await see('Sidebar entry removed');await check([create,save,publish,remove]);
       await load();
       await review();await see('Add Taplin to the sidebar?');
+      // A hidden tab may time out before its editor sees visibilitychange.
+      await page.evaluate(()=>{test.wait='get_panels';});
+      await createNow();await page.waitForFunction(()=>test.release);
+      await page.evaluate(()=>{
+        Object.defineProperty(document,'hidden',{configurable:true,value:true});
+        test.expire();test.wait='';
+        delete document.hidden;
+      });
+      await see('Could not verify setup');
+      await click('Check again');await see('Add Taplin to the sidebar?');
+      await page.evaluate(()=>test.release());
+      await check([]);
+      await load();
+      await review();await see('Add Taplin to the sidebar?');
       await page.evaluate(()=>{test.wait='get_panels';});
       await createNow();await page.waitForFunction(()=>test.release);
       await page.evaluate(()=>{test.expire();test.wait='';});

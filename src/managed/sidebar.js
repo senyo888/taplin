@@ -220,8 +220,11 @@ function sidebarEditor(container, lifetime, active, getHass) {
       } finally { writing = false; }
     };
     const stop = conflict => {
-      if (!current()) return;
+      // A backgrounded editor cannot authorise new work, but its deadline
+      // must still cancel an unanswered read and release the connection.
+      if (signal.aborted || job !== controller) return;
       controller.abort();
+      if (lifetime.aborted || !host.isConnected) return;
       if (writing) {
         page('Setup still pending','Home Assistant has not replied to a change. Reload Home Assistant and check the sidebar before retrying.');
         return;

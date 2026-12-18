@@ -64,6 +64,21 @@ function configureManagedOverlays() {
   }
   function install(session,item) {
     const policy = item.revision && parseSettings(item.text);
+    // A revocation can leave no new launcher to invalidate the old draft.
+    // Check every paused overlay against this verified document, including
+    // views that the resident has left. Cards have their own policy.
+    checkChatSession(session);
+    for (const [key, entry] of pausedChats) {
+      if (!entry.overlay) continue;
+      const {route, picker, filter} = entry.overlay;
+      const tag = residentTag(route,session.id);
+      const grant = policy && (session.admin
+        ? policy.group.has(route) || policy.admins.get(route)?.has(tag) || policy.links.includes(route)
+        : policy.residents.get(route)?.get(tag));
+      if (!grant || (!session.admin && (picker !== grant.picker || filter !== grant.allow?.policy))) {
+        forgetChat(key);
+      }
+    }
     const assignment = policy && managedAssignment(item.text,policy,session);
     if (policy?.sidebar && !binding?.sidebar) {
       try { registerSpeechPaw(); } catch { /* Keep native icons available. */ }

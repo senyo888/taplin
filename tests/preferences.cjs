@@ -501,7 +501,61 @@ async function failures(browser) {
   console.log('PASS rollback, device isolation, stale reads, invalid records and denied storage');
 }
 
+// Delay delivery of the first tab's commit event while a second tab opens
+// the new generation, saves its own pet and moves it. Both tabs use real IDB.
+async function latePlacement(browser) {
+  for (const remove of [false,true]) {
+    const first = await fixture(browser);
+    await first.choose();await first.sample();await first.remember.check();await first.done(first.use);
+    await first.choose();
+    if (!remove) await first.sample();
+    await first.page.evaluate(()=>{
+      const original=IDBDatabase.prototype.transaction;
+      IDBDatabase.prototype.transaction=function(...args){
+        const tx=original.apply(this,args);
+        if(tx.mode==='readwrite'){
+          IDBDatabase.prototype.transaction=original;
+          const prop=Object.getOwnPropertyDescriptor(IDBTransaction.prototype,'oncomplete');
+          Object.defineProperty(tx,'oncomplete',{set(fn){
+            prop.set.call(this, event=>{window.deliver=()=>fn.call(tx,event);});
+          }});
+        }
+        return tx;
+      };
+    });
+    await (remove ? first.forget : first.use).click();
+    await first.page.waitForFunction(()=>!!window.deliver);
+    const second=await first.page.context().newPage(), url=first.page.url();
+    second.setDefaultTimeout(3500);
+    await second.route('**/*',r=>r.request().url()===url ? r.continue() : r.abort());
+    await second.goto(url);
+    await second.click('#pets');
+    const picker=second.getByRole('dialog',{name:'Choose a pet'});
+    if (remove) {
+      // The first delete committed, leaving the old position for cleanup.
+      await picker.getByRole('button',{name:'Forget and reset'}).click();
+      await picker.waitFor({state:'detached'});
+      await second.click('#pets');
+    }
+    await picker.locator('.sample').click();
+    if (remove) await picker.getByRole('checkbox',{name:'Remember pet and position'}).check();
+    await picker.locator('.apply').click();
+    await picker.waitFor({state:'detached'});
+    await second.locator('button.pet').press('ArrowLeft');
+    const positions=()=>second.evaluate(()=>Object.entries(localStorage));
+    const newer=await positions();
+    assert.equal(newer.length,1);
+    assert.ok(JSON.parse(newer[0][1]).position);
+    await first.page.evaluate(()=>window.deliver());
+    await first.picker.waitFor({state:'detached'});
+    assert.deepEqual(await positions(),newer,'late completion changed newer position');
+    await second.close();await first.close();
+  }
+  console.log('PASS delayed save and Forget preserve the newer position');
+}
+
 matrix(exercise, async browser => {
+  await latePlacement(browser);
   await links(browser);
   await failures(browser);
 }).catch(error => { console.error(error); process.exitCode = 1; });

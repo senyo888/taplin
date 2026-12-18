@@ -308,10 +308,20 @@ async function isolation(browser) {
     assert.equal(await input.inputValue(),'');
     await input.fill('Different connection');
     await pause();
-    await page.evaluate(()=>hostTest.identity('one',true,{...hostTest.connection}));
+    await page.evaluate(()=>{
+      hostTest.reconnected={...hostTest.connection};
+      hostTest.identity('one',true,hostTest.reconnected);
+    });
     await open();
     assert.equal(await input.inputValue(),'');
-    await action('Close').tap();
+    await input.fill('Role changed in the app');
+    await page.evaluate(()=>{
+      const app=document.createElement('home-assistant');
+      app.hass={connected:true,connection:hostTest.reconnected,user:{id:'one',is_admin:false}};
+      document.body.append(app);
+    });
+    await dialog.waitFor({state:'detached',timeout:1500});
+    assert.equal(await pet.count(),0);
     assert.equal(await page.evaluate(()=>hostTest.runs.length),2);
     assert.deepEqual(errors,[]);
     console.log('PASS dashboard and provider isolation, missing pageshow, changed role and connection');

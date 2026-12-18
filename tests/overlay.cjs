@@ -119,6 +119,21 @@ async function exercise(browser, width, height, colorScheme, reduced) {
     assert.equal(await pet.count(), 1);
   };
   await same();
+  // A link-only trial must recheck permissions on a persisted-page return.
+  await page.evaluate(()=>window.dispatchEvent(new PageTransitionEvent('pagehide',{persisted:true})));
+  await noPet();
+  await page.evaluate(()=>{
+    lab.root.hass.user.is_admin=false;
+    window.dispatchEvent(new PageTransitionEvent('pageshow',{persisted:true}));
+  });
+  await page.clock.fastForward(300);
+  await noPet();
+  await page.evaluate(()=>{lab.root.hass.user.is_admin=true;});
+  await page.clock.fastForward(300);
+  await pet.waitFor({timeout:2000});
+  await same();
+  assert.equal(await paw.count(),1);
+  assert.deepEqual(await page.evaluate(()=>lab.runs),[]);
   assert.deepEqual(await pet.evaluate(b => {
     const box = b.getBoundingClientRect(), host = b.getRootNode().host.getBoundingClientRect();
     return [Math.round(host.right - box.right), Math.round(host.bottom - box.bottom)];

@@ -72,7 +72,7 @@ The [managed ZIP](#offline-managed-setup-trial) reads shared rules separately. I
 
 The shared resource contains the pet, path and a pseudonymous SHA-256 label derived from the path and user ID. People with access to user IDs can match labels. The label is neither a secret nor an access token. Do not publish resource URLs or use display rules as access control. Same-origin scripts can read stored preferences, whose existing keys include the raw user ID. Separate Home Assistant logins avoid accidental preference carryover. Use different browser profiles where stronger local separation is needed.
 
-The overlay drops an unconfirmed preview if the renderer is replaced, hidden or moved away from its authorised view. A new binding can restore only the confirmed choices for its own scope. A structured Assist denial displays a local explanation and discards the follow-up identifier. Raw exception details stay out of the conversation.
+The overlay drops an unconfirmed preview if the renderer is replaced, hidden or moved away from its authorised view. A new binding can restore only the confirmed choices for its own scope. A structured Assist denial clears the current messages, draft and follow-up identifier. A refreshed picker also clears them if the selected assistant no longer matches. A temporary connection failure alone does not prove revocation. The managed launcher checks paused overlay drafts against each verified settings update, even when the pet has been removed. Changes made and reversed between checks can go unobserved. Raw exception details stay out of the conversation.
 
 ## Dashboard adoption
 

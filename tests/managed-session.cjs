@@ -131,6 +131,21 @@ async function exercise(browser){
     await apply('resident='+rule);
     await pet.click();assert.equal(await draft.inputValue(),'');
     assert.equal(await page.evaluate(()=>lab.runs.length),0);
+    await dialog.getByRole('button',{name:'Close',exact:true}).click();
+    const allowed='resident='+rule+':only-'+hash('tapling:assistant:v1:'+
+      JSON.stringify(['built','conversation.home_assistant','Local']));
+    for (const revoked of ['resident='+rule+':only-'+'b'.repeat(64),'']) {
+      await apply(allowed);
+      await pet.click();await draft.fill('Restricted draft');
+      await dialog.getByRole('button',{name:'Dismiss text Assist'}).tap();
+      await dialog.waitFor({state:'detached'});
+      await apply(revoked);
+      await apply(allowed);
+      await pet.click();
+      assert.equal(await draft.inputValue(),'','a revoked grant revived a draft');
+      await dialog.getByRole('button',{name:'Close',exact:true}).click();
+    }
+    await apply('resident='+rule);
 
     // The numbered shortcut points to Hall. Enabling Study for a
     // different resident cannot give that resident control of this chat.

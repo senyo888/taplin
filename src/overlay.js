@@ -482,7 +482,16 @@ function configureOverlays() {
   const links = params.get('overlay')?.split(',') ?? [];
   if (!floating.size && !residents.size && !administrators.size) {
     floatingStatus = 'This module has no configured floating views.';
-    if (links.includes(location.pathname)) startOverlay(location.pathname, undefined, undefined, true);
+    const route = location.pathname;
+    if (links.includes(route)) {
+      const start = () => startOverlay(route, undefined, undefined, true);
+      let trial = start();
+      window.addEventListener('pageshow', event => {
+        if (!event.persisted) return;
+        trial?.stop();
+        trial = start();
+      });
+    }
     return;
   }
 

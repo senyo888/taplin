@@ -10,7 +10,11 @@ function assistantFilter(access) {
   if (typeof access !== 'string' || !/^only-[a-f0-9]{64}(?:\.[a-f0-9]{64}){0,15}$/.test(access)) return;
   const tags = access.slice(5).split('.');
   const permitted = new Set(tags);
-  if (permitted.size === tags.length) return choice => permitted.has(assistantTag(choice));
+  if (permitted.size === tags.length) {
+    const filter = choice => permitted.has(assistantTag(choice));
+    filter.policy = tags.sort().join('.');
+    return filter;
+  }
 }
 
 function setupLooks(params) {

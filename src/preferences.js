@@ -271,6 +271,24 @@ class PetPreferences {
     signal.throwIfAborted();
   }
 
+  // A second tab can commit a newer pet before our completion event arrives.
+  // Only update synchronous storage during a read transaction that still
+  // sees our generation. A competing IDB writer must wait for that read.
+  async #publishPosition(signal, token, publish) {
+    let published = false;
+    await withStore(signal, false, store => {
+      const current = store.get(this.#key);
+      current.onsuccess = () => {
+        if (signal.aborted || (token ? current.result?.token !== token : current.result !== undefined)) return;
+        try {
+          publish();
+          published = true;
+        } catch { /* Storage may be disabled or full. */ }
+      };
+    });
+    if (!published) throw new Error('Position unavailable');
+  }
+
   async save(pet, position, signal, keepPosition, movement) {
     const token = Array.from(crypto.getRandomValues(new Uint8Array(16)),
       n => n.toString(16).padStart(2, '0')).join('');
@@ -300,7 +318,9 @@ class PetPreferences {
     this.position = position;
     this.problem = '';
     try {
-      localStorage.setItem(this.#placement, JSON.stringify({ token, position }));
+      await this.#publishPosition(signal, token, () => {
+        localStorage.setItem(this.#placement, JSON.stringify({ token, position }));
+      });
     } catch {
       this.problem = 'Pet saved. New moves will only last for this session.';
     }
@@ -316,7 +336,7 @@ class PetPreferences {
     this.problem = '';
     if (this.#session) return;
     try {
-      localStorage.removeItem(this.#placement);
+      await this.#publishPosition(signal, undefined, () => localStorage.removeItem(this.#placement));
     } catch {
       this.problem = 'Pet removed. Allow browser storage to clear the last position.';
     }

@@ -480,6 +480,7 @@ function showConversation(parent, anchor, adapter, { pipeline, signal, opened, t
   const limit = find('#limit');
   const events = new AbortController();
   const options = { signal: events.signal };
+  adapter.watchSession?.(events.signal);
   const viewport = window.visualViewport;
   let layoutWidth = innerWidth, layoutHeight = innerHeight;
   let keyboardFrame;
@@ -655,7 +656,7 @@ function showConversation(parent, anchor, adapter, { pipeline, signal, opened, t
   }
 
   function pickerActions(ready = false) {
-    back.hidden = !selection.choice;
+    back.hidden = !ready || !selection.choice;
     forget.hidden = !ready || typeof saved !== 'string';
     find('.actions').hidden = back.hidden && forget.hidden;
     const scope = saved === undefined ? 'Storage unavailable. This choice lasts until you close Text Assist.' :
@@ -710,6 +711,7 @@ function showConversation(parent, anchor, adapter, { pipeline, signal, opened, t
     function failed(error) {
       lookup = undefined;
       if (checking) showPicker();
+      if (error?.name === 'AssistDeniedError') revokeChat();
       pickerActions(true);
       if (!forget.hidden) {
         savedLabel.hidden = false;
@@ -724,6 +726,10 @@ function showConversation(parent, anchor, adapter, { pipeline, signal, opened, t
     try {
       const list = await adapter.listAssistants(current.signal);
       if (current.signal.aborted) return;
+      if (selection.choice && !list.some(item => assistantRecord(item) === assistantRecord(selection.choice))) {
+        revokeChat();
+        reason = 'Your previous assistant is no longer available. Choose again.';
+      }
       if (!list.length) {
         chat?.clear();
         return failed();
@@ -764,7 +770,6 @@ function showConversation(parent, anchor, adapter, { pipeline, signal, opened, t
       reviewChoice();
       menu.focus({ preventScroll: true });
     } catch (error) {
-      if (error?.name === 'AssistDeniedError') chat?.clear();
       if (!current.signal.aborted) failed(error);
     } finally {
       clearTimeout(timeout);
@@ -1022,6 +1027,14 @@ function showConversation(parent, anchor, adapter, { pipeline, signal, opened, t
     motion?.play('rest', 'rest');
   }
 
+  function revokeChat() {
+    clearChat();
+    // Without a picker, keep the bound target so the next Send cannot
+    // silently follow a preferred-pipeline change after a refusal.
+    if (choose) selection = {};
+    update();
+  }
+
   function newChat() {
     if (pending || !picker.hidden) return;
     clearChat();
@@ -1099,7 +1112,12 @@ function showConversation(parent, anchor, adapter, { pipeline, signal, opened, t
             status.textContent = 'Local assistant unavailable or changed. Nothing sent. Close this chat and check the dashboard assistant.';
             resumeEditing();
           } else if (error?.name === 'AssistDeniedError') {
-            interrupt('Access denied. Check assistant permissions.');
+            endRun();
+            revokeChat();
+            const reason = 'Access denied. Check assistant permissions and the result before trying again.';
+            if (choose) return loadAssistants(false, reason);
+            status.textContent = reason;
+            resumeEditing();
           } else interrupt(error?.name === 'NetworkError' ? 'Disconnected.' : 'Assist failed.');
         }
       }

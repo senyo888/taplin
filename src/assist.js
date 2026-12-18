@@ -51,6 +51,14 @@ function checkChatSession(context) {
   }
 }
 
+// A stale view must only discard conversations owned by its outgoing login.
+function forgetSessionChats(context) {
+  for (const [key, entry] of pausedChats) {
+    if (entry.connection === context.connection && entry.id === context.id &&
+        entry.admin === context.admin && entry.owner === context.owner) forgetChat(key);
+  }
+}
+
 // A WebView can suspend timers or put the entire page into the back-forward cache.
 window.addEventListener('pagehide', () => { leavingPage = true; checkChatSession(); }, true);
 window.addEventListener('storage', event => {
@@ -59,14 +67,14 @@ window.addEventListener('storage', event => {
   }
 });
 
-function rememberChat(key, { id, admin, owner, connection }, policy, data) {
+function rememberChat(key, { id, admin, owner, connection }, policy, data, overlay) {
   forgetChat(key);
   if (leavingPage || connection.connected === false) return;
   // Limit the number of recently visited views, even on a busy tablet.
   if (pausedChats.size >= 3) forgetChat(pausedChats.keys().next().value);
   const drop = () => forgetChat(key);
   const timer = setTimeout(drop, pauseDuration);
-  pausedChats.set(key, { id, admin, owner, connection, policy, data, drop, timer,
+  pausedChats.set(key, { id, admin, owner, connection, policy, data, overlay, drop, timer,
     until: Date.now() + pauseDuration, deadline: performance.now() + pauseDuration });
   connection.addEventListener?.('disconnected', drop);
 }
@@ -80,7 +88,8 @@ function assistAdapter({ pipeline, conversation, picker, placement }, scope, ses
     pipeline === 'preferred' ? item.preferred : item.id === pipeline);
   let chatAddress;
   const key = JSON.stringify(scope);
-  const policy = JSON.stringify([surface, placement, pipeline, picker, conversation]);
+  const policy = JSON.stringify([surface, placement, pipeline, picker, conversation, allow?.policy]);
+  const overlay = surface === 'overlay' ? {route:scope[2]+scope[3],picker,filter:allow?.policy} : undefined;
   checkChatSession(context);
   if (pausedChats.get(key)?.policy !== policy) forgetChat(key);
   const chat = conversation === 'full' ? {
@@ -95,7 +104,7 @@ function assistAdapter({ pipeline, conversation, picker, placement }, scope, ses
         : selection.target;
       if (!verified) return forgetChat(key);
       rememberChat(key, context, policy, { ...content, expected: selection.expected,
-        target: picker ? assistantRecord(selection.choice) : selection.target });
+        target: picker ? assistantRecord(selection.choice) : selection.target }, overlay);
     },
     take(choice) {
       checkChatSession(session());
@@ -190,7 +199,16 @@ function assistAdapter({ pipeline, conversation, picker, placement }, scope, ses
     });
   }
 
-  return Object.freeze({ label: pipeline === 'preferred' ? 'Preferred' : 'Selected assistant',
+  function watchSession(signal) {
+    // A dedicated view can retain the old hass object while the app changes
+    // logins. Cards and overlays already monitor the surrounding view.
+    if (surface !== 'view') return;
+    const timer = setInterval(() => {
+      if (!sameAppSession(context)) disconnected();
+    }, 250);
+    signal.addEventListener('abort', () => clearInterval(timer), {once:true});
+  }
+  return Object.freeze({ label: pipeline === 'preferred' ? 'Preferred' : 'Selected assistant', watchSession,
     pipeline, conversation, questions, runText, defaults, chat, listAssistants: picker ? listAssistants : undefined });
 }
 

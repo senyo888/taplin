@@ -186,15 +186,32 @@ async function exercise(browser, width, height, theme, reduced) {
         rect.bottom <= Math.min(inside.bottom,outside.bottom)+1;
     }));
   };
-  await page.evaluate(() => hostTest.rejectList());
+  // The same verified assistant permits returning to an unsent draft.
   await button('Change assistant').click();
-  await denial();
-  await focused(button('Try again'));
-  await page.evaluate(() => hostTest.restore());
-  await button('Try again').click();
   await focused(dialog.getByRole('combobox'));
   await button('Back to chat').click();
   assert.equal(await input.inputValue(),draft);
+  await page.evaluate(() => hostTest.rejectList());
+  await button('Change assistant').click();
+  await denial();
+  assert.equal(await button('Back to chat').count(),0);
+  assert.equal(await dialog.locator('textarea').inputValue(),'');
+  await focused(button('Try again'));
+  await page.evaluate(() => hostTest.restore());
+  await button('Try again').click();
+  await input.waitFor();
+  assert.equal(await input.inputValue(),'');
+  // A successful refresh can also revoke just the selected pipeline.
+  await input.fill(draft);
+  await page.evaluate(() => { hostTest.listing.pipelines[0].id='replacement'; });
+  await button('Change assistant').click();
+  await dialog.getByRole('combobox').waitFor();
+  assert.equal(await button('Back to chat').count(),0);
+  assert.equal(await dialog.locator('textarea').inputValue(),'');
+  await page.evaluate(() => { hostTest.listing.pipelines[0].id='local'; });
+  await button('Close').click();
+  await pet.press('Enter');
+  await input.waitFor();
   await focused(input);
   await input.fill('What day is it?');
   await send.click();
@@ -217,7 +234,10 @@ async function exercise(browser, width, height, theme, reduced) {
   await ask('This month');
   await denial();
   assert.equal((await runs()).length,1);
+  assert.equal(await dialog.locator('[role=log] > *').count(),0);
+  assert.equal(await button('Back to chat').count(),0);
   await page.evaluate(() => { hostTest.connection.subscribeMessage = hostTest.original; });
+  await button('Use as default').click();
   if (width <= 390) {
     await page.evaluate(()=>{
       document.documentElement.style.setProperty('--safe-area-inset-top','59px');
@@ -260,6 +280,8 @@ async function exercise(browser, width, height, theme, reduced) {
       f.reply('PRIVATE late reply');
     }, stage);
     await denial();
+    assert.equal(await dialog.locator('[role=log] > *').count(),0);
+    await button('Use as default').click();
     if (width <= 390) {
       await page.evaluate(()=>{
         document.documentElement.style.setProperty('--safe-area-inset-top','59px');

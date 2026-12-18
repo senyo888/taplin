@@ -38,10 +38,10 @@ The [Foundation workflow](../.github/workflows/foundation.yml) checks the source
 
 ### CodeRabbit
 
-The [proposed configuration](../.coderabbit.yaml) starts with automatic and incremental reviews, approvals and automated repairs disabled. Reviews are advisory. The [public schema](https://www.coderabbit.ai/integrations/schema.v2.json) describes the settings. A configuration file alone grants no access.
+The [beta configuration](../.coderabbit.yaml) starts with automatic and incremental reviews, approvals and automated repairs disabled. Reviews are advisory. The [public schema](https://www.coderabbit.ai/integrations/schema.v2.json) describes the settings. A configuration file alone grants no access.
 
 1. Before connecting a service, confirm permission to process private source, the app’s repository scope, retention and organisation settings. Restrict any pilot to this repository. Repository-local context can include other pull requests, issues and prior review lessons. File filters cannot limit the app’s access to the proposed diff.
-2. If approved, use one small, sanitised pull request with a known base and head. Request one review explicitly. Verify the effective settings and the revision reviewed. Keep raw output private. Never send local evidence, credentials, device captures or a working directory containing household data.
+2. If approved, use one small, sanitised pull request with a known base and head. Request one review explicitly. Verify the effective settings and the revision reviewed. When a service skips a large change, report that separately from successful directory reviews. For an authorised local review, use the committed diff against the recorded base, scope it with `--dir` and record the paths the reviewer actually examined. Keep raw output private. Never send local evidence, credentials, device captures or a working directory containing household data.
 3. Record reproducible issues, repairs and retests against the same revision. Have an independent person review the final change. Keep automated suggestions separate from merge and release decisions.
 
 If the service is unsuitable, stop requesting reviews and revoke its repository access. Removing the YAML alone does not disconnect the app. Keep the [private reporting route](../SECURITY.md) available regardless of review tooling.

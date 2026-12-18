@@ -223,6 +223,23 @@ async function fullConversation(page, placement, capture) {
     assert.ok(!(await log.textContent()).includes('PRIVATE'));
     await page.keyboard.press('Escape');
   }
+
+  // No picker is configured. A refusal must clear content without letting
+  // the next message silently follow a new preferred pipeline.
+  const previous = (await runs()).length;
+  await pet.click();
+  await ask('First local question');
+  await page.evaluate(() => {
+    hostTest.events.at(-1)({type:'error',data:{code:'unauthorized'}});
+    hostTest.pipeline='other';
+  });
+  await page.getByText(/Access denied/).waitFor();
+  assert.equal(await log.textContent(),'');
+  await ask('Stay with the original assistant');
+  await page.getByText(/assistant unavailable or changed/).waitFor({timeout:1600});
+  assert.equal((await runs()).length,previous+1);
+  await page.keyboard.press('Escape');
+  await page.evaluate(()=>{hostTest.pipeline='local';});
 }
 
 // A completed no-match is feedback about one question. A transport error

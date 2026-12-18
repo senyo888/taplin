@@ -2,6 +2,10 @@
 
 ## Private candidate
 
+- Taplin clears the conversation when Assist refuses access or the selected assistant disappears. Restoring a withdrawn assignment no longer brings back a paused draft.
+
+- A link-only trial rechecks access after a browser history restore. Sidebar setup can recover from a timed-out check in a hidden tab. A late Save or Forget in the offline preview preserves a newer position saved in another tab.
+
 - Administrators can [add Taplin to the sidebar](docs/sidebar.md) without saving a card, resume interrupted setup and remove the manager while keeping assigned pets.
 
 - Standalone cards and floating pets offer the same [assistant choices](docs/setup.md#available-assistants). Administrators can choose eligible AI agents and offer specific assistants to each resident. Existing resident cards start with built-in Assist. Installing the preview leaves your sidebar unchanged.

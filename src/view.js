@@ -784,7 +784,7 @@ class TaplinView extends HTMLElement {
     if (!valid || old?.id !== user.id || old?.admin !== user.is_admin ||
         old?.owner !== user.is_owner || old?.connection !== connection) {
       this.#stop();
-      if (old) checkChatSession();
+      if (old) forgetSessionChats(old);
       this.#hidden = false;
       this.#quiet = false;
       this.#context = valid ? { id: user.id, admin: user.is_admin, owner: user.is_owner, connection } : undefined;
@@ -870,6 +870,7 @@ class TaplinView extends HTMLElement {
     status.hidden = eligible === true;
     if (!eligible) {
       this.#stop();
+      if (this.#context && !sameAppSession(this.#context)) forgetSessionChats(this.#context);
       status.textContent = this.#interrupted ?
         'Taplin lost its connection. Check the result before trying again. Reload if it stays offline.' :
         !this.#context ? 'Taplin needs a signed-in connection.' :
