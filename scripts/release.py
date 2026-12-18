@@ -1,0 +1,132 @@
+"""Rehearse a versioned Marketplace release locally. No Git writes or network access."""
+import argparse
+import json
+import os
+from pathlib import Path
+import runpy
+import sys
+from tempfile import TemporaryDirectory
+
+ROOT = Path(__file__).resolve().parents[1]
+builder = runpy.run_path(str(ROOT / "scripts/marketplace_zip.py"))
+kit = builder["kit"]
+digest = builder["digest"]
+release_key = builder["release_key"]
+
+
+def validate(version: str, previous: str | None, ref: str) -> None:
+    key = release_key(version)
+    if previous is not None and key <= release_key(previous):
+        raise ValueError("An upgrade must have a higher version than the previous build")
+    if ref.startswith("refs/tags/") and ref != "refs/tags/" + version:
+        raise ValueError("Release version differs from the tag")
+
+
+def launcher(version: str) -> bytes:
+    """Verify the source path even on a checkout without the external catalogue."""
+    base = kit["package"]["verify"](ROOT)
+    manual = kit["read"](ROOT, "dist/taplin.js")
+    if digest(manual) != base["sha256"]:
+        raise ValueError("Manual base changed during verification")
+    kit["verify_profiles"](manual)
+    source = builder["managed"]["compose"](manual, split=True, marketplace=True)
+    manifest = builder["custom"]["checked_manifest"](ROOT)
+    return builder["stamp"](source, manifest, version=version)[1]
+
+
+def bundle(version: str) -> dict[str, bytes]:
+    # A complete package must agree with the source-only check as well as
+    # the independently pinned, on-disk artwork and attribution checks.
+    expected = launcher(version)
+    label, files = builder["candidate"](version=version)
+    if label != version or files["taplin.js"] != expected:
+        raise ValueError("Inconsistent launcher or version")
+    data = builder["archive"](files)
+    report = {
+        "version": label, "prerelease": "-" in label,
+        "filename": "taplin.zip", "bytes": len(data), "sha256": digest(data),
+        "manifest_sha256": digest(builder["custom"]["checked_manifest"](ROOT)),
+        "files": {name: digest(b) for name, b in files.items()},
+    }
+    return {"taplin.zip": data,
+            "taplin.zip.sha256": (digest(data) + "  taplin.zip\n").encode(),
+            "release.json": (json.dumps(report, indent=2, sort_keys=True) + "\n").encode()}
+
+
+def verify(folder: Path, expected: dict[str, bytes]) -> None:
+    """Compare untrusted inputs as bounded bytes. Never extract the supplied ZIP."""
+    folder = folder.absolute()
+    if folder.resolve() != folder or not folder.is_dir() or set(folder.iterdir()) != {
+            folder / name for name in expected}:
+        raise ValueError("Expected a regular directory containing exactly the three release files")
+    for name, data in expected.items():
+        path = folder / name
+        if path.is_symlink() or not path.is_file() or path.stat().st_size != len(data):
+            raise ValueError(f"Missing or incorrect release file {name}")
+        with path.open("rb") as stream:
+            if stream.read(len(data) + 1) != data:
+                raise ValueError(f"Release mismatch in {name}")
+
+
+def save(root: Path, version: str, expected: dict[str, bytes]) -> Path:
+    release_key(version)
+    if (set(expected) != {"taplin.zip", "taplin.zip.sha256", "release.json"}
+            or json.loads(expected["release.json"])["version"] != version):
+        raise ValueError("Release set does not match the requested version")
+    local = root / "local"
+    if local.is_symlink():
+        raise ValueError("Refusing linked output directory")
+    local.mkdir(mode=0o700, exist_ok=True)
+    folder = local / ("Taplin-rehearsal-" + version)
+    # Reserve the version exclusively. Never repair, merge with or overwrite
+    # an existing set. If interrupted, a partial set fails verification.
+    if not os.path.lexists(folder):
+        with TemporaryDirectory(dir=local) as tmp:
+            for name, data in expected.items():
+                (Path(tmp) / name).write_bytes(data)
+                (Path(tmp) / name).chmod(0o600)
+            folder.mkdir(mode=0o700)
+            for name in ("release.json", "taplin.zip.sha256", "taplin.zip"):
+                os.link(Path(tmp) / name, folder / name)
+    verify(folder, expected)
+    if os.name == "posix" and any(p.stat().st_mode & 0o077 for p in (folder, *folder.iterdir())):
+        raise ValueError("Keep the rehearsal private")
+    return folder
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("action", choices=("check-source", "build", "verify"))
+    parser.add_argument("version")
+    parser.add_argument("--previous", help="Require a strictly newer version than this label")
+    parser.add_argument("--directory", type=Path, help="Existing release set to verify")
+    parser.add_argument("--emit-js", action="store_true", help="Write the checked launcher to stdout for syntax checks")
+    args = parser.parse_args()
+    if args.emit_js and args.action != "check-source":
+        parser.error("--emit-js is only for source checks")
+    if args.directory and args.action != "verify":
+        parser.error("--directory is only for verification")
+    validate(args.version, args.previous, os.environ.get("GITHUB_REF", ""))
+    if args.action == "check-source":
+        source = launcher(args.version)
+        if args.emit_js:
+            sys.stdout.buffer.write(source)
+        else:
+            print("Source launcher only", args.version, digest(source))
+        return
+    expected = bundle(args.version)
+    if args.action == "build":
+        folder = save(ROOT, args.version, expected)
+    else:
+        folder = args.directory or ROOT / "local" / ("Taplin-rehearsal-" + args.version)
+    # A second composition catches non-deterministic builders as well as
+    # changes to inputs during the build. Verification leaves the supplied files untouched.
+    verify(folder, bundle(args.version) if args.action == "build" else expected)
+    print("Verified", args.version, digest(expected["taplin.zip"]), folder / "taplin.zip")
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (ValueError, OSError) as exc:
+        raise SystemExit(f"Release check failed. {exc}") from None

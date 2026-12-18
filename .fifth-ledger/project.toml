@@ -44,10 +44,10 @@ protected_invariants = [
 [authority]
 project_owner_state = "unavailable"
 project_owner = "unavailable"
-owner_resolution_authority = "An explicit human designation for Floaty recorded in docs/decisions.md."
+owner_resolution_authority = "An explicit human designation for Taplin recorded in docs/decisions.md."
 profile_acceptance_authority_state = "unavailable"
 profile_acceptance_authority = "unavailable"
-profile_acceptance_resolution_authority = "An explicit Floaty maintainer decision identifying the profile approver."
+profile_acceptance_resolution_authority = "An explicit Taplin maintainer decision identifying the profile approver."
 
 [lifecycle]
 proposal_decision = "See docs/decisions.md. This proposed router cannot confer acceptance."
