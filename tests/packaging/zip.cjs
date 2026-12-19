@@ -72,7 +72,13 @@ async function serve() {
     res.end(data);
   });
   server.on('connect',(_,socket)=>socket.destroy());
-  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+  await new Promise((resolve,reject)=>{
+    server.once('error',reject);
+    server.listen(0,'127.0.0.1',()=>{
+      server.off('error',reject);
+      resolve();
+    });
+  });
   state.origin='http://127.0.0.1:'+server.address().port;
   state.close=()=>{server.closeAllConnections();server.close();};
   return state;

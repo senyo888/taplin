@@ -90,7 +90,9 @@ Choose **Back** twice, then **×**. To choose your own pet, go to the assigned d
 
 After adding the card or floating pet, tap it on the dashboard where you want to chat. Choose the assistant by name. For an AI agent, read the warning and tick **Allow this agent for this Taplin** if you agree. Select **Use as default**. Opening the chat sends no message.
 
-Taplin remembers a saved default for your account, view and browser. If storage is unavailable, **Use until close** lets you chat temporarily. Putting the bubble away discards that conversation and draft. Changing pets keeps it. To switch later, tap **Change assistant** (the two arrows in the chat header). Confirming a new choice clears the current conversation. [Chat and privacy](usage.md#chat)
+Taplin remembers the default for your account, view and browser. With a saved assistant, tapping the pet to hide the bubble pauses your chat and draft for up to five minutes. Tap the pet again on the same view to return. **×** clears the open chat.
+
+If storage is unavailable, **Use until close** starts a temporary chat. Hiding that bubble discards the conversation and draft immediately. Changing pets keeps your assistant choice. To switch assistants, tap **Change assistant** (the two arrows in the chat header). Confirming a new choice clears the current conversation.
 
 If you see **Knock knock**, [close the clue](usage.md#someone-at-the-door) and tap the pet again to chat. The assistant name comes from your Home Assistant setup. In this sample home it’s called Local.
 

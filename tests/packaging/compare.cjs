@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const http = require('node:http');
 const {execFileSync} = require('node:child_process');
-const {createHash} = require('node:crypto');
+const {createHash,randomUUID} = require('node:crypto');
 const {gzipSync} = require('node:zlib');
 const {tmpdir} = require('node:os');
 const path = require('node:path');
@@ -224,7 +224,7 @@ async function visit(c,host,variant,away=false,download=false,pet='Bubble') {
 }
 
 async function sample(browser,host,variant,width,height,round) {
-  const label={engine:browser.browserType().name(),width,height,round,variant};
+  const label={run:host.report.run,engine:browser.browserType().name(),width,height,round,variant};
   const c=await client(browser,host,width,height);
   try {
     const away=await visit(c,host,variant,true);
@@ -275,10 +275,19 @@ async function sample(browser,host,variant,width,height,round) {
     assert.equal(thumbs.length,variant==='full'?0:7);
     const base=host.ledger.length;
     const bella=page.getByRole('button',{name:'Bella',exact:true});
-    await bella.evaluate(el=>el.addEventListener('click',()=>window.previewStart=performance.now(),{once:true}));
+    await bella.evaluate(el=>el.addEventListener('click',()=>{
+      const root=el.getRootNode(), start=performance.now();
+      function frame(){
+        const invite=root.querySelector('button[aria-describedby="visit-warning"]');
+        if(invite?.getClientRects().length && !invite.disabled) window.previewMs=performance.now()-start;
+        else requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    },{once:true,capture:true}));
     await bella.tap();
     await page.getByRole('button',{name:'Invite to stay',exact:true}).waitFor();
-    label.preview=await page.evaluate(()=>performance.now()-window.previewStart);
+    await page.waitForFunction(()=>Number.isFinite(window.previewMs));
+    label.preview=await page.evaluate(()=>window.previewMs);
     const selected=host.ledger.slice(base);
     assert.equal(selected.length,variant==='full'?0:1);
     if(selected.length)assert.match(selected[0].name,/^bella-.*\.webp$/);
@@ -293,10 +302,11 @@ async function main() {
   let host;
   try {
     const files=build(path.join(folder,'variants'));
-    console.log(JSON.stringify(files.report));
-    host=await serve(files);
     const rounds=Number(process.env.TAPLIN_ROUNDS||8);
     assert.ok(Number.isInteger(rounds)&&rounds>=1&&rounds<=20);
+    Object.assign(files.report,{run:randomUUID(),rounds});
+    console.log(JSON.stringify(files.report));
+    host=await serve(files);
     for(const engine of [chromium,webkit]){
       const browser=await engine.launch({executablePath:process.env[engine.name().toUpperCase()+'_EXECUTABLE'],
         proxy:{server:host.origin,bypass:'127.0.0.1'},args:engine===chromium?

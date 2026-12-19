@@ -21,7 +21,7 @@ A [one-time migration from HACS](https://github.com/home-assistant/core/blob/202
 
 ## Package choice
 
-**Recommended trial** · Follow the [official Dashboard ZIP guidance](https://contributors.home-assistant.io/marketplace/guides/dashboard/#ship-it-as-a-zip-file) with two assets built from the same reviewed inputs. A user installs Taplin once. The installer chooses the delivery format.
+**Historical comparison.** The [current release procedure](marketplace-zip.md) uses a single ZIP with 19 files. The two-asset experiment below predates that choice and the current catalogue. It explored whether an installer could choose between a ZIP and a standalone module built from the same inputs.
 
 | Release asset | Measured bytes | Role |
 | --- | ---: | --- |

@@ -55,7 +55,7 @@ If the service is unsuitable, stop requesting reviews and revoke its repository 
 
 Under [D83](decisions.md), work on beta in `senyo888-patch-1`. A beta may advance only as far as `develop`. Only a verified release candidate from this repository’s `develop` can advance to `main`. The [promotion workflow](../.github/workflows/promotion.yml) applies only to pull requests into `main`. It has read-only access. It cannot publish or change branch rules.
 
-1. On a clean `develop` checkout, build and test the [versioned package](marketplace-zip.md#versioned-rehearsal). Retain the tested directory and archive digest. Obtain the full current `main` commit ID from a trusted source. Run the following command with the actual RC label, base ID and directory.
+1. On a clean `develop` checkout, build and test the [versioned package](marketplace-zip.md#versioned-rehearsal). Keep the tested directory isolated and retain the archive digest through handoff. Obtain the full current `main` commit ID from a trusted source. Run the following command with the actual RC label, base ID and directory.
 
    ```sh
    python3 -IB scripts/promotion.py prepare "$version" "$main_commit" "$tested_directory"
@@ -63,7 +63,18 @@ Under [D83](decisions.md), work on beta in `senyo888-patch-1`. A beta may advanc
 
 2. [The script](../scripts/promotion.py) rebuilds the package and compares the exact release set. It prints a proposed record containing the version, base commit, candidate commit and launcher SHA-256. Check those values and the full ZIP digest against the independent test evidence. After explicit approval, an authorised maintainer sets the non-secret repository Actions variable `TAPLIN_APPROVED_RC` to that one record. Never put credentials in it.
 3. Run the checks on the current PR. The promotion job compares source repository, branch, commits, merge parents and resulting file tree, then rebuilds the RC launcher and checks its digest. It cannot inspect the separate artwork bundle. Recheck the stored approval and live base and head before merging. A changed base or candidate needs a fresh comparison. Clear the variable after promotion or withdrawal. Clearing it does not revoke an earlier green result.
-4. For an approved full release, compare the resulting `main` tree with the reviewed tree and verify that the tag resolves to the explicitly approved `main` commit. Rebuild and test the full-version package. Keep the [release decision](distribution.md#promotion-sequence) separate.
+4. **Confirm independently before merging.** A PR can edit its own workflow and checker. Run this check from a clean, independently trusted revision of the entire project, including the release builder and its dependencies. The candidate commit only needs to exist in the local Git object database. Keep the trusted revision checked out while inspecting that object. Use the approved record retained privately from step 2. Obtain fresh PR and test merge metadata directly from GitHub with authorised read access. Set `private` to the private evidence directory and `number` to the PR number. Save the approved record as `approved.txt` there.
+
+   ```sh
+   set -eu
+   gh api "repos/senyo888/taplin/pulls/$number" > "$private/pr.json"
+   merge=$(jq -er '.merge_commit_sha | select(test("^[0-9a-f]{40}$"))' "$private/pr.json")
+   gh api "repos/senyo888/taplin/commits/$merge" > "$private/merge.json"
+   python3 -IB scripts/promotion.py confirm "$private/approved.txt" "$private/pr.json" "$private/merge.json"
+   ```
+
+   This compares the proposed merge parents and tree to the approved source without running PR code. Check the live PR still has the same base, head and merge. Repeat if anything changes. The owner must still authorise the merge.
+5. For an approved full release, compare the resulting `main` tree with the reviewed tree and verify that the tag resolves to the explicitly approved `main` commit. Rebuild and test the full-version package. Keep the [release decision](distribution.md#promotion-sequence) separate.
 
 **Hosted enforcement needs separate setup.** For `develop` and `main`, require PRs, resolved discussions and the current GitHub Actions `verify` check. Block force pushes and branch deletion. Additionally require `verify-promotion` on `main`. Confirm each job and its source app on an actual PR first. Require independent review and verify the workflow and promotion scripts against a trusted copy. A PR can change its own checks. With one eligible maintainer, record independent review manually. Require one GitHub approval when another eligible reviewer is available.
 

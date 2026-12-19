@@ -119,6 +119,7 @@ export async function prepareResidents() {
     <p role="status">${(launchPets.reduce((sum,p)=>sum+p.size,0)/1e6).toFixed(1)} MB · Saved in this browser</p></section>`;
   return new Promise(resolve => {
     const [button, visit] = root.querySelectorAll('button');
+    let verified;
     const accept = batch => {
       residentPack = batch;
       box.remove();
@@ -130,25 +131,29 @@ export async function prepareResidents() {
       button.disabled = true;
       visit.hidden = true;
       visit.onclick = null;
-      const batch = {};
+      const batch = verified ?? {};
       const current = new AbortController();
       const abort = () => current.abort();
       window.addEventListener('pagehide', abort, {once:true});
       try {
-        for (const [i,entry] of launchPets.entries()) {
-          button.textContent = 'Downloading ' + (i+1) + ' of 3';
-          status.textContent = 'Checking ' + entry.name + '…';
-          const blob = await localAsset(entry, current.signal, false, 'no-store');
-          const bytes = await blob.arrayBuffer();
-          if (!await verifyResident(entry, bytes)) throw new Error('Bad image');
-          const decoded = await decodePet([new File([entry.manifest],'pet.json'),
-            new File([blob],'spritesheet.webp')], () => !current.signal.aborted);
-          discardPet(decoded);
-          if (decoded?.name !== entry.name) throw new Error('Bad pet');
-          batch[entry.file] = bytes;
+        if (!verified) {
+          for (const [i,entry] of launchPets.entries()) {
+            button.textContent = 'Downloading ' + (i+1) + ' of 3';
+            status.textContent = 'Checking ' + entry.name + '…';
+            const blob = await localAsset(entry, current.signal, false, 'no-store');
+            const bytes = await blob.arrayBuffer();
+            if (!await verifyResident(entry, bytes)) throw new Error('Bad image');
+            const decoded = await decodePet([new File([entry.manifest],'pet.json'),
+              new File([blob],'spritesheet.webp')], () => !current.signal.aborted);
+            discardPet(decoded);
+            if (decoded?.name !== entry.name) throw new Error('Bad pet');
+            batch[entry.file] = bytes;
+          }
         }
         current.signal.throwIfAborted();
-        // One transaction only after all three pass integrity and decoding.
+        // A retry after a quota failure needs only the transaction, even offline.
+        verified = batch;
+        button.textContent = 'Saving…';
         try {
           await packStore(batch, current.signal);
         } catch {

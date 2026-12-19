@@ -19,6 +19,8 @@ function record(page,damage=false){
   return page.evaluate(async damage=>{
     const db=await new Promise((resolve,reject)=>{
       const req=indexedDB.open('taplin-52e-fixture');
+      // Inspection must never create an empty database if setup regresses.
+      req.onupgradeneeded=()=>req.transaction.abort();
       req.onsuccess=()=>resolve(req.result);
       req.onerror=()=>reject(req.error);
     });
@@ -127,9 +129,16 @@ async function another(browser,host){
     await page.evaluate(()=>window.failCommit=true);
     await begin.press('Enter');
     await blocked(page);
+    const afterDownload=host.ledger.length;
+    await c.context.setOffline(true);
+    await button(page,'Try again').tap();
+    await button(page,'Use for this visit').waitFor();
+    await blocked(page);
     await page.evaluate(()=>window.failCommit=false);
     await button(page,'Try again').tap();
     await pet(page,'Bubble');
+    assert.equal(host.ledger.length,afterDownload);
+    await c.context.setOffline(false);
     assert.equal((await record(page)).length,3);
     assert.equal((await visit(c,host,'button')).bytes,0);
     await record(page,true);
@@ -179,11 +188,13 @@ async function interrupted(browser,host){
     });
     assert.equal(await page.evaluate(()=>window.closedLate&&!window.unexpectedWrite),true);
     const before=host.ledger.length;
+    await c.context.setOffline(true);
     await button(page,'Use for this visit').tap();
     await pet(page,'Bubble');
     await page.waitForFunction(()=>window.measure.ready);
     assert.equal(await record(page),undefined);
     assert.equal(host.ledger.length,before);
+    await c.context.setOffline(false);
     await check(c,host);
     await launch(page,host);
     await button(page,'Download all three pets').waitFor();

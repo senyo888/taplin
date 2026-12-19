@@ -159,7 +159,10 @@ async function exercise(browser,files,embedded){
         }
         const result=await storeCall(req,!id);
         if(result?.code)throw result;
-        if(req.type==='lovelace/config')window.receivedRevision=result.revision;
+        if(req.type==='lovelace/config'){
+          window.receivedRevision=result.revision;
+          window.watchedRevisions?.push(result.revision);
+        }
         if(req.type==='lovelace/resources')window.checkedRevision=window.receivedRevision;
         if(req.type==='lovelace/dashboards/list'&&f)return [...f.dashboards,...result];
         return result;
@@ -461,21 +464,46 @@ async function exercise(browser,files,embedded){
     await tap('Remove');
     await page.getByText(/Nothing was overwritten/).waitFor();
     assert.equal(attempts,priorWrites);
-    // Revocation wins over an older delayed response with the same route
-    // and credentials. No fallback to a saved pet.
-    state.delay=true;
-    await go('/rooms/hall',resident);
-    for(let i=0;i<30&&!state.unlock;i++)await page.waitForTimeout(50);
-    assert.ok(state.unlock);
-    state.delay=false;
+    // Watch the host of both controls. Even mounting and removing it in one
+    // turn leaves a mutation record, unlike a final count of visible controls.
+    async function holdGrant(){
+      state.delay=true;
+      state.unlock=undefined;
+      await go('/rooms/hall',resident);
+      for(let i=0;i<30&&!state.unlock;i++)await page.waitForTimeout(50);
+      assert.ok(state.unlock);
+      state.delay=false;
+      await watchMounts();
+    }
+    async function watchMounts(){
+      await page.evaluate(()=>{
+        window.watchedRevisions=[];
+        window.mounts=document.querySelectorAll('body > taplin-view').length;
+        new MutationObserver(records=>{
+          for(const record of records)for(const node of record.addedNodes){
+            if(node.localName==='taplin-view')window.mounts++;
+          }
+        }).observe(document.body,{childList:true});
+      });
+    }
+    await holdGrant();
+    state.unlock();
+    await show('Ember');
+    assert.equal(await page.evaluate(()=>window.mounts),1);
+    // Revocation wins over a delayed grant to the same route and resident.
+    await holdGrant();
     state.doc.taplin=JSON.parse(stamp(''));
     state.doc.revision++;
     await page.evaluate(()=>window.dispatchEvent(new Event('connection-status')));
     await page.waitForFunction(rev=>window.checkedRevision===rev,state.doc.revision);
-    state.unlock();
-    await page.waitForFunction(rev=>window.receivedRevision===rev,state.doc.revision-1);
-    await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
-    assert.equal(await page.locator('.beacon,button.pet').count(),0);
+    async function releaseStaleGrant(){
+      state.unlock();
+      await page.waitForFunction(rev=>window.watchedRevisions.includes(rev),state.doc.revision-1);
+      await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+      assert.equal(await page.locator('.beacon,button.pet').count(),0);
+      assert.equal(await page.evaluate(()=>window.mounts),0);
+    }
+    await releaseStaleGrant();
     // Collision, unreadable storage or a future format cannot turn into
     // an empty editable record.
     for(const invalid of ['conflict','denied','future','extra']){
@@ -619,9 +647,8 @@ async function exercise(browser,files,embedded){
     state.delay=false;
     await page.clock.fastForward(11000);
     await page.locator('button.pet').waitFor({state:'detached'});
-    state.unlock();
-    await page.waitForTimeout(400);
-    assert.equal(await page.locator('.beacon,button.pet').count(),0);
+    await watchMounts();
+    await releaseStaleGrant();
     assert.equal(attempts,priorWrites+2);
     log('no-event renewal timeout, expired response discarded');
     await clean();

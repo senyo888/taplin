@@ -10,6 +10,7 @@ import subprocess
 import sys
 from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -106,6 +107,21 @@ class PrivateSets(unittest.TestCase):
         (path / "unexpected").write_bytes(b"")
         with self.assertRaises(ValueError):
             self.save()
+
+    @unittest.skipUnless(os.name == "posix", "POSIX nonblocking file opens")
+    def test_reject_member_swapped_for_fifo_during_open(self):
+        folder = self.save()
+        original = os.open
+
+        def swap(path, flags):
+            self.assertTrue(flags & os.O_NONBLOCK)
+            self.assertTrue(flags & os.O_NOFOLLOW)
+            path.unlink()
+            os.mkfifo(path)
+            return original(path, flags)
+
+        with patch.object(os, "open", swap), self.assertRaisesRegex(ValueError, "changed"):
+            release["verify"](folder, self.expected)
 
     def test_refuse_linked_folders_and_members(self):
         outside = self.root / "other"
