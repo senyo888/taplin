@@ -60,7 +60,7 @@ Defer ambient monitoring, autonomous actions, shared cloud libraries, voice acti
 
 ### 5.3 · Visiting friends
 
-One local visitor, eight additional published characters, animated preview, confirmation, manual import and return to a saved resident. See [D62](decisions.md) and [verification](validation.md#visiting-friends). The first [seasonal visitor](usage.md#someone-at-the-door) uses this same slot and replacement confirmation. Cross-device storage is deferred.
+One local visitor, seven additional published characters, animated preview, confirmation, manual import and return to a saved resident. See [D62](decisions.md) and [verification](validation.md#visiting-friends). The first [seasonal visitor](usage.md#someone-at-the-door) uses this same slot and replacement confirmation. Cross-device storage is deferred.
 
 **5.3a · Visitor recovery and memory, offline.** The [recovery checks](validation.md#visitor-recovery-and-memory) cover slow storage, cancellation on either side of commit, guest artwork failure, device-local return and repeated view changes. The storage format and account boundaries stay the same. Physical Companion recovery and any installed trial remain separate checks.
 

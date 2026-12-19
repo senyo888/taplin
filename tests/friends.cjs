@@ -8,7 +8,7 @@ const origin = 'http://127.0.0.1';
 const bundled = process.argv.includes('--custom');
 const moduleSource = bundled ? fs.readFileSync(JSON.parse(require('node:child_process')
   .execFileSync('python3',['-I','-B','scripts/custom_candidate.py'])).module) : moduleBytes;
-const friends = ['Bella','AetherWing','AetherCore','AetherMite','Aetherbite','Calian','Scarlet','Áureo'];
+const friends = ['Bella','AetherWing','AetherCore','AetherMite','Aetherbite','Calian','Scarlet'];
 
 async function exercise(browser, width, height, colorScheme, reduced, scenario, source = moduleSource) {
   const context = await browser.newContext({offline:true,serviceWorkers:'block',hasTouch:true,
@@ -92,7 +92,9 @@ async function exercise(browser, width, height, colorScheme, reduced, scenario, 
     await gallery();
     assert.equal(sheets.length,0);
     const images=page.locator('.visitor-grid canvas');
-    assert.equal(await images.count(),8);
+    assert.equal(await images.count(),friends.length);
+    assert.equal(await page.locator('.visitor-grid button').count(),friends.length);
+    for (const name of friends) assert.equal(await button(name).count(),1);
     for (let i=0;i<35&&!await images.evaluateAll(xs=>xs.every(x=>x.width>0));i++) await page.waitForTimeout(60);
     assert.ok(await images.evaluateAll(xs=>xs.every(x=>x.width>0)));
     const fit=async()=>assert.deepEqual(await page.locator('dialog.visitor-open').evaluate(d=>

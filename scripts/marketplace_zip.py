@@ -53,7 +53,7 @@ def candidate(*, version: str | None = None) -> tuple[str, dict[str, bytes]]:
     files = {Path(k).name: data for k, data in verified.items() if k.startswith("www/")}
     sheets = {f"{key}-{pin[1][:12]}.webp" for key, pin in kit["PINS"].items()}
     previews = {f"{key}-{pin[:12]}.png" for key, pin in kit["pets"]["PREVIEWS"].items()}
-    if len(sheets) != 12 or len(previews) != 8 or set(files) != {MODULE} | sheets | previews:
+    if len(sheets) != 11 or len(previews) != 7 or set(files) != {MODULE} | sheets | previews:
         raise ValueError("Review the Marketplace file list")
     source = managed["compose"](files[MODULE], split=True, marketplace=True)
     version, files[MODULE] = stamp(source, manifest, version=version)

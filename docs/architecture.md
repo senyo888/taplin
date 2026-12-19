@@ -203,7 +203,7 @@ The [standalone card](../src/card.js) registers `custom:taplin-card`, emits `con
 
 ## Custom repository packaging
 
-The [private custom module](distribution.md#custom-repository-candidate) uses the same manifest data, registration, assistant policy, importer, view setup and browser keys as the manual kit. The builder substitutes an embedded artwork reader at packaging time. The page receives the 12 sheets and eight thumbnails with the module. Individual sheets decode on demand. The ordinary manual asset loader and static file checks remain available separately.
+The [private custom module](distribution.md#custom-repository-candidate) uses the same manifest data, registration, assistant policy, importer, view setup and browser keys as the manual kit. The builder substitutes an embedded artwork reader at packaging time. The page receives the 11 sheets and seven thumbnails with the module. Individual sheets decode on demand. The ordinary manual asset loader and static file checks remain available separately.
 
 ## Installation and first use
 

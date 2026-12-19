@@ -166,25 +166,6 @@ const visitingPets = [
     ]
   },
   {
-    "id": "aureo",
-    "name": "Áureo",
-    "manifest": "{\n  \"id\": \"aureo\",\n  \"displayName\": \"Áureo\",\n  \"description\": \"Dragón dorado con arnés de cuero y gema pectoral con el símbolo de OpenAI.\",\n  \"spriteVersionNumber\": 2,\n  \"spritesheetPath\": \"spritesheet.webp\"\n}\n",
-    "file": "aureo-614dabf05306.webp",
-    "integrity": "sha256-YU2r8FMGcj8VQVsq5+yuR7pOlDf/1Qg6Q3MD92PmcJg=",
-    "size": 3115818,
-    "preview": {
-      "file": "aureo-9f9b57a1fedb.png",
-      "integrity": "sha256-n5tXof7bK8sA1bLGIr2v3ihDN8pQIaTl6tEU/M7iYFQ=",
-      "size": 119245
-    },
-    "role": "Golden quest companion",
-    "traits": [
-      "Loyal",
-      "Watchful",
-      "Curious"
-    ]
-  },
-  {
     "id": "pocket-santa",
     "name": "Pocket Santa",
     "file": "pocket-santa-ee6397c56d8d.webp",

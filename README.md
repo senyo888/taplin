@@ -67,9 +67,9 @@ In **Pet and movement**, tap a name to preview a pet. Choose **Meet your pet** f
 
 ## Invite a friend
 
-Meet eight visiting friends from [Codex Pets](https://github.com/senyo888/codex-pets) right in the picker. Taplin keeps your usual pet saved while a friend takes its place.
+Meet seven visiting friends from [Codex Pets](https://github.com/senyo888/codex-pets) right in the picker. Taplin keeps your usual pet saved while a friend takes its place.
 
-From the paw or settings light, open **Pet and movement → More pets → Codex Pets**. Try **Say hello** and choose **Invite to stay**. The eight friends come with Taplin.
+From the paw or settings light, open **Pet and movement → More pets → Codex Pets**. Try **Say hello** and choose **Invite to stay**.
 
 One visitor can stay per account, browser and Home Assistant address. **Manage visit** lets you take your guest to another view, return to your regular pet here or end the visit everywhere in this browser. [See the illustrated walkthrough](docs/tour.md#invite-a-friend) · [How visits are saved](docs/usage.md#invite-a-friend)
 
@@ -99,4 +99,4 @@ Your choice stays with your account in this browser or app at this Home Assistan
 
 [Changes](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [MIT software licence](LICENSE) · [Artwork and credits](docs/brand.md)
 
-Bubble, Sprout and Ember by Senyo via [Codex Pets](THIRD_PARTY_NOTICES.md), used under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The header and examples crop, scale and arrange frames. See the [full credits, including Áureo by @0MartinSmith0](THIRD_PARTY_NOTICES.md). Taplin is an independent community project with no affiliation to Home Assistant, HACS or OpenAI.
+Bubble, Sprout and Ember by Senyo via [Codex Pets](THIRD_PARTY_NOTICES.md), used under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The header and examples crop, scale and arrange frames. See the [full credits](THIRD_PARTY_NOTICES.md). Taplin is an independent community project with no affiliation to Home Assistant, HACS or OpenAI.

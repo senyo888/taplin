@@ -260,13 +260,13 @@ async function sample(browser,host,variant,width,height,round) {
     await page.locator('.browse').tap();
     const grid=page.locator('.visitor-grid canvas');
     await grid.first().waitFor();
-    for(let i=0;i<70 && !await grid.evaluateAll(els=>els.length===8&&els.every(el=>el.width>0));i++)
+    for(let i=0;i<70 && !await grid.evaluateAll(els=>els.length===7&&els.every(el=>el.width>0));i++)
       await page.waitForTimeout(50);
-    assert.ok(await grid.evaluateAll(els=>els.length===8&&els.every(el=>el.width>0&&
+    assert.ok(await grid.evaluateAll(els=>els.length===7&&els.every(el=>el.width>0&&
       el.getContext('2d').getImageData(0,0,el.width,el.height).data.some(n=>n>32))));
     const thumbs=host.ledger.slice(start);
     assert.ok(thumbs.every(f=>f.name.endsWith('.png')));
-    assert.equal(thumbs.length,variant==='full'?0:8);
+    assert.equal(thumbs.length,variant==='full'?0:7);
     const base=host.ledger.length;
     const bella=page.getByRole('button',{name:'Bella',exact:true});
     await bella.evaluate(el=>el.addEventListener('click',()=>window.previewStart=performance.now(),{once:true}));

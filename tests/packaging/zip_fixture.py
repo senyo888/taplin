@@ -43,7 +43,7 @@ def prepare(directory, versions):
         (folder / "taplin.zip").write_bytes(package)
         with ZipFile(BytesIO(package)) as archive:
             contents = {key: archive.read(key) for key in archive.namelist()}
-            assert len(contents) == 21
+            assert len(contents) == 19
             for key, data in contents.items():
                 assert Path(key).name == key
                 (folder / key).write_bytes(data)

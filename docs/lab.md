@@ -68,7 +68,7 @@ Choose **Pet and movement → Movement → Use pet** in either layout. A first v
 
 ## Floating on normal visits
 
-For a persistent overlay on the [tested frontend](compatibility.md), edit the **existing** JavaScript module URL. Keep a copy of its previous URL and the previous sidebar icon. With the 20 [local catalogue images](#local-pet-catalogue) installed, an example is
+For a persistent overlay on the [tested frontend](compatibility.md), edit the **existing** JavaScript module URL. Keep a copy of its previous URL and the previous sidebar icon. With the 18 [local catalogue images](#local-pet-catalogue) installed, an example is
 
 ```text
 /local/taplin-trial/taplin.js?float=/demo/home:ember,/demo/tablet:sprout&sidebar=1
@@ -118,7 +118,7 @@ The initial pet follows the account and view across devices. An explicitly saved
 
 For a private trial on the [tested frontend](compatibility.md) only. Use a dashboard where the current administrator can already open a native Sections, Masonry or single-card Panel view. This experimental option depends on Home Assistant frontend details that may change. It enables all eligible text assistants for administrators, full text and the local pet catalogue. Use a test account and approved questions. Check [privacy](privacy.md#overlay-trial) before registering paths.
 
-1. Photograph or measure the original grid using synthetic content. Keep the existing resource URL for rollback. Place the module and all 20 [catalogue images](#local-pet-catalogue) in a fresh versioned folder. Verify their served hashes.
+1. Photograph or measure the original grid using synthetic content. Keep the existing resource URL for rollback. Place the module and all 18 [catalogue images](#local-pet-catalogue) in a fresh versioned folder. Verify their served hashes.
 2. Edit the **one** JavaScript module resource, for example `/local/taplin-trial/taplin.js?overlay=/demo/rooms,/demo/about`. List exact dashboard and view paths separated by commas. Leave the dashboard configuration, cards, badges and theme alone.
 3. Open a fresh page such as `/demo/rooms?taplin=1`. The address must have exactly that query and no fragment. An ordinary link or an unlisted route stays clear. After navigating away, load the opted-in link afresh to resume.
 4. Check the paw in the upper right of the dashboard, below any visible Home Assistant toolbar. Check that it moves up when the toolbar disappears. The light faces inwards on either side. The pet can travel beside the paw without covering it. Tap the three-dot menu, dismiss it and open Taplin separately. Repeat after scrolling and rotating the device. **Move paw** and **Hide pet** release covered controls. Enter edit mode, check both controls disappear, then leave without making changes. Check the [layout measurements](validation.md#native-overlay-coverage).
@@ -129,7 +129,7 @@ A card update within the same renderer preserves an open preview. Finish with **
 
 ## Local pet catalogue
 
-Adopting a manually selected pair requires no additional configuration. For Bubble, Sprout, Ember and the visiting catalogue, an administrator can prepare the optional static artwork from a local Codex Pets checkout. Use revision `ce401e3dd447569191a588c76644cba5ecec8600` for all twelve packages, including Pocket Santa. Pet 010 also accepts the separately pinned Bubble manifest. Its original installer address and sheet are unchanged. Follow the [build instructions](development.md#build-and-inspect) first.
+Adopting a manually selected pair requires no additional configuration. For Bubble, Sprout, Ember and the visiting catalogue, an administrator can prepare the optional static artwork from a local Codex Pets checkout. Use revision `ce401e3dd447569191a588c76644cba5ecec8600` for all eleven packages, including Pocket Santa. Pet 010 also accepts the separately pinned Bubble manifest. Its original installer address and sheet are unchanged. Follow the [build instructions](development.md#build-and-inspect) first.
 
 ```sh
 python3 -I -B scripts/prepare_pets.py "$CODEX_PETS"
@@ -137,7 +137,7 @@ python3 -I -B scripts/prepare_pets.py --check "$CODEX_PETS"
 node tests/adoption.cjs --companions
 ```
 
-Set `CODEX_PETS` to that checkout. The [preparation tool](../scripts/prepare_pets.py) checks each original manifest and image against independent SHA-256 pins and [the module](../src/catalogue.js). Use the published Ember manifest, keeping the offline sample separate. Copy only the 12 verified WebP sheets and eight PNG previews from `dist/` **beside** `taplin.js` in the same versioned directory on the Home Assistant origin. Verify each served digest and the corresponding `image/webp` or `image/png` type. Register only the module. Keep private imports out of the static directory. Add the following option inside each participating view, preserving the existing placement and other keys.
+Set `CODEX_PETS` to that checkout. The [preparation tool](../scripts/prepare_pets.py) checks each original manifest and image against independent SHA-256 pins and [the module](../src/catalogue.js). Use the published Ember manifest, keeping the offline sample separate. Copy only the 11 verified WebP sheets and seven PNG previews from `dist/` **beside** `taplin.js` in the same versioned directory on the Home Assistant origin. Verify each served digest and the corresponding `image/webp` or `image/png` type. Register only the module. Keep private imports out of the static directory. Add the following option inside each participating view, preserving the existing placement and other keys.
 
 ```yaml
 taplin:
@@ -147,7 +147,7 @@ taplin:
 
 The custom view default is off. Under **Pet and movement**, choose a companion to preview it in the open picker. **Use pet** saves the current preview. **Cancel** leaves the previous choice in place. A missing image, integrity mismatch, redirect or unsupported browser leaves the current pet in place. Use the manual picker if necessary. A catalogue entry is a local installation option. The standalone public installer has no access to a private dashboard.
 
-For an update, retain the earlier folder and switch to the complete new folder. Confirm all 21 file hashes. Quick start checks only the three resident sheets. Test a visitor separately. Restore the previous module URL and reload to roll back. For builds that predate catalogue support, remove `pet_catalogue` first. Remove any unwanted saved pet from each affected view and browser before reverting. Disabling the catalogue removes the shortcuts and leaves adoptions intact.
+For an update, retain the earlier folder and switch to the complete new folder. Confirm all 19 file hashes. Quick start checks only the three resident sheets. Test a visitor separately. Restore the previous module URL and reload to roll back. For builds that predate catalogue support, remove `pet_catalogue` first. Remove any unwanted saved pet from each affected view and browser before reverting. Disabling the catalogue removes the shortcuts and leaves adoptions intact.
 
 **Credit.** [Bubble](https://github.com/senyo888/codex-pets/tree/7f054fcbae7c85fcfa0fea74cd02d89962e47215/pets/floaty), [Sprout](https://github.com/senyo888/codex-pets/tree/7f054fcbae7c85fcfa0fea74cd02d89962e47215/pets/sprout) and [Ember](https://github.com/senyo888/codex-pets/tree/7f054fcbae7c85fcfa0fea74cd02d89962e47215/pets/ember) by Senyo, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The optional sheets are unchanged. Taplin crops frames in the browser for playback.
 

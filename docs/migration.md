@@ -95,8 +95,10 @@ Existing floating rules keep their exact paths and audience. Review any previous
 
 ## Visiting friends
 
+The built-in catalogue now offers seven friends. A visitor already saved on a device can stay until you choose **Manage visit → End visit** or invite another friend. An update leaves that local artwork and your regular pet alone. Manual installers should copy only the new file list into a fresh folder and retain the previous complete folder for recovery.
+
 No migration or reimport is required. Builds without visitor support ignore the two account-scoped visitor keys and use the existing view adoption. End a visit before removal to clear the visitor if desired. Preserve existing browser storage and registration settings. For a manual update, switch to the complete matching folder and retain the prior folder for rollback.
 
 ## Seasonal files
 
-Keep a manual installation’s module with all 20 matching images. Pocket Santa needs the published gift sheet in the same versioned folder. Retain the previous folder and registration to roll back. Removing a module does not delete visitors or the local reminder choice. Use **End visit** on an active visitor before removal if you want the regular pet back.
+Keep a manual installation’s module with all 18 matching images. Pocket Santa needs the published gift sheet in the same versioned folder. Retain the previous folder and registration to roll back. Removing a module does not delete visitors or the local reminder choice. Use **End visit** on an active visitor before removal if you want the regular pet back.

@@ -2,7 +2,7 @@
 
 This separate procedure is for testers who received the private ZIP. For a first Marketplace install use the [Taplin installation guide](installation.md).
 
-Use only the trusted [manual kit](distribution.md#private-trial-kit) and a separate empty dashboard. This procedure covers storage-managed dashboard resources on the [tested host](compatibility.md). Use the kit’s own 21 files. The one-file custom build has a different checksum.
+Use only the trusted [manual kit](distribution.md#private-trial-kit) and a separate empty dashboard. This procedure covers storage-managed dashboard resources on the [tested host](compatibility.md). Use the kit’s own 19 files. The one-file custom build has a different checksum.
 
 ## Before you start
 
@@ -26,11 +26,11 @@ shasum -a 256 -c SHA256SUMS
 
 ## Open the offline guide
 
-Open **START-HERE.html** in the unpacked directory. Select the 21 files together to check their names, sizes and SHA-256 values on this device. The guide cannot authenticate itself, access Home Assistant or inspect files you did not select. If the browser cannot check files, use the command above. Keep the guide open for the exact module address and the Card and Floating instructions. If copying fails, copy the selected text manually.
+Open **START-HERE.html** in the unpacked directory. Select the 19 files together to check their names, sizes and SHA-256 values on this device. The guide cannot authenticate itself, access Home Assistant or inspect files you did not select. If the browser cannot check files, use the command above. Keep the guide open for the exact module address and the Card and Floating instructions. If copying fails, copy the selected text manually.
 
 ## Install one resource
 
-1. Create `<config>/www/taplin-<hash>/` under your Home Assistant configuration directory. Match the exact folder name in the guide. The suffix is the first 12 characters of the module SHA-256. Copy only the verified `taplin.js` and 12 WebP sheets and eight PNG previews into it. Files under `/local/` are accessible without signing in. Keep the archive, checksums, documentation, preview and personal files outside `www`.
+1. Create `<config>/www/taplin-<hash>/` under your Home Assistant configuration directory. Match the exact folder name in the guide. The suffix is the first 12 characters of the module SHA-256. Copy only the verified `taplin.js` and 11 WebP sheets and seven PNG previews into it. Files under `/local/` are accessible without signing in. Keep the archive, checksums, documentation, preview and personal files outside `www`.
 2. Compare each served file against `SHA256SUMS`. In the URL replace the initial `www/` with `/local/`. Check that the server returns JavaScript, WebP and PNG with the correct content types. A successful status with a login page is a failure.
 3. In dashboard resources add a single **JavaScript module** using the exact `/local/taplin-<hash>/taplin.js` URL from the kit README. Use no query string for this trial. Reload the test client.
 4. For a standalone card, [use the visual editor](setup.md#put-a-pet-inside-a-card) on an authorised trial view. For the dedicated dashboard, create an empty storage dashboard restricted to administrators. Verify its access setting. In **that new dashboard only**, apply the supplied `dashboard.yaml` in the raw configuration editor. It creates Floating and Card. For a single view the equivalent configuration is below.

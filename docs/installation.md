@@ -66,7 +66,7 @@ In a Sections dashboard, open **Layout** to adjust the card in columns and rows.
 
 ## Check your installation
 
-On the Taplin welcome page select the paw, or on a card select the light. Choose **Quick start → Check installation**. The administrator check in the [Marketplace preview](marketplace-zip.md) reads about 31 MB from Home Assistant. Allow up to a minute. Choose **Back** to stop.
+On the Taplin welcome page select the paw, or on a card select the light. Choose **Quick start → Check installation**. The administrator check in the [Marketplace preview](marketplace-zip.md) reads about 28 MB from Home Assistant. Allow up to a minute. Choose **Back** to stop.
 
 ![A fresh card passes all five installation checks. Floating setup says None saved.](assets/taplin-check.png)
 
@@ -75,7 +75,7 @@ The example uses **1.0.0** as a rehearsal label. Compare the version on your scr
 | Check | What it confirms |
 | --- | --- |
 | Bubble, Sprout and Ember | All three resident sheets match. |
-| Visitors and previews | All nine visitor sheets and eight previews match. |
+| Visitors and previews | The seven friends, Pocket Santa and all seven previews match. |
 | Launcher and version | The displayed version matches the registration. The running launcher and freshly served file agree before and after the artwork checks. |
 | Floating setup | Taplin checks shared floating settings across views. Check individual assignments in [Manage Taplins](setup.md#manage-taplins). |
 | Text assistant listed | Taplin found a compatible assistant for the administrator. Verify resident choices separately. If this is the only failed check, you can still play with your pet. [Set up chat](#what-you-need-for-chat) and choose **Check again**. |

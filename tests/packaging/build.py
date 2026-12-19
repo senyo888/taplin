@@ -42,7 +42,7 @@ def build(folder):
     assert [p["name"] for p in residents] == ["Bubble", "Sprout", "Ember"]
     # Reuse the exact embedded decoder and the existing same-origin SRI loader.
     encoded, _ = json.JSONDecoder().raw_decode(full.split(b"const packagedSheets = ", 1)[1].decode())
-    assert set(encoded) == set(assets) and len(assets) == 20
+    assert set(encoded) == set(assets) and len(assets) == 18
     assert all(b64encode(b).decode() == encoded[n][0] for n, b in assets.items())
     trio = {n: assets[n] for n in names}
     visitors = {n: b for n, b in assets.items() if n not in trio}

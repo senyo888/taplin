@@ -28,6 +28,7 @@ def verify_profiles(module: bytes) -> None:
 
 
 def instructions(folder: str, digest: str) -> bytes:
+    count = 1 + len(PINS) + len(pets["PREVIEWS"])
     return f"""# Taplin · private installation trial
 
 Module SHA-256 `{digest}`. This is an unversioned manual trial. Keep it private.
@@ -38,7 +39,7 @@ Opening the archive performs no installation. Obtain host approval before any li
 1. Compare the ZIP digest with the independent handoff. In a new empty directory unpack
    the ZIP and run `shasum -a 256 -c SHA256SUMS`. Stop on any mismatch.
    Open START-HERE.html locally for the visual walkthrough. Its file check covers
-   only the 21 selected assets. It cannot authenticate the kit or inspect your host.
+   only the {count} selected assets. It cannot authenticate the kit or inspect your host.
 2. Check the host and frontend versions, dashboard ownership, resource management mode,
    working native Assist shortcut and a local built-in pipeline. The trial targets the
    2026.12.2 host with frontend 20261125.5. Other combinations remain unverified.
@@ -47,13 +48,13 @@ Opening the archive performs no installation. Obtain host approval before any li
    matching folder, unmanaged changes or YAML-managed resources. Resolve any collision
    before installing. Never register two copies of this module.
 4. Registration loads code across the host. Anyone who can reach /local can retrieve
-   the module and artwork without logging in. Use only the 21 supplied static files.
+   the module and artwork without logging in. Use only the {count} supplied static files.
    Keep the archive, documentation, licence, credits, backups and all personal files outside www.
 
 ## Isolated trial
 
 1. Create `www/{folder}` under the Home Assistant configuration directory. Copy only
-   the 21 static files. Verify the served files against SHA256SUMS before activation.
+   the {count} static files. Verify the served files against SHA256SUMS before activation.
 2. In dashboard resources add one JavaScript module at
    `/local/{folder}/taplin.js`. Use the exact URL. No overlay is enabled.
 3. Reload the trial client. Try a standalone card first (Visual setup below). For a
@@ -93,7 +94,7 @@ Keep existing registrations. Remove a new trial resource only if unused.
 If access fails use the independent
 preflight recovery route to restore the recorded configuration. Reload affected clients,
 verify native Assist and original controls, and check for duplicate resources. Remove
-only the unchanged 21 files once unreferenced and authorised. Keep a private recovery
+only the unchanged {count} files once unreferenced and authorised. Keep a private recovery
 copy. For an update preserve the old module, sheets and exact resource URL. Switch
 only the existing module URL, preserving any intentional overlay query. Verify both
 views on fresh and returning clients. Restore the old URL and reload to roll back.
@@ -108,9 +109,13 @@ def guide(root: Path, folder: str, files: dict[str, bytes]) -> bytes:
     assets = [dict(name=Path(name).name, bytes=len(data), sha=sha256(data).hexdigest())
               for name, data in sorted(files.items()) if name.startswith(f"www/{folder}/")]
     if len(assets) != 1 + len(PINS) + len(pets["PREVIEWS"]) or not all(tag in template for tag in
-                                   ("@FOLDER@", "@LOGO@", "@FILES@", "@DASHBOARD@", "@SCRIPT@")):
+                                   ("@FOLDER@", "@LOGO@", "@FILES@", "@DASHBOARD@", "@SCRIPT@",
+                                    "@COUNT@", "@SHEETS@", "@PREVIEWS@")):
         raise ValueError("Incomplete installation guide")
     page = (template.replace("@FOLDER@", folder)
+            .replace("@COUNT@", str(len(assets)))
+            .replace("@SHEETS@", str(len(PINS)))
+            .replace("@PREVIEWS@", str(len(pets["PREVIEWS"])))
             .replace("@LOGO@", read(root, "docs/assets/taplin.svg").decode().strip())
             .replace("@DASHBOARD@", escape(files["dashboard.yaml"].decode()))
             .replace("@FILES@", json.dumps(assets, separators=(",", ":"))))

@@ -55,15 +55,15 @@
     Restore the previous URL if needed. Skip adding another module or replacing a dashboard.</p>
   </details>
   <section>
-    <div class="step"><b>1</b><h2>Check the 21 files</h2></div>
-    <p>First compare the ZIP checksum with the maintainer’s separate copy. From the unpacked <code>www/@FOLDER@</code> folder select <strong>taplin.js</strong> and all <strong>12 WebP sheets and eight PNG previews</strong>. They stay on this device.</p>
-    <input id="files" type="file" multiple aria-label="Check the 21 files" aria-describedby="result">
+    <div class="step"><b>1</b><h2>Check the @COUNT@ files</h2></div>
+    <p>First compare the ZIP checksum with the maintainer’s separate copy. From the unpacked <code>www/@FOLDER@</code> folder select <strong>taplin.js</strong> and all <strong>@SHEETS@ WebP sheets and @PREVIEWS@ PNG previews</strong>. They stay on this device.</p>
+    <input id="files" type="file" multiple aria-label="Check the @COUNT@ files" aria-describedby="result">
     <p id="result" role="status">Waiting for files. You can also check SHA256SUMS as described in README.md.</p>
     <noscript>Use the checks in README.md. Copy the module address manually.</noscript>
   </section>
   <section>
-    <div class="step"><b>2</b><h2>Copy the 21 files</h2></div>
-    <p>After verification, create <code>@FOLDER@</code> inside Home Assistant’s <strong>www</strong> folder. Copy only the 21 checked files into it. Anyone with the address can read them.</p>
+    <div class="step"><b>2</b><h2>Copy the @COUNT@ files</h2></div>
+    <p>After verification, create <code>@FOLDER@</code> inside Home Assistant’s <strong>www</strong> folder. Copy only the @COUNT@ checked files into it. Anyone with the address can read them.</p>
     <p>Keep the ZIP, this guide and personal files outside www. Check the hosted files against SHA256SUMS before activation.</p>
   </section>
   <section>
@@ -126,7 +126,7 @@ input.onchange = async () => {
   result.textContent = 'Checking on this device…';
   if (selected.length !== files.length || files.some(item => !selected.some(file => file.name === item.name))) {
     result.dataset.error = '';
-    result.textContent = 'Select just taplin.js and the 12 matching WebP sheets and eight PNG previews together.';
+    result.textContent = 'Select just taplin.js and the @SHEETS@ matching WebP sheets and @PREVIEWS@ PNG previews together.';
     return;
   }
   try {
@@ -142,7 +142,7 @@ input.onchange = async () => {
         return;
       }
     }
-    result.textContent = 'All 21 selected files match this kit. Copy only those files.';
+    result.textContent = 'All @COUNT@ selected files match this kit. Copy only those files.';
   } catch {
     if (run !== revision) return;
     result.dataset.error = '';

@@ -14,11 +14,11 @@ python3 -I -B tests/test_prepare_pets.py
 
 The [package check](distribution.md#offline-package-check) reads the current outputs and runs the trusted local builder again in a temporary directory under `.tmp/`. It prints the module size and three SHA-256 digests. A mismatch leaves your original files intact for comparison. The package tests modify disposable copies only.
 
-Open `dist/preview.html` as a local file. [Try the controls](configuration.md). The build prints SHA-256 digests and overwrites only the two generated files under ignored `dist/`. The module opens with the [MIT licence](../LICENSE) and [pet credits](../THIRD_PARTY_NOTICES.md) in a comment. The builder checks the [master SVG](assets/taplin.svg) against its reviewed SHA-256 and checks the paw structure before embedding it in [the two icons](../src/brand.js). A change to the master requires review of the markup, both digest pins and how the compact paw renders. No image request is needed. See [the builder](../scripts/build.py) for the exact source order. A linked output or build directory stops the build before either file changes. The preview inlines this module verbatim. A separate script combines the same icons and conversation helper with [the synthetic view](../fixtures/dashboard.html), [demo assistant](../fixtures/assist.js) and [fake host](../fixtures/host.js). The build embeds the original [Ember sample and artwork](pets.md#provenance) only in the standalone preview. The module contains 12 pinned manifests, including the [renamed Bubble package](pets.md#launch-companions). Optional dashboard artwork is prepared separately. Its content security policy blocks external resources. External download links leave the demo in a new tab when activated. Keep the preview local. Use the module only in an authorised [isolated trial](lab.md).
+Open `dist/preview.html` as a local file. [Try the controls](configuration.md). The build prints SHA-256 digests and overwrites only the two generated files under ignored `dist/`. The module opens with the [MIT licence](../LICENSE) and [pet credits](../THIRD_PARTY_NOTICES.md) in a comment. The builder checks the [master SVG](assets/taplin.svg) against its reviewed SHA-256 and checks the paw structure before embedding it in [the two icons](../src/brand.js). A change to the master requires review of the markup, both digest pins and how the compact paw renders. No image request is needed. See [the builder](../scripts/build.py) for the exact source order. A linked output or build directory stops the build before either file changes. The preview inlines this module verbatim. A separate script combines the same icons and conversation helper with [the synthetic view](../fixtures/dashboard.html), [demo assistant](../fixtures/assist.js) and [fake host](../fixtures/host.js). The build embeds the original [Ember sample and artwork](pets.md#provenance) only in the standalone preview. The module contains 11 pinned manifests, including the [renamed Bubble package](pets.md#launch-companions). Optional dashboard artwork is prepared separately. Its content security policy blocks external resources. External download links leave the demo in a new tab when activated. Keep the preview local. Use the module only in an authorised [isolated trial](lab.md).
 
 ### Custom repository rehearsal
 
-Start with the verified base build and the 20 [pinned images](lab.md#local-pet-catalogue) in `dist/`. Run from the repository root with locally installed tools.
+Start with the verified base build and the 18 [pinned images](lab.md#local-pet-catalogue) in `dist/`. Run from the repository root with locally installed tools.
 
 For the current Marketplace trial, follow [Build and verify the ZIP](marketplace-zip.md#build-and-verify). It includes the managed settings and the administrator’s full installation check. The following commands reproduce the earlier single-file comparison.
 
@@ -35,14 +35,14 @@ The [browser test](../tests/custom-install.cjs) runs offline using the Playwrigh
 
 ### Private installation rehearsal
 
-After preparing the 20 [local catalogue images](lab.md#local-pet-catalogue), run the following from the project root.
+After preparing the 18 [local catalogue images](lab.md#local-pet-catalogue), run the following from the project root.
 
 ```sh
 python3 -I -B tests/test_private_candidate.py
 python3 -I -B scripts/private_candidate.py
 ```
 
-The optional kit tests skip without the sheets. The builder requires all 20 images. It prints the archive hash and the ignored local path. Repeat to verify reproducibility. See [kit contents](distribution.md#private-trial-kit) and [manual test instructions](manual-trial.md). Nothing is uploaded or registered.
+The optional kit tests skip without the sheets. The builder requires all 18 images. It prints the archive hash and the ignored local path. Repeat to verify reproducibility. See [kit contents](distribution.md#private-trial-kit) and [manual test instructions](manual-trial.md). Nothing is uploaded or registered.
 
 ### Updating an earlier preview
 
@@ -97,11 +97,11 @@ For a repeatable household stability check after preparing the catalogue, run `n
 
 For [visitor recovery](validation.md#visitor-recovery-and-memory), run `node tests/visitor-reliability.cjs --companions`, `node tests/visitor-origin.cjs --companions` and `node tests/resident-soak.cjs --companions --visitor`. They use the local Panel candidate and prepared artwork. The guest endurance run prints the served digest and samples backing storage where Chromium exposes it. No Home Assistant login or running server is required.
 
-For [Manage Taplins](setup.md#manage-taplins), prepare the 20 local images as in the [Marketplace ZIP trial](marketplace-zip.md#build-and-verify). Run `node tests/manage.cjs --companions` for the manual and Marketplace modules. Add `--screens` for private synthetic phone and tablet captures. Run `node tests/packaging/durable.cjs` to check settings, access changes and recovery alongside the wizard.
+For [Manage Taplins](setup.md#manage-taplins), prepare the 18 local images as in the [Marketplace ZIP trial](marketplace-zip.md#build-and-verify). Run `node tests/manage.cjs --companions` for the manual and Marketplace modules. Add `--screens` for private synthetic phone and tablet captures. Run `node tests/packaging/durable.cjs` to check settings, access changes and recovery alongside the wizard.
 
 The [setup suite](../tests/setup.cjs) uses a synthetic registry, users and dashboard. With local artwork available, run `node tests/setup.cjs --companions --capture` for local phone and tablet captures in the ignored evidence folder.
 
-With all 20 pinned images prepared, build the private kit. Use the exact archive printed by the builder. Test the guide over a local file URL with browser networking disabled.
+With all 18 pinned images prepared, build the private kit. Use the exact archive printed by the builder. Test the guide over a local file URL with browser networking disabled.
 
 ```sh
 python3 -I -B scripts/private_candidate.py

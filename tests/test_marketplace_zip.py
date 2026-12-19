@@ -15,6 +15,11 @@ images.update({f"{k}-{v[:12]}.png": v for k, v in kit["pets"]["PREVIEWS"].items(
 
 
 class ArchiveTests(unittest.TestCase):
+    def test_curated_catalogue(self):
+        friends = {"bella", "aetherwing", "aethercore", "aethermite", "aetherbite", "calian", "scarlet"}
+        self.assertEqual(set(kit["pets"]["PREVIEWS"]), friends)
+        self.assertEqual(set(kit["PINS"]), friends | {"floaty", "sprout", "ember", "pocket-santa"})
+
     def test_reject_substitutions_and_noncanonical_archives(self):
         files = {"taplin.js": b"launcher", "ember.webp": b"image"}
         expected = build["archive"](files)
@@ -64,10 +69,13 @@ class ArchiveTests(unittest.TestCase):
         self.assertEqual(data, build["archive"](dict(reversed(list(other.items())))))
         with ZipFile(BytesIO(data)) as payload:
             self.assertEqual(payload.namelist(), sorted([*images, "taplin.js"]))
-            self.assertEqual(len(payload.infolist()), 21)
+            self.assertEqual(len(payload.infolist()), 19)
             for name, pin in images.items():
                 self.assertEqual(sha256(payload.read(name)).hexdigest(), pin)
             source = payload.read("taplin.js")
+            # Installation verifies the launcher before and after fetching all artwork.
+            transfer = sum(i.file_size for i in payload.infolist()) + len(source)
+            self.assertIn(f"about {round(transfer / 1_000_000)} MB".encode(), source)
             head, body = source.split(b"\n", 1)
             self.assertIn(sha256(body).hexdigest().encode(), head)
             self.assertIn(version.encode(), body)

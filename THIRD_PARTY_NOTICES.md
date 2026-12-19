@@ -26,11 +26,6 @@ The following works are licensed under [CC BY 4.0](https://creativecommons.org/l
 - [Aetherbite](https://github.com/senyo888/codex-pets/tree/7ec8850648ff506ac433c1e3d33bbe8d8a10fdc6/pets/aetherbite) by Senyo
 - [Calian](https://github.com/senyo888/codex-pets/tree/7ec8850648ff506ac433c1e3d33bbe8d8a10fdc6/pets/calian) by Senyo
 - [Scarlet](https://github.com/senyo888/codex-pets/tree/7ec8850648ff506ac433c1e3d33bbe8d8a10fdc6/pets/scarlet) by Senyo
-- [Áureo](https://github.com/senyo888/codex-pets/tree/7ec8850648ff506ac433c1e3d33bbe8d8a10fdc6/pets/aureo) by [@0MartinSmith0](https://github.com/0MartinSmith0)
-
-Áureo was [contributed by @0MartinSmith0](https://github.com/senyo888/codex-pets/issues/24) with artwork and animation generated
-using OpenAI ImageGen. The chest emblem is part of the character. No affiliation
-with or endorsement by OpenAI or trademark permission is implied.
 
 These credits apply to the named packages and profiles. Custom imports retain
 their respective terms. Taplin bundles no third-party JavaScript libraries.

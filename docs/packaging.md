@@ -2,6 +2,8 @@
 
 **Offline comparison, 16 December 2026.** The four candidates use the same artwork and launcher sources. No installer, host, release or product behaviour changed. The [custom Marketplace plan](distribution.md#custom-repository-candidate) remains in effect pending a distribution decision.
 
+The figures below use the earlier 20-image catalogue. The current kit has 18 images. Rebuild it before making size comparisons.
+
 ## Recommendation for review
 
 Install the complete catalogue on Home Assistant once, as separate files beside a small module, **if the custom Dashboard installer supports it**. In first-time setup, offer **Adopt a pet** with three small portraits. Tapping **Adopt Ember** should load and check Ember, then save the choice through the existing adoption flow. Keep the picker available until that succeeds. Show a retry for a failed selection and preserve the previous choice. A new device should be able to display its configured pet without a three-pet setup step. Availability of artwork does not synchronise individual preferences.
@@ -55,7 +57,7 @@ The [failure suite](../tests/packaging/check.cjs) exercised both engines. It cov
 
 ### Repeat locally
 
-Use the [development prerequisites](development.md#test-offline), the verified base build and all 20 pinned files already present in `dist/`. Use a private temporary log. Run timing separately from other browser work.
+Use the [development prerequisites](development.md#test-offline), the verified base build and all 18 pinned files already present in `dist/`. Use a private temporary log. Run timing separately from other browser work.
 
 ```sh
 python3 -IB scripts/check_package.py

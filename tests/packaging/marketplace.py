@@ -80,7 +80,13 @@ def historic(current, full):
         prior = {Path(n).name: archive.read(n) for n in archive.namelist() if n.startswith("www/")}
     if digest(prior[JS]) != "7361a19fa5de27be9b3c3a84f0eb86fe00214e2551d28eacbf4def26b5f7842c":
         raise ValueError("Unknown previous loader")
-    approve(prior, {**current, JS: prior[JS]})
+    # The pinned historical kit included a retired visitor and its preview.
+    # Compare every retained file and refuse any other difference in membership.
+    retired = set(prior) - set(current)
+    if len(retired) != 2 or {Path(n).suffix for n in retired} != {".png", ".webp"}:
+        raise ValueError("Unexpected historical catalogue delta")
+    approve({n: b for n, b in prior.items() if n not in retired}, {**current, JS: prior[JS]})
+    must_fail(approve, {**current, **{n: prior[n] for n in retired}}, current)
     return prior, older, "historical"
 
 
@@ -89,8 +95,8 @@ def rehearse(directory, *, managed=False):
     full = single["dist/" + JS]
     current = {Path(n).name: data for n, data in CUSTOM["kit"]["contents"](ROOT).items()
                if n.startswith("www/")}
-    assert len(current) == 21 and len([n for n in current if n.endswith(".webp")]) == 12
-    assert len([n for n in current if n.endswith(".png")]) == 8
+    assert len(current) == 19 and len([n for n in current if n.endswith(".webp")]) == 11
+    assert len([n for n in current if n.endswith(".png")]) == 7
     assert json.loads(single["hacs.json"]) == {
         "name": "Taplin", "filename": JS, "homeassistant": "2026.12.2"}
     if managed:

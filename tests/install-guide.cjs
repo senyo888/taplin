@@ -16,7 +16,7 @@ const read = member => execFileSync('python3',['-I','-B','-c',
 const assets = read('').toString().split('\n').filter(n=>n.startsWith('www/')).reverse().map(name=>({
   name:path.basename(name), buffer:read(name), mimeType:name.endsWith('.js')?'text/javascript':name.endsWith('.png')?'image/png':'image/webp'
 }));
-assert.equal(assets.length,21);
+assert.equal(assets.length,19);
 assert.ok(assets.find(file=>file.name==='taplin.js').buffer.equals(moduleBytes));
 const expected = '/local/taplin-'+digest(moduleBytes).slice(0,12)+'/taplin.js';
 const yaml = read('dashboard.yaml').toString();
@@ -60,7 +60,7 @@ async function exercise(browser,width,height,colorScheme) {
     await files.setInputFiles([{...assets[0],buffer:changed},...assets.slice(1)]);
     await state('does not match');
     await files.setInputFiles(assets);
-    await state('All 21 selected files match');
+    await state('All 19 selected files match');
     assert.equal(await files.inputValue(),'');
     if(process.argv.includes('--capture') && browser.browserType().name()==='webkit') {
       const dir='test-results/onboarding';

@@ -494,8 +494,6 @@ function visitorPicker({root, dialog, slot, parent, invitation, decode, apply, l
       animation = new PetMotion(portrait,null,true);
       animation.use(pet);
       content.append(profile);
-      if (entry?.id === 'aureo') content.append(element('p',
-        'Reviewed with limitations. Some leftward looks face right.'));
       if (seasonal) {
         if (pet.motions.wave && !matchMedia('(prefers-reduced-motion: reduce)').matches) animation.play('wave','idle');
         const story = profile.querySelector('p');
@@ -525,7 +523,7 @@ function visitorPicker({root, dialog, slot, parent, invitation, decode, apply, l
         content.append(warning,row(action('Maybe later',exit),confirm));
       }
       const source = seasonal ? pocketSanta : entry;
-      if (source) content.append(element('p', source.id === 'aureo' ? 'Áureo by @0MartinSmith0' : source.name + ' by Senyo','visitor-byline'), credit(source.id));
+      if (source) content.append(element('p', source.name + ' by Senyo','visitor-byline'), credit(source.id));
       report('');
     } catch {
       if (existing && !signal.aborted) content.append(endVisit());

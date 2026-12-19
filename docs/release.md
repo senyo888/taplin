@@ -39,7 +39,7 @@ Follow the [promotion sequence](distribution.md#promotion-sequence) before using
 | Item | Status |
 | --- | --- |
 | First route | Marketplace custom repository, Dashboard category. Default catalogue submission comes later. |
-| Intended deliverable | A Marketplace dashboard plugin with three residents, eight year-round visitors and Pocket Santa as a special guest. The [verified ZIP](marketplace-zip.md) is a private preview. |
+| Intended deliverable | A Marketplace dashboard plugin with three residents, seven year-round visitors and Pocket Santa as a special guest. The [verified ZIP](marketplace-zip.md) is a private preview. |
 | Known limits | Requires Core 2026.12.2 or later. [Private Linux trials](installer-trial.md) covered local release fixtures. Public discovery and automatic version ordering are unverified. Use the managed settings candidate for installation tests. Media permissions, tilt and keyboard behaviour vary. |
 | First installation | [Add the custom Dashboard repository](installation.md#custom-marketplace-repository), install Taplin, [add the manager](sidebar.md), verify the five checks and test a standalone card separately. Confirm removal and recovery separately. |
 | Credits | [MIT software](../LICENSE) · [Pet artwork and profiles](../THIRD_PARTY_NOTICES.md) under CC BY 4.0 · [Brand assets](brand.md) |

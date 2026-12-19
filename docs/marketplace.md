@@ -54,7 +54,7 @@ The reproduction is specific to managed URL replacement. It does not explain ear
 
 ## Repeat locally
 
-Use the [existing development tools](development.md#test-offline) and the 20 verified images alongside the base build. No network is needed. The browser command includes the package checks. Both commands use temporary directories.
+Use the [existing development tools](development.md#test-offline) and the 18 verified images alongside the base build. No network is needed. The browser command includes the package checks. Both commands use temporary directories.
 
 ```sh
 python3 -IB tests/packaging/marketplace.py

@@ -82,7 +82,7 @@ People sharing the same account and browser see the same saved pet. Other script
 
 The [three profiles](pets.md#meet-your-pet) are local display text. Reading one makes no request and stores nothing. An explicit source or licence click opens a new tab without a referrer. No profile text comes from an imported file or enters Assist.
 
-The [single-file candidate](distribution.md#custom-repository-candidate) includes 12 public sheets and eight previews in the module, even on views where no pet is visible. Decoding and checking an embedded pet needs no separate server request. No personal import or saved preference belongs in that module.
+The [single-file candidate](distribution.md#custom-repository-candidate) includes 11 public sheets and seven previews in the module, even on views where no pet is visible. Decoding and checking an embedded pet needs no separate server request. No personal import or saved preference belongs in that module.
 
 The manual kit’s optional [local catalogue](lab.md#local-pet-catalogue) requests local PNG thumbnails near the visible part of the friend gallery and a pinned sheet when you choose a preview. Catalogue searches filter names on this device and disappear when you close the picker. The local server may log thumbnail requests too. On a configured floating view it can also request the named default after confirming there is no saved adoption. This does not save a choice. A missing or invalid sheet leaves the built-in drawing available. Cancelling after selection cannot undo that request. The request omits credentials and referrer, rejects redirects and uses browser integrity checking. The local server may log the requested filename. Normal browser caching may retain public sheet bytes after removing an adoption. Custom imports stay local. No link can supply a catalogue URL or trigger a write.
 
@@ -121,7 +121,7 @@ The lakeside scene is drawn locally with static SVG and CSS. Turning it off save
 
 ## Visual setup
 
-Quick start stores no visit flag. Only an administrator can start **Check installation**. It reads resources and pipelines. The [Marketplace preview](marketplace-zip.md) also reads the dashboard list and Taplin settings if present. It fetches the launcher and 20 packaged images from the same origin without credentials or browser caching, about 31 MB in total. It leaves imported pets alone. The manual and embedded trials check only the three resident sheets when enabled.
+Quick start stores no visit flag. Only an administrator can start **Check installation**. It reads resources and pipelines. The [Marketplace preview](marketplace-zip.md) also reads the dashboard list and Taplin settings if present. It fetches the launcher and 18 packaged images from the same origin without credentials or browser caching, about 28 MB in total. It leaves imported pets alone. The manual and embedded trials check only the three resident sheets when enabled.
 
 The check displays no account or assistant names. Back cancels file requests, stops further settings reads and discards late replies. Existing Home Assistant and server logging still applies. The separate offline guide checks selected files on this device and writes an address or dashboard example to the clipboard only on a copy action.
 

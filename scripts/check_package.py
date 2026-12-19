@@ -15,7 +15,7 @@ PREVIEW = "preview.html"
 # Review licence or attribution changes before accepting new notice bytes.
 NOTICES = {
     "LICENSE": "9808affd66dab170674910708b960b846375f463ae3ad77e49a25cac8a80eade",
-    "THIRD_PARTY_NOTICES.md": "0d4e856ceb0b898c5ae5aab38bd8343179abed2f0bc6fc296645fe99114744ec",
+    "THIRD_PARTY_NOTICES.md": "ec586c7c293e9382d548c57a315fca4b4d3a28bdc6e096d4211c81997b1cf1dd",
 }
 # These images can carry a stale wordmark even under the right filename.
 # Recheck the rendered artwork at phone and desktop widths before repinning.

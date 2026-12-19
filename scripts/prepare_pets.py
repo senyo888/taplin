@@ -53,10 +53,6 @@ PACKAGE_HASHES = {
         "effe3a428030078bb27bc708e603a1816beff0d32956f427ff92dfdade0a6133",
         "f94405dc13396f703b600f4462342d5928ec7716461c86ad96551fec63b54840",
     ),
-    "aureo": (
-        "69a8294e23d9a581221de637164b339504aa4000f9aa9cd3cd091e6eedddc59c",
-        "614dabf05306723f15415b2ae7ecae47ba4e9437ffd5083a437303f763e67098",
-    ),
     # Codex Pets 012 at ce401e3dd447569191a588c76644cba5ecec8600. The published jump offers a gift.
     "pocket-santa": (
         "c3c544fbc8959ba4fa47c90dd1df66c671aec97412fa86235a9eb4ad771a6cab",
@@ -71,7 +67,6 @@ PREVIEWS = {
     "aetherbite": "4583419284ecef767ec1fae6ccbe832ad1852239a8ec9a03634e298e385f8d3a",
     "calian": "a571bedbe0e02be641f13da0b12540920ecd06b8947dfb1757e55814dd390809",
     "scarlet": "86c46b80845ae6ea70f4b19e60b8a9f7b67cd3bf8d2315d2642b093fae532292",
-    "aureo": "9f9b57a1fedb2bcb00d5b2c622bdafde284337ca5021a4e5ead114fccee26054"
 }
 
 def verify_preview(entry: dict, data: bytes) -> bytes:

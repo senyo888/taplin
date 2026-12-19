@@ -2,6 +2,8 @@
 
 ## Private candidate
 
+- The picker offers seven year-round visiting friends. Pocket Santa remains a separate special guest. Existing saved visits and custom imports stay on the device.
+
 - Both editors flag assistants whose names still look identical after Taplin adds pipeline IDs. Administrators can rename those assistants in Home Assistant or choose others.
 - Leaving the installation check stops further settings lookups even when a request is still in flight.
 - The local builder checks both output files and the build directory for links before replacing either file.
@@ -35,7 +37,7 @@
 - Administrators can [manage floating Taplins](docs/setup.md#manage-taplins) in one place. Search assignments, spot missing tabs, edit assistant choices or copy settings to another tab for the same audience. The manager closes when the administrator session changes.
 - A saved guest such as Pocket Santa now appears separately in the manager on the browser that invited them. Search finds your hosting assignments and copying a setup leaves the visitor in place.
 
-- The [Marketplace ZIP](docs/marketplace-zip.md) now has a reproducible 21-file build. On request, administrators can check the installed version, artwork, floating setup and assistant list. The check catches a launcher change during an update even when the resource address stays the same.
+- The [Marketplace ZIP](docs/marketplace-zip.md) now has a reproducible 19-file build. On request, administrators can check the installed version, artwork, floating setup and assistant list. The check catches a launcher change during an update even when the resource address stays the same.
 
 - The [Marketplace candidate](docs/installer-trial.md) now requires Home Assistant 2026.12.2 or later. Linux trials verified migration of a legacy fixture and recovery from an interrupted registration by reinstalling the current version.
 
@@ -73,7 +75,7 @@
 
 - Introduce Taplin with a [first installation guide](docs/installation.md), an illustrated [tour](docs/tour.md) and a [single-file trial](docs/validation.md#single-file-lab-trial). Custom Marketplace installation is planned and still requires verification.
 
-- Verify the 21 private kit files offline in START-HERE.html. Open Quick start from the paw or card light. Administrators can check a running installation without sending a message.
+- Verify the 19 private kit files offline in START-HERE.html. Open Quick start from the paw or card light. Administrators can check a running installation without sending a message.
 
 - Configure a floating companion by dashboard, tab and audience with [Set up Taplin](docs/setup.md). Review and undo a single change. Add a resizable standalone Taplin card through the Home Assistant card editor.
 

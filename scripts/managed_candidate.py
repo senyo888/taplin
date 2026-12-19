@@ -12,7 +12,7 @@ read = CUSTOM["read"]
 
 def compose(module: bytes, *, split: bool, marketplace: bool = False) -> bytes:
     """Use checked extension points against the verified manual and embedded sources."""
-    if split and sha256(module).hexdigest() != "35ea9024921606ec88658060c78605dc026258aca90dd18f466eff7d5de25cd7":
+    if split and sha256(module).hexdigest() != "d1d54fca875af463cc4dacaac43f812c3bd0aa8002985164b7d2af4e61101657":
         raise ValueError("Re-review the managed adapter before changing the manual base")
     source = module.decode()
 
@@ -113,7 +113,7 @@ def compose(module: bytes, *, split: bool, marketplace: bool = False) -> bytes:
         change("function quickStart(parent,", fragment("installation") + "\nfunction quickStart(parent,")
         section("  find('#disclosure').textContent = catalogue", "  next.hidden = hidden;\n  let job;",
                 "  find('#disclosure').textContent = 'Checks the version, settings, assistants and all pet files. "
-                "Reads about 31 MB from Home Assistant.';\n")
+                "Reads about 28 MB from Home Assistant.';\n")
         section("    row('Module registration',", "    row('Text assistant listed',",
                 "    marketplaceChecks(row, admin, stillHere);\n")
         change("function row(label, task) {", "function row(label, task, summary = () => 'Verified') {")
