@@ -49,10 +49,13 @@
 <main>
   <header>@LOGO@<div><h1>Install Taplin</h1><p>Home Assistant AI companion</p></div></header>
   <p>Use an administrator account. This guide works offline and makes no changes to Home Assistant.</p>
-  <details><summary>Already have Taplin? Update safely</summary>
-    <p>Keep the previous folder and record the full resource URL privately. Follow steps 1 and 2 below.
-    Edit the existing module path, keeping everything from the question mark onwards. Reload and check your existing views at step 5.
-    Restore the previous URL if needed. Skip adding another module or replacing a dashboard.</p>
+  <p>For manual installations only. If you used Marketplace or HACS, update through that installer.</p>
+  <details><summary>Updating a manual installation?</summary>
+    <p>Keep the previous folder, resource ID and full URL privately. Follow steps 1 and 2 only.
+    Stop unless you can identify one existing manual registration. Change just its path to
+    <code>/local/@FOLDER@/taplin.js</code>, keeping everything from the question mark onwards.</p>
+    <p>Reload a returning client and a fresh one. Check the served files and the pet and assistant on each
+    assigned view. Leave saved choices intact. If a check fails, restore the previous URL and reload.</p>
   </details>
   <section>
     <div class="step"><b>1</b><h2>Check the @COUNT@ files</h2></div>
@@ -68,7 +71,7 @@
   </section>
   <section>
     <div class="step"><b>3</b><h2>Register one module</h2></div>
-    <p>In Home Assistant open <strong>Settings → Dashboards → ⋮ → Resources</strong>. For a new install, add a <strong>JavaScript module</strong> with this address.</p>
+    <p>In Home Assistant open <strong>Settings → Dashboards → ⋮ → Resources</strong>. For a first install, stop if Taplin is already registered. Otherwise add a <strong>JavaScript module</strong> with this address.</p>
     <div class="copy"><code id="url">/local/@FOLDER@/taplin.js</code><button data-copy="url">Copy address</button></div>
     <p id="url-status" role="status"></p>
     <p>Reload Home Assistant. No pet appears until you add a card or view.</p>
@@ -104,7 +107,7 @@
   </section>
   <section>
     <div class="step"><b>5</b><h2>Check your first visit</h2></div>
-    <p>Return to the starter card’s light or the dedicated dashboard’s settings. Open <strong>Quick start → Check installation</strong>. Review any failed checks. Choose <strong>Back → Choose a pet</strong> and confirm <strong>Use pet</strong> to save it for that view in this browser.</p>
+    <p>Return to the starter card’s light or the dedicated dashboard’s settings. Open <strong>Quick start → Check installation</strong>. Review any failed checks. Choose <strong>Back → Choose a pet</strong>. Select <strong>Adopt pet</strong> to keep the default or preview another pet and select <strong>Use pet</strong>. Your choice is saved for that view in this browser.</p>
     <p>Tap your pet to open Assist. Choose an available assistant if prompted. Close without sending. Keep the normal Home Assistant shortcut available.</p>
     <details><summary>Can’t see Taplin?</summary>
       <p>Check the exact address, module type and folder, then reload. Exit edit mode. If Resources is unavailable, check your administrator access and resource management mode. Keep your app data intact.</p>

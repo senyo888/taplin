@@ -17,7 +17,7 @@ function build(directory) {
   const report = JSON.parse(execFileSync('python3',['-IB',path.join(__dirname,'marketplace.py'),
     '--managed',directory],{encoding:'utf8'}));
   assert.equal(report.previous,'synthetic');
-  const modules = {};
+  const modules = {}, hashes = {};
   let artwork;
   for (const [version,pins] of Object.entries(report.versions)) {
     const read = (file,expected) => {
@@ -31,9 +31,10 @@ function build(directory) {
     artwork = {file,sheet};
     modules[version] = {split:read('taplin.js',pins.assets['taplin.js']),
       standalone:gzipSync(read('embedded.js',pins.embedded))};
+    hashes[version] = {split:pins.assets['taplin.js'],standalone:pins.embedded};
     console.log(version,pins.assets['taplin.js'],pins.embedded,pins.zip);
   }
-  return {modules,...artwork};
+  return {modules,hashes,...artwork};
 }
 
 async function serve(files) {
@@ -53,7 +54,8 @@ async function serve(files) {
     if (req.url===moduleURL(state.version)) {
       headers['Content-Type']='text/javascript';
       if (state.format==='standalone') headers['Content-Encoding']='gzip';
-      body=files.modules[state.version][state.format];
+      const served=state.mode==='stale'?'A':state.version;
+      body=files.modules[served][state.format];
     } else if (req.url===prefix+files.file && state.format==='split') {
       if (req.headers.cookie || req.headers.authorization || req.headers.referer) return reject();
       headers['Content-Type']='image/webp';
@@ -83,7 +85,7 @@ async function serve(files) {
 }
 
 // Use an explicit card to keep the test independent of account enrolment.
-async function mount({url,cancelOn}) {
+async function mount({url,integrity,cancelOn}) {
   window.attempts=[];
   let firstSignal;
   const original=window.fetch;
@@ -107,7 +109,17 @@ async function mount({url,cancelOn}) {
     }
     return request;
   };
-  await import(url);
+  // Have the browser verify the actual decoded bytes, including cache hits.
+  // A second fetch would change the cache behaviour this fixture measures.
+  await new Promise((resolve,reject)=>{
+    const script=document.createElement('script');
+    script.type='module';
+    script.integrity=integrity;
+    script.src=url;
+    script.onload=resolve;
+    script.onerror=()=>reject(new Error('Launcher load or integrity check failed'));
+    document.head.append(script);
+  });
   const {root,view,grid}=window.lab;
   root.hass.user={id:'a'.repeat(32),is_admin:false,is_owner:false};
   view.index=0;
@@ -132,8 +144,9 @@ async function exercise(browser,host,files,format,mode) {
       window.Date=new Proxy(Date,{construct:(D,args)=>new D(...(args.length?args:[2026,5,15,12]))});
     });
     page.on('pageerror',e=>{
+      if (mode==='stale' && e.message==='Cannot load script due to integrity mismatch') return;
       // WebKit also reports the first, cached failure during repair.
-      if (mode!=='healthy' && e.message.endsWith('/'+files.file+' due to access control checks.')) return;
+      if (['missing','corrupt'].includes(mode) && e.message.endsWith('/'+files.file+' due to access control checks.')) return;
       host.issues.push(e.message.slice(0,120));
     });
     async function visit(version,attempts,{afterRepair=false}={}) {
@@ -142,7 +155,8 @@ async function exercise(browser,host,files,format,mode) {
       await page.goto(host.origin+'/rooms/card');
       await page.evaluate(nativeDashboard,'hui-masonry-view');
       const cancelOn=mode==='cancel'?1:mode==='cancel-retry'?2:0;
-      await page.evaluate(mount,{url:moduleURL(version),cancelOn});
+      const integrity='sha256-'+Buffer.from(files.hashes[version][format],'hex').toString('base64');
+      await page.evaluate(mount,{url:moduleURL(version),integrity,cancelOn});
       const modules=await page.evaluate(()=>performance.getEntriesByType('resource')
         .map(e=>new URL(e.name)).filter(u=>u.pathname.endsWith('/taplin.js')).map(u=>u.pathname+u.search));
       assert.deepEqual(modules,[moduleURL(version)]);
@@ -185,6 +199,11 @@ async function exercise(browser,host,files,format,mode) {
       // Large modules may be evicted. A rollback must never load the wrong version.
       const back=await visit('A',normal);
       assert.ok(back.length===0 || (back.length===1 && back[0]===moduleURL('A')));
+    } else if (mode==='stale') {
+      // Correct address, valid JavaScript, wrong version. No card may mount.
+      await assert.rejects(visit('B',normal),/Launcher load or integrity check failed/);
+      assert.deepEqual(host.requests,[moduleURL('B')]);
+      assert.equal(await page.evaluate(()=>!!customElements.get('taplin-card')),false);
     } else if (mode==='cancel'||mode==='cancel-retry') {
       const attempts=mode==='cancel'?normal:['default','reload'];
       assert.deepEqual(await visit('B',attempts),[moduleURL('B')]);
@@ -215,10 +234,11 @@ async function exercise(browser,host,files,format,mode) {
         proxy:{server:host.origin,bypass:'127.0.0.1'},args:engine===chromium?
           ['--disable-background-networking','--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1']:[]});
       try {
-        for(const mode of ['healthy','missing','corrupt','cancel','cancel-retry']){
+        for(const mode of ['healthy','stale','missing','corrupt','cancel','cancel-retry']){
           await exercise(browser,host,files,'split',mode);
         }
         await exercise(browser,host,files,'standalone','healthy');
+        await exercise(browser,host,files,'standalone','stale');
       } finally {await browser.close();}
     }
     assert.deepEqual(host.issues,[]);

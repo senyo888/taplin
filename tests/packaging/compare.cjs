@@ -152,7 +152,13 @@ async function serve({report,modules,images}) {
     res.end(body);
   });
   server.on('connect',(_,socket)=>socket.destroy());
-  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+  await new Promise((resolve,reject)=>{
+    server.once('error',reject);
+    server.listen(0,'127.0.0.1',()=>{
+      server.off('error',reject);
+      resolve();
+    });
+  });
   const origin='http://127.0.0.1:'+server.address().port;
   return {origin,ledger,issues,failure,server,report};
 }

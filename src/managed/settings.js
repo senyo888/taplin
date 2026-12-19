@@ -121,6 +121,10 @@ async function readSettings(read) {
       settingsRequire(exactSettings(doc,settingsDocument(text,revision)));
     }
   }
+  // An installer can replace or remove the module while a dashboard read is pending.
+  // Check the same ID and exact URL before using even an empty settings result.
+  const latest = registeredModule(await read('lovelace/resources'),false);
+  settingsRequire(latest && latest.id === item.id && latest.url === item.url);
   return { id:item.id, resource:item.url, owner, revision, url:settingsAddress(text), text };
 }
 

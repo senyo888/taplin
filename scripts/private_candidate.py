@@ -44,17 +44,30 @@ Opening the archive performs no installation. Obtain host approval before any li
    working native Assist shortcut and a local built-in pipeline. The trial targets the
    2026.12.2 host with frontend 20261125.5. Other combinations remain unverified.
 3. Record current resource URLs, dashboard config and file hashes privately. Confirm a
-   recovery route independent of the frontend. Stop for an existing Taplin registration,
-   matching folder, unmanaged changes or YAML-managed resources. Resolve any collision
-   before installing. Never register two copies of this module.
+   recovery route independent of the frontend. Stop for a matching destination folder,
+   unmanaged changes, YAML-managed resources or multiple Taplin registrations.
+   For Marketplace or HACS use the original installer and stop here.
 4. Registration loads code across the host. Anyone who can reach /local can retrieve
    the module and artwork without logging in. Use only the {count} supplied static files.
    Keep the archive, documentation, licence, credits, backups and all personal files outside www.
 
-## Isolated trial
+## Stage the verified files
 
-1. Create `www/{folder}` under the Home Assistant configuration directory. Copy only
-   the {count} static files. Verify the served files against SHA256SUMS before activation.
+Create `www/{folder}` under the Home Assistant configuration directory. Copy only
+the {count} static files. Verify the served files against SHA256SUMS before activation.
+
+## Update one existing manual installation
+
+Keep the old folder, resource ID, full URL and configuration. Use the existing
+manual registration only. Check for concurrent changes. Change just its path to
+`/local/{folder}/taplin.js`, keeping the entire query string. Reload returning
+and fresh clients. Verify the new files, existing pet and assistant on each assigned
+view without changing the selection. Restore the old URL and configuration and
+reload if a check fails. Skip the first installation steps.
+
+## First manual installation
+
+1. Stop if any Taplin registration already exists.
 2. In dashboard resources add one JavaScript module at
    `/local/{folder}/taplin.js`. Use the exact URL. No overlay is enabled.
 3. Reload the trial client. Try a standalone card first (Visual setup below). For a
@@ -62,8 +75,9 @@ Opening the archive performs no installation. Obtain host approval before any li
    before replacing its raw configuration with dashboard.yaml. Keep existing dashboards
    and the native Assist entry point intact.
 4. Open settings from the paw or lower-left light. Try Quick start → Check installation.
-   Preview Bubble, Sprout and Ember. Cancel once, choose Use pet, reload and check each view. Verify
-   dragging, keyboard focus, short screens, reduced motion and dismissal.
+   Choose Adopt pet for the default, or preview another pet and choose Use pet.
+   Reload and verify the choice, dragging, keyboard focus and dismissal on each view.
+   Check short screens and reduced motion.
 5. Tap opens text Assist. Select a built-in assistant. Opening sends no prompt. Use a
    harmless date question only if authorised. Send can control real devices. Home
    Assistant may keep history. Closing clears the local conversation. Follow tilt is
@@ -95,9 +109,7 @@ If access fails use the independent
 preflight recovery route to restore the recorded configuration. Reload affected clients,
 verify native Assist and original controls, and check for duplicate resources. Remove
 only the unchanged {count} files once unreferenced and authorised. Keep a private recovery
-copy. For an update preserve the old module, sheets and exact resource URL. Switch
-only the existing module URL, preserving any intentional overlay query. Verify both
-views on fresh and returning clients. Restore the old URL and reload to roll back.
+copy. For an update follow the rollback steps under Update one existing manual installation.
 Recheck the registration ID if a resource was removed and recreated.
 
 Original software is covered by LICENSE. See CREDITS.md for pet material.

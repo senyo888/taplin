@@ -159,6 +159,8 @@ async function exercise(browser,files,embedded){
         }
         const result=await storeCall(req,!id);
         if(result?.code)throw result;
+        if(req.type==='lovelace/config')window.receivedRevision=result.revision;
+        if(req.type==='lovelace/resources')window.checkedRevision=window.receivedRevision;
         if(req.type==='lovelace/dashboards/list'&&f)return [...f.dashboards,...result];
         return result;
       };
@@ -469,9 +471,10 @@ async function exercise(browser,files,embedded){
     state.doc.taplin=JSON.parse(stamp(''));
     state.doc.revision++;
     await page.evaluate(()=>window.dispatchEvent(new Event('connection-status')));
-    await page.waitForTimeout(220);
+    await page.waitForFunction(rev=>window.checkedRevision===rev,state.doc.revision);
     state.unlock();
-    await page.waitForTimeout(350);
+    await page.waitForFunction(rev=>window.receivedRevision===rev,state.doc.revision-1);
+    await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
     assert.equal(await page.locator('.beacon,button.pet').count(),0);
     // Collision, unreadable storage or a future format cannot turn into
     // an empty editable record.
@@ -488,6 +491,36 @@ async function exercise(browser,files,embedded){
       assert.equal(attempts,priorWrites);
     }
     log('conflicting edit, delayed grant after revocation, owner collision, denial and schema drift');
+    // An empty record can lead to a first write. Reject a replaced or
+    // unreadable registration before offering to create that record.
+    for(const missing of ['dashboard','document','lookup']){
+      state.row=missing==='dashboard'?undefined:structuredClone(record);
+      state.doc=undefined;
+      await go('/setup/test');
+      await paw();
+      await page.evaluate(missing=>{
+        const h=hostTest.hass, original=h.callWS;
+        let empty=false;
+        h.callWS=async req=>{
+          if(req.type==='lovelace/resources' && empty){
+            window.checkedEmpty=true;
+            if(missing==='lookup')throw Error('Synthetic lookup failure');
+            return (await original(req)).map(row=>({...row,id:'replaced'}));
+          }
+          if(missing==='dashboard' && req.type==='lovelace/dashboards/list')empty=true;
+          try{return await original(req);}
+          catch(error){
+            if(req.type==='lovelace/config' && error.code==='config_not_found')empty=true;
+            throw error;
+          }
+        };
+      },missing);
+      await tap('Set up Taplin');
+      await page.getByText('Setup paused').waitFor();
+      assert.equal(await page.evaluate(()=>window.checkedEmpty),true);
+      assert.equal(attempts,priorWrites);
+    }
+    log('empty dashboard and document, failed registration lookup, no writes');
     state.row=state.doc=undefined;
     for(const bad of [content.slice(0,-1),content.replace('110','120'),content.replace('{','{"rules":"",'),
       stamp(first+'&v=private'),stamp(first+'&resident=x'),stamp(first.replace(tag(resident),tag(other))),
@@ -594,7 +627,7 @@ async function exercise(browser,files,embedded){
     await clean();
 
   }catch(e){
-    console.error(state.errors,await page.locator('dialog[open]').allInnerTexts().catch(()=>[]));
+    console.error(state.errors,page ? await page.locator('dialog[open]').allInnerTexts().catch(()=>[]) : []);
     throw e;
   }finally{await context?.close();}
 }

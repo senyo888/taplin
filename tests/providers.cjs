@@ -297,7 +297,10 @@ async function exercise(browser, width, height, theme, reduced) {
   await use.click();
   await page.evaluate(() => { hostTest.wait = true; });
   await ask('Never send after sign-out');
+  await page.waitForFunction(() => typeof hostTest.release === 'function');
   await page.evaluate(() => { hostTest.view.hass = null; hostTest.release(); hostTest.wait = false; });
+  await page.waitForFunction(() => !hostTest.release);
+  assert.equal(await dialog.count(), 0);
   assert.equal((await runs()).length, delivered);
   await page.evaluate(() => {
     const f = hostTest;
