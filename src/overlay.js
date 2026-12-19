@@ -373,7 +373,11 @@ function startOverlay(route, adminPet, residents, link, routeChanged, administra
   window.visualViewport?.addEventListener('resize', check, { signal });
   window.visualViewport?.addEventListener('scroll', check, { signal });
   check();
-  return { stop, check, suspend, resume() { awaitingPolicy = false; check(); } };
+  return {
+    stop, check, suspend,
+    get resolvedRoute() { return aliases && binding ? route : undefined; },
+    resume() { awaitingPolicy = false; check(); }
+  };
 }
 
 function catalogueEntry(id) {

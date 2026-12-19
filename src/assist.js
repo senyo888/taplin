@@ -199,16 +199,7 @@ function assistAdapter({ pipeline, conversation, picker, placement }, scope, ses
     });
   }
 
-  function watchSession(signal) {
-    // A dedicated view can retain the old hass object while the app changes
-    // logins. Cards and overlays already monitor the surrounding view.
-    if (surface !== 'view') return;
-    const timer = setInterval(() => {
-      if (!sameAppSession(context)) disconnected();
-    }, 250);
-    signal.addEventListener('abort', () => clearInterval(timer), {once:true});
-  }
-  return Object.freeze({ label: pipeline === 'preferred' ? 'Preferred' : 'Selected assistant', watchSession,
+  return Object.freeze({ label: pipeline === 'preferred' ? 'Preferred' : 'Selected assistant',
     pipeline, conversation, questions, runText, defaults, chat, listAssistants: picker ? listAssistants : undefined });
 }
 

@@ -232,8 +232,9 @@ async function exercise(browser,files,embedded){
     await dialog().getByRole('checkbox',{name:/^Other ·/}).check();
     await tap('Review');
   }
-  async function upload(data){
+  async function upload(data,extra){
     await wizard();
+    if(extra)await page.evaluate(agent=>hostTest.agents.pipelines.push(agent),extra);
     const chooser=page.waitForEvent('filechooser');
     await tap('Restore from backup');
     await (await chooser).setFiles({name:'taplin-settings.json',mimeType:'application/json',buffer:Buffer.from(data)});
@@ -438,6 +439,19 @@ async function exercise(browser,files,embedded){
     }
     log('conflicting edit, delayed grant after revocation, owner collision, denial and schema drift');
     state.row=state.doc=undefined;
+    // Duplicate names can be selected by ID in setup. Restore must show
+    // the same identity, revalidate it and reject duplicate IDs.
+    const extra={id:'third',name:'Other',conversation_engine:'conversation.third'};
+    await upload(content,extra);
+    await page.getByText('Review floating assignments').waitFor();
+    assert.match(await dialog().innerText(),/Other · other \(other agent\)/);
+    await page.evaluate(()=>hostTest.agents.pipelines.pop());
+    await dialog().getByRole('checkbox').check();
+    await tap('Restore settings');
+    await page.getByText(/Nothing was written/).waitFor();
+    await upload(content,{...extra,id:'other'});
+    await page.getByText(/Cannot use these settings/).waitFor();
+    assert.equal(attempts,priorWrites);
     for(const bad of [content.slice(0,-1),content.replace('110','120'),content.replace('{','{"rules":"",'),
       stamp(first+'&v=private'),stamp(first+'&resident=x'),stamp(first.replace(tag(resident),tag(other))),
       stamp(first.replace(permit,'1'.repeat(64))),stamp(first.replaceAll('/rooms/hall','/rooms/sub')),

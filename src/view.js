@@ -491,6 +491,7 @@ class TaplinView extends HTMLElement {
       this.#find('.beacon').focus({ preventScroll: true });
     };
     this.#find('.choose').onclick = () => {
+      if (!this.#canControl()) return this.#render();
       this.#dismiss();
       this.#launcher.choosePet();
     };
@@ -807,6 +808,7 @@ class TaplinView extends HTMLElement {
       if (this.#binding && this.#binding.scale === null) this.#applySize(null);
     }, options);
     document.addEventListener('visibilitychange', () => {
+      if (this.#binding && !sameAppSession(this.#context)) return this.#render();
       if (document.hidden) this.#dismiss();
     }, options);
     const navigate = () => this.#render();
@@ -862,6 +864,12 @@ class TaplinView extends HTMLElement {
 
   #render() {
     if (!this.isConnected) return;
+    // A wake or host check can beat the pending Assist turn's disconnect
+    // listener. Preserve its warning before releasing the old session.
+    if (this.#context?.connection.connected === false) {
+      this.hass = null;
+      return;
+    }
     const eligible = this.#eligible();
     const card = this.#options?.placement === 'card';
     const status = this.#find('[role=status]');
@@ -901,6 +909,11 @@ class TaplinView extends HTMLElement {
         }
         return context;
       };
+      // A retained dedicated view can miss a root login change even when
+      // no chat is open. Cards and overlays already monitor their host.
+      const monitor = this.#card || this.#overlay ? undefined : setInterval(() => {
+        if (!sameAppSession(context)) this.#render();
+      }, 250);
       const binding = this.#binding = {
         adapter: assistAdapter(this.#options, scope, session, disconnected, (this.#overlay ?? this.#card)?.allow, context,
           this.#card ? 'card' : this.#overlay ? 'overlay' : 'view'),
@@ -918,6 +931,7 @@ class TaplinView extends HTMLElement {
         sizeChoice: browserChoice('size', scope, session),
         scene: card ? browserChoice('scene', scope, session) : undefined,
         dispose: () => {
+          clearInterval(monitor);
           tiltChoices.delete(this.#launcher);
           context.connection.removeEventListener?.('disconnected', disconnected);
         }

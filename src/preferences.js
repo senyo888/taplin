@@ -188,11 +188,19 @@ class PetPreferences {
       }
       this.#readConfirmed = true;
       if (record === undefined) {
-        // A previous deletion may have cleared only the artwork store.
-        if (exists && !this.#session && localStorage.getItem(this.#placement) !== null) {
-          this.problem = 'A saved position remains. Choose Forget and reset to remove it.';
+        if (this.#session) return;
+        // The artwork store confirmed removal. A leftover or inaccessible
+        // position must not prevent the preview from resetting as well.
+        this.position = null;
+        this.movement = defaultMovement;
+        try {
+          if (exists && localStorage.getItem(this.#placement) !== null) {
+            this.problem = 'A saved position remains. Choose Forget and reset to remove it.';
+          }
+        } catch {
+          this.problem = 'Allow browser storage to check the last position.';
         }
-        return;
+        return null;
       }
       if (!validChoice(record)) throw new Error('Invalid saved choice');
       this.#unreadable = record.token;
@@ -275,18 +283,25 @@ class PetPreferences {
   // Only update synchronous storage during a read transaction that still
   // sees our generation. A competing IDB writer must wait for that read.
   async #publishPosition(signal, token, publish) {
-    let published = false;
-    await withStore(signal, false, store => {
-      const current = store.get(this.#key);
-      current.onsuccess = () => {
-        if (signal.aborted || (token ? current.result?.token !== token : current.result !== undefined)) return;
-        try {
-          publish();
-          published = true;
-        } catch { /* Storage may be disabled or full. */ }
-      };
-    });
-    if (!published) throw new Error('Position unavailable');
+    // The artwork transaction has already committed. Closing the picker
+    // during this final read must trigger a reload before another edit.
+    signal.addEventListener('abort', this.#invalidate, { once: true });
+    try {
+      let published = false;
+      await withStore(signal, false, store => {
+        const current = store.get(this.#key);
+        current.onsuccess = () => {
+          if (signal.aborted || (token ? current.result?.token !== token : current.result !== undefined)) return;
+          try {
+            publish();
+            published = true;
+          } catch { /* Storage may be disabled or full. */ }
+        };
+      });
+      if (!published) throw new Error('Position unavailable');
+    } finally {
+      signal.removeEventListener('abort', this.#invalidate);
+    }
   }
 
   async save(pet, position, signal, keepPosition, movement) {
@@ -322,6 +337,7 @@ class PetPreferences {
         localStorage.setItem(this.#placement, JSON.stringify({ token, position }));
       });
     } catch {
+      signal.throwIfAborted();
       this.problem = 'Pet saved. New moves will only last for this session.';
     }
     return this.problem;
@@ -338,6 +354,7 @@ class PetPreferences {
     try {
       await this.#publishPosition(signal, undefined, () => localStorage.removeItem(this.#placement));
     } catch {
+      signal.throwIfAborted();
       this.problem = 'Pet removed. Allow browser storage to clear the last position.';
     }
     return this.problem;

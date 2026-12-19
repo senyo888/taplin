@@ -328,4 +328,72 @@ async function isolation(browser) {
   } finally { await page.context().close(); }
 }
 
-matrix(exercise,isolation).catch(error=>{console.error(error);process.exitCode=1;});
+// A retained HA view may keep the old hass property while the app changes
+// logins. Exercise the interval between host replacement and the next poll.
+async function retained(browser) {
+  for (const state of ['file','idle','paw','preview']) {
+    const {page,errors} = await offlinePage(browser,390,844,'dark',true,true,undefined,true);
+    try {
+      await page.evaluate(setup,'floating');
+      await page.evaluate(()=>{
+        const f=hostTest;
+        f.view.lovelace=f.dashboard;
+        const app=document.createElement('home-assistant');
+        app.hass={connected:true,connection:f.connection,user:{id:'one',is_admin:false}};
+        document.body.append(app);
+        window.switchLogin=()=>{ app.hass={...app.hass,user:{id:'two',is_admin:false}}; };
+        window.reads=0;
+        const read=File.prototype.arrayBuffer;
+        File.prototype.arrayBuffer=function(){ window.reads++;return read.call(this); };
+      });
+      const pet=page.locator('button.pet');
+      const picker=page.getByRole('dialog',{name:'Choose a pet'});
+      await pet.waitFor();
+      if (state !== 'idle') await page.locator('.beacon').click();
+      if (state === 'file' || state === 'preview') {
+        await page.getByRole('button',{name:'Pet and movement',exact:true}).click();
+        await picker.waitFor();
+      }
+      if (state === 'file') {
+        await picker.locator('input[type=file]').evaluate(input=>{
+          const root=input.getRootNode();
+          input.click=()=>{};
+          root.querySelector('.choose').click();
+          let hidden=true;
+          Object.defineProperty(document,'hidden',{configurable:true,get:()=>hidden});
+          document.dispatchEvent(new Event('visibilitychange'));
+          const pair=new DataTransfer();
+          for(const name of ['pet.json','spritesheet.webp']) pair.items.add(new File(['synthetic'],name));
+          input.files=pair.files;
+          input.dispatchEvent(new Event('change'));
+          switchLogin();
+          hidden=false;
+          document.dispatchEvent(new Event('visibilitychange'));
+        });
+      } else if (state==='paw') {
+        await page.getByRole('button',{name:'Pet and movement',exact:true}).evaluate(button=>{
+          switchLogin(); button.click();
+        });
+        assert.equal(await picker.count(),0);
+      } else {
+        if (state==='preview') {
+          await picker.locator('input[type=file]').setInputFiles(['fixtures/ember/pet.json','fixtures/ember/spritesheet.webp']);
+          await picker.locator('.adopt').waitFor();
+        }
+        await page.evaluate(()=>switchLogin());
+      }
+      await pet.waitFor({state:'detached',timeout:1500});
+      assert.equal(await page.locator('.beacon:visible').count(),0);
+      assert.equal(await picker.count(),0);
+      assert.equal(await page.evaluate(()=>reads),state==='preview'?2:0);
+      assert.deepEqual(await page.evaluate(()=>hostTest.runs),[]);
+      assert.deepEqual(errors,[]);
+      console.log('PASS retained view account change',state);
+    } finally { await page.context().close(); }
+  }
+}
+
+matrix(exercise,async browser => {
+  await retained(browser);
+  await isolation(browser);
+}).catch(error=>{console.error(error);process.exitCode=1;});

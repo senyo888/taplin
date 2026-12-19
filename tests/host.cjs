@@ -34,6 +34,7 @@ function setup(placement) {
       }
     },
     identity(id = 'one', admin = false, conn = f.connection) {
+      if (f.app) f.app.hass = { connected:true, user:{id,is_admin:admin}, connection:conn };
       f.view.hass = {
         connected: true, user: { id, is_admin: admin }, connection: conn, themes: f.themes,
         async callWS(request) {
@@ -553,6 +554,12 @@ async function exercise(browser, width, height, theme, reduced) {
   }
   // A deliberate client close can flip connection.connected without sending
   // a disconnected event or updating hass.connected. Exercise both awaits.
+  await page.evaluate(() => {
+    const f = hostTest;
+    f.app = document.createElement('home-assistant');
+    document.body.append(f.app);
+    f.identity();
+  });
   for (const lookup of [true, false]) {
     await page.evaluate(wait => { hostTest.wait = wait; }, lookup);
     const prior = await page.evaluate(() => hostTest.runs.length);
@@ -562,6 +569,8 @@ async function exercise(browser, width, height, theme, reduced) {
       const f = hostTest;
       if (!f.wait) f.events.at(-1)({ type: 'run-start', data: { pipeline: 'other' } });
       f.connection.connected = false;
+      // A wake can find the lost connection before the pending run does.
+      if (!f.wait) document.dispatchEvent(new Event('visibilitychange'));
     });
     await pet.waitFor({ state: 'detached', timeout: 1500 });
     await inactive();

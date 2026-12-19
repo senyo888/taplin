@@ -160,6 +160,20 @@ async function exercise(browser){
     await apply(study);
     assert.equal(await dialog.count(),1,'unrelated Study grant closed Hall on a shortcut');
     assert.equal(await draft.inputValue(),'Unsent on shortcut');
+    const self=hash('tapling:v1:/rooms/study:'+id);
+    const both=study+',/rooms/study:'+self+':sprout';
+    await apply(both);
+    assert.equal(await dialog.count(),1,'my Study grant closed Hall on a shortcut');
+    assert.equal(await draft.inputValue(),'Unsent on shortcut');
+    // Same numeric URL, new tab order. Use the newly granted pet and
+    // discard the old draft instead of carrying it over to Study.
+    await page.evaluate(()=>{lab.root.lovelace.config.views=[{path:'study'},{path:'hall'}];});
+    await page.clock.runFor(1300);
+    await page.getByRole('button',{name:'Open text Assist with Sprout',exact:true}).waitFor();
+    assert.equal(await dialog.count(),0);
+    await pet.click();
+    await dialog.getByRole('button',{name:'Use as default'}).click();
+    assert.equal(await draft.inputValue(),'');
     await apply('resident=/rooms/study:'+other+':sprout');
     await pet.waitFor({state:'detached'});
 
@@ -194,6 +208,44 @@ async function exercise(browser){
     await open();await movement('Wander','Stay');
     assert.deepEqual(await modes(),[]);
 
+    // Transport calls have no abort API. Never accumulate blocked reads
+    // across deadlines, tab changes and repeated wakes on one connection.
+    await open();
+    await page.evaluate(()=>{
+      const hass=lab.root.hass,original=hass.callWS;
+      window.blocked=[];
+      hass.callWS=async req=>{
+        const result=await original(req);
+        if(req.type!=='lovelace/config' || req.url_path!=='taplin-settings')return result;
+        // Capture the old grant now. Only delivery is deferred.
+        return new Promise(resolve=>blocked.push(()=>resolve(result)));
+      };
+      window.restoreReads=()=>{ hass.callWS=original; };
+    });
+    await page.clock.fastForward(31000);
+    await page.waitForFunction(()=>blocked.length===1);
+    await page.clock.fastForward(10000);
+    await page.waitForFunction(()=>blocked.length===2);
+    await pet.waitFor({state:'detached'});
+    for(let i=0;i<5;i++){
+      await page.clock.fastForward(10000);
+      await page.evaluate(()=>{
+        for(const hidden of [true,false]){
+          Object.defineProperty(document,'hidden',{configurable:true,value:hidden});
+          document.dispatchEvent(new Event('visibilitychange'));
+        }
+      });
+    }
+    assert.equal(await page.evaluate(()=>blocked.length),2,'unbounded policy reads');
+    assert.equal(await page.locator('.beacon,button.pet').count(),0);
+    await page.evaluate(()=>{restoreReads();blocked[1]();});
+    await page.clock.fastForward(2500);
+    await ember.waitFor();
+    await apply('');
+    await page.evaluate(()=>blocked[0]());
+    await page.clock.runFor(500);
+    assert.equal(await page.locator('.beacon,button.pet').count(),0,'late policy restored a pet');
+    saved=documentFor('resident='+rule,saved.revision+1);
     // A temporary assistant must not leave a draft for the next choice.
     await open();
     await page.evaluate(()=>{Storage.prototype.getItem=()=>{throw new Error('unavailable')};});
@@ -212,7 +264,7 @@ async function exercise(browser){
     assert.equal(await draft.inputValue(),'');
     assert.equal(await page.evaluate(()=>lab.runs.length),0);
     assert.deepEqual(errors,[]);
-    console.log('PASS',browser.browserType().name(),'independent writer, retained draft, changed assistant permission, revocation, reload, movement reset, temporary draft');
+    console.log('PASS',browser.browserType().name(),'independent writer, retained draft, shortcut reorder, bounded reads, changed assistant permission, revocation, reload, movement reset, temporary draft');
   }finally{await editor.close();await ctx.close();}
 }
 module.exports={managedClient,connect,documentFor,rule,url,moduleData};

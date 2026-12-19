@@ -527,11 +527,20 @@ This trial verifies the local installation and browser path. Signed-in public di
 
 ## Managed session and recovery
 
-The [combined runner](development.md#combined-regression-run) includes these cases for the Marketplace launcher.
+The [combined runner](development.md#combined-regression-run) checks the Marketplace launcher and its settings.
 
 - [Two clients](../tests/managed-session.cjs) share a synthetic settings document. An edit for another resident must keep the pet mounted and preserve the open draft on the named tab and its numbered shortcut. Removing a group opt-in must disable both spellings of its trial link even when the administrator has a personal pet. Changing the current resident’s assistant grant closes the old chat. Revocation removes the paw and pet. Granting access again must never reveal the discarded draft.
 - On a view starting in Stay, select Wander, reload and return to Stay. Verify removal of the override. With storage unavailable, dismiss a temporary chat with an unsent draft. The next choice must open an empty conversation.
+- On a numbered shortcut, edit a different tab for the same resident and retain the draft. Reorder tabs at the same URL and check that the new tab gets its own pet and an empty chat. Keep two settings reads unanswered through repeated wakes, check that requests stay bounded and verify recovery without a late grant.
 - [Resident cycles](../tests/resident-soak.cjs) exercise a visiting pet, focus, visibility, navigation and draft recovery in Chromium. Check that the managed module matches the package, that policy reads continue and that no message is sent. Compare retained heap, artwork buffers, nodes, documents and listeners after warm-up and teardown. These limits catch growth in a controlled fixture. They do not measure long-term device memory.
+
+The [recovery suite](../tests/packaging/durable.cjs) exercises both managed delivery formats. Distinguish same-name assistants by pipeline ID. Reject a duplicate ID or a changed review before writing.
+
+The following checks use the shared launcher source in the offline preview or a simulated host.
+
+- In [retained views](../tests/chat-return.cjs), switch only the enclosing account while idle, in settings, with a preview open and on return from the system file picker. Check that the old controls close and that no returned file is read for the old account.
+- In the [host tests](../tests/host.cjs), close the connection during a turn and wake the view before the next connection check. Preserve the warning to check the result before retrying.
+- Delay the final position read after Save and Forget in [browser preferences](../tests/preferences.cjs). Close the picker and check the visible pet and the next saved pace against the committed choice. Forget must also reset a moved pet in Stay to the original position and Wander, even if the position store becomes unreadable.
 
 The private rehearsal used Core 2026.12.2. A disposable Linux installation exercised the Marketplace installer with local release metadata, interrupted archives, a 21-file upgrade, restart, rollback, removal and restore. It covered file delivery and registration only. A separate disposable instance exercised the [sidebar manager](#sidebar-manager) and access controls.
 

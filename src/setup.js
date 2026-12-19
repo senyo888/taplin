@@ -328,7 +328,7 @@ function showSetup(parent, signal, session, close, openManager = false) {
 
   function start(overview = false) {
     load(async active => {
-      if (setupUnverified.has(connection)) return stop('A previous change was interrupted. Check the shared resource before making another change.');
+      if (setupUnverified.has(connection)) return stop('A previous change was interrupted. Fully reload Home Assistant. Check the shared resource before making another change.');
       const item = await resource();
       active.throwIfAborted();
       if (!item || new URL(item.url, location.origin).href !== import.meta.url) {

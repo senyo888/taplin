@@ -114,7 +114,7 @@ class PetSelection {
     try {
       while (this.#next) {
         const job = this.#next;
-        const current = () => this.#next === job;
+        const current = () => this.#next === job && job.active();
         try {
           const pet = await this.#decode(job.files, current);
           if (current()) job.ready(pet);
@@ -123,7 +123,7 @@ class PetSelection {
           if (current()) job.fail(error instanceof PetInputError
             ? error.message : 'Could not read this pet. Try another file pair.');
         }
-        if (current()) this.#next = undefined;
+        if (this.#next === job) this.#next = undefined;
       }
     } finally {
       this.#decoding = false;
@@ -143,6 +143,12 @@ class PetSelection {
     const prefs = this.preferences;
     const choice = this.#movementChoice;
     const adoption = this.#adoption;
+    // Revalidate at the point of use. A file or decode can return before
+    // the next host check, and the previous session may still own this DOM.
+    const active = () => {
+      if (signal.aborted) return false;
+      try { adoption?.session(); return !signal.aborted; } catch { return false; }
+    };
     this.#readMovement();
     const sprout = button.querySelector('svg');
     const render = () => {
@@ -158,7 +164,7 @@ class PetSelection {
       motion.pause(true, 'restore');
     }
     render();
-    const restorePet = (keepOnFailure = false) => prefs.load(signal).then(async pet => {
+    const restorePet = (keepOnFailure = false, reloading = false) => prefs.load(signal).then(async pet => {
       if (signal.aborted || prefs !== this.preferences) return discardPet(pet);
       try { adoption?.session(); } catch {
         prefs.loaded = false;
@@ -166,7 +172,10 @@ class PetSelection {
       }
       if (keepOnFailure && !prefs.available) return;
       this.#active = this.#source = undefined;
-      if (prefs.deferred) {
+      if (!adoption && pet === null) {
+        this.movement = defaultMovement;
+        if (reloading) placement.clear();
+      } else if (prefs.deferred) {
         this.#active = pet;
         this.#source = 'visitor';
       } else if (prefs.saved) {
@@ -218,7 +227,7 @@ class PetSelection {
       // Leave the displayed canvas intact until its replacement is painted,
       // including when the view's default sheet needs a fresh download.
       const previous = this.#active;
-      loading = restorePet(keepOnFailure).finally(() => {
+      loading = restorePet(keepOnFailure, true).finally(() => {
         if (previous !== this.#active) discardPet(previous);
       });
       return loading;
@@ -285,7 +294,7 @@ class PetSelection {
         } while (loading !== observed);
         this.cancelPending();
       }
-      if (signal.aborted || this.#close || !this.#scope || !placement.canChoose()) return;
+      if (this.#close || !this.#scope || !placement.canChoose() || !active()) return;
       // A second tab may have changed this view since it mounted. Compare
       // against this exact value again on Apply, never on a pet-only change.
       const recorded = this.#readMovement();
@@ -931,7 +940,7 @@ class PetSelection {
       };
       this.#close = close;
       const select = files => {
-        if (this.#close !== close || busy) return;
+        if (this.#close !== close || busy || !active()) return;
         discardPet(candidate);
         candidate = catalogueChoice = undefined;
         rejected = true;
@@ -940,7 +949,7 @@ class PetSelection {
         status.classList.remove('error');
         status.textContent = 'Checking the file pair…';
         this.#next = {
-          files,
+          files, active,
           ready(pet) {
             candidate = pet;
             display();
@@ -974,6 +983,7 @@ class PetSelection {
       const finish = () => {
         if (this.#close !== close) return;
         if (dialog.hidden) { returned = true; return; }
+        if (!active()) return;
         this.#fileVisibility = undefined;
         // Two files are valid. A third is enough to detect extra selections.
         const files = Array.prototype.slice.call(input.files, 0, 3);
@@ -1008,6 +1018,7 @@ class PetSelection {
         link.click();
       };
       choose.onclick = () => {
+        if (!active()) return;
         find('details').open = false;
         clearAddress();
         returned = false;
@@ -1245,7 +1256,7 @@ class PetSelection {
       }
       const visitor = prefs?.friend && prefs.available && visitorPicker({
         dialog, root, slot:prefs.friend, parent:operation.signal, invitation:adoption.invitation,
-        decode:(pair, current) => this.#decode(pair, current),
+        decode:(pair, current) => this.#decode(pair, () => current() && active()),
         local:() => ({...candidate, pace:pace.value}),
         pause:value => preview?.pause(value || dialog.hidden || details.open),
         apply:async (next, wasHere, gift) => {

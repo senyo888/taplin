@@ -2,9 +2,12 @@
 
 ## Private candidate
 
-- Taplin clears the conversation when Assist refuses access or the selected assistant disappears. Restoring a withdrawn assignment no longer brings back a paused draft.
+- Taplin clears the conversation when Assist refuses access or a refreshed picker loses the selected assistant. Managed dashboards discard paused drafts when a settings check detects withdrawn access. A change reversed between checks can go unseen.
 
-- A link-only trial rechecks access after a browser history restore. Sidebar setup can recover from a timed-out check in a hidden tab. A late Save or Forget in the offline preview preserves a newer position saved in another tab.
+- Switching accounts closes the previous account’s pet picker on a retained dashboard. A file returning from the system picker is checked against the active session before it is read.
+- Editing another tab preserves the current draft even on a numbered shortcut. Taplin limits unanswered settings reads and distinguishes same-name assistants by pipeline ID during backup recovery.
+
+- A link-only trial rechecks access after a browser history restore. Sidebar setup can recover from a timed-out check in a hidden tab. A late Save or Forget in the offline preview preserves a newer position saved in another tab. Closing the picker after the local change commits reloads the saved choice.
 
 - Administrators can [add Taplin to the sidebar](docs/sidebar.md) without saving a card, resume interrupted setup and remove the manager while keeping assigned pets.
 

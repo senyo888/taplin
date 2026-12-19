@@ -480,7 +480,6 @@ function showConversation(parent, anchor, adapter, { pipeline, signal, opened, t
   const limit = find('#limit');
   const events = new AbortController();
   const options = { signal: events.signal };
-  adapter.watchSession?.(events.signal);
   const viewport = window.visualViewport;
   let layoutWidth = innerWidth, layoutHeight = innerHeight;
   let keyboardFrame;

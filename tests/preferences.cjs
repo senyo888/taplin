@@ -554,7 +554,70 @@ async function latePlacement(browser) {
   console.log('PASS delayed save and Forget preserve the newer position');
 }
 
+// Delay just the read that publishes the position after a successful write.
+// Closing the picker must leave the visible choice and the next save in sync.
+async function interruptedPosition(browser, denyPosition = false) {
+  const f = await fixture(browser);
+  const origin = await f.pet.boundingBox();
+  await f.pet.press('ArrowLeft');
+  assert.notDeepEqual(await f.pet.boundingBox(), origin);
+  for (const remove of [false, true]) {
+    await f.choose();
+    if (!remove) {
+      await f.sample();
+      await f.remember.check();
+      await f.picker.getByRole('radio',{name:'Stay'}).check();
+    }
+    await f.page.evaluate(() => {
+      const original = IDBDatabase.prototype.transaction;
+      IDBDatabase.prototype.transaction = function(...args) {
+        const tx = original.apply(this, args);
+        if (tx.mode === 'readonly') {
+          IDBDatabase.prototype.transaction = original;
+          const prop = Object.getOwnPropertyDescriptor(IDBTransaction.prototype, 'oncomplete');
+          Object.defineProperty(tx, 'oncomplete', { set(fn) {
+            prop.set.call(this, event => { window.publish = () => fn.call(tx, event); });
+          } });
+        }
+        return tx;
+      };
+    });
+    await (remove ? f.forget : f.use).click();
+    await f.page.waitForFunction(() => !!window.publish);
+    if (remove && denyPosition) await f.page.evaluate(() => {
+      const get = Storage.prototype.getItem;
+      Storage.prototype.getItem = function(key) {
+        if (key.startsWith('tapling:position:')) throw new DOMException('Denied', 'SecurityError');
+        return get.call(this, key);
+      };
+    });
+    await f.page.keyboard.press('Escape');
+    await f.picker.waitFor({state:'detached'});
+    await f.page.evaluate(() => { window.publish(); delete window.publish; });
+    const expected = remove ? 'Taplin' : 'Ember';
+    await f.changed(expected);
+    await f.choose();
+    if (remove) {
+      if (denyPosition) assert.match(await f.picker.locator('.status').innerText(), /position/);
+      else assert.ok(!await f.remember.isChecked());
+      assert.ok(await f.picker.getByRole('radio',{name:'Wander'}).isChecked());
+      await f.done(f.picker.locator('.cancel'));
+      assert.deepEqual(await f.pet.boundingBox(), origin);
+    } else {
+      assert.ok(await f.forget.isVisible());
+      assert.ok(await f.picker.getByRole('radio',{name:'Stay'}).isChecked());
+      await f.picker.locator('select.pace').selectOption('calm');
+      await f.done(f.use);
+    }
+    assert.deepEqual((await f.storage()).map(([,record])=>[record.name,record.pace]), remove ? [] : [['Ember','calm']]);
+  }
+  await f.close();
+  console.log('PASS closing after a committed save or removal reloads the visible choice');
+}
+
 matrix(exercise, async browser => {
+  await interruptedPosition(browser);
+  await interruptedPosition(browser, true);
   await latePlacement(browser);
   await links(browser);
   await failures(browser);

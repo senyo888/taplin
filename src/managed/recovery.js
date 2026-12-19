@@ -31,8 +31,12 @@ async function settingsReview(read,text) {
           agents ??= assistantChoices(await read('assist_pipeline/pipeline/list'),'all');
           access = rule.access.slice(5).split('.').map(tag => {
             const match = agents.filter(choice => assistantTag(choice) === tag);
-            settingsRequire(match.length === 1 && agents.filter(c => c.name === match[0].name).length === 1);
-            return match[0].name + (match[0].builtIn ? ' (built-in)' : ' (other agent)');
+            // Use the same disambiguation as setup. The exact saved ID,
+            // engine and name must still match a single eligible pipeline.
+            settingsRequire(match.length === 1);
+            const label = agentLabel(match[0],agents);
+            settingsRequire(!agents.some(other => other !== match[0] && other.name === label));
+            return label + (match[0].builtIn ? ' (built-in)' : ' (other agent)');
           }).join(', ');
         } else access = 'All eligible assistants, including future additions';
       }
