@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-@SCRIPT@'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Install Taplin · Home Assistant AI companion</title>
+<style>
+  :root {color-scheme:light dark;--paper:light-dark(#fff,#17202e);--tile:light-dark(#edf5fc,#233144);
+    --ink:light-dark(#17243b,#f2f6ff);--muted:light-dark(#485e78,#c1cfe2);--accent:light-dark(#1452aa,#94c5ff);
+    --line:light-dark(#cbd9e7,#42546b);--on:light-dark(white,#0c203a);--warn:light-dark(#a92030,#ffada5)}
+  * {box-sizing:border-box;min-width:0}
+  body {margin:0;font:1rem/1.5 system-ui,sans-serif;color:var(--ink);background:light-dark(#eff5fa,#101722);overflow-wrap:anywhere}
+  main {width:min(43rem,94vw);margin:clamp(16px,4vw,42px) auto}
+  header, .step, .copy, .choices {display:flex;align-items:center;gap:12px}
+  header {margin-bottom:20px}
+  header svg {width:62px;height:62px;flex:none}
+  h1,h2,p {margin:0}
+  h1 {font-size:1.75rem;letter-spacing:-.04em}
+  h2 {font-size:1.16rem;letter-spacing:-.02em}
+  h3 {font-size:1rem;margin:0}
+  section {display:grid;gap:12px;border:1px solid var(--line);border-radius:20px;background:var(--paper);padding:clamp(14px,4vw,24px);margin:14px 0}
+  .step b {color:var(--accent);background:var(--tile);border-radius:50%;width:34px;line-height:34px;text-align:center;flex:none}
+  p, li {color:var(--muted)}
+  strong {color:var(--ink)}
+  ol {margin:0;padding-inline-start:22px}
+  li+li {margin-top:6px}
+  button, input, summary {cursor:pointer;font:inherit;min-height:46px}
+  button, input::file-selector-button {border-radius:12px;padding:10px 14px;font-weight:650;background:var(--tile);color:var(--accent);border:1px solid var(--line)}
+  input {width:100%;font-size:.94rem}
+  input::file-selector-button {font:inherit;margin-right:8px;min-height:46px}
+  button[aria-pressed=true], input::file-selector-button {background:var(--accent);color:var(--on);border-color:transparent;cursor:pointer}
+  button:focus-visible, input:focus-visible, summary:focus-visible {outline:3px solid var(--accent);outline-offset:3px}
+  .choices button {flex:1}
+  summary {color:var(--accent);padding-block:10px;font-weight:650}
+  code {background:var(--tile);border-radius:6px;padding:2px 4px;font-size:.95rem}
+  .copy {gap:8px}
+  .copy code, pre {flex:1;user-select:all;padding:12px;background:var(--tile);border-radius:12px;font-size:.92rem}
+  pre {overflow:auto;user-select:all;margin:0}
+  [role=status] {font-size:.93rem;color:var(--accent);font-weight:600}
+  [role=status]:empty {display:none}
+  [role=status][data-error] {color:var(--warn)}
+  .guide {display:grid;gap:10px}
+  [hidden] {display:none}
+  @media(max-width:420px) {header svg {width:48px;height:48px} .copy {flex-direction:column;align-items:stretch} h1 {font-size:1.45rem}}
+</style>
+</head>
+<body>
+<main>
+  <header>@LOGO@<div><h1>Install Taplin</h1><p>Home Assistant AI companion</p></div></header>
+  <p>Use an administrator account. This guide works offline and makes no changes to Home Assistant.</p>
+  <details><summary>Already have Taplin? Update safely</summary>
+    <p>Keep the previous folder and record the full resource URL privately. Follow steps 1 and 2 below.
+    Edit the existing module path, keeping everything from the question mark onwards. Reload and check your existing views at step 5.
+    Restore the previous URL if needed. Skip adding another module or replacing a dashboard.</p>
+  </details>
+  <section>
+    <div class="step"><b>1</b><h2>Check the @COUNT@ files</h2></div>
+    <p>First compare the ZIP checksum with the maintainer’s separate copy. From the unpacked <code>www/@FOLDER@</code> folder select <strong>taplin.js</strong> and all <strong>@SHEETS@ WebP sheets and @PREVIEWS@ PNG previews</strong>. They stay on this device.</p>
+    <input id="files" type="file" multiple aria-label="Check the @COUNT@ files" aria-describedby="result">
+    <p id="result" role="status">Waiting for files. You can also check SHA256SUMS as described in README.md.</p>
+    <noscript>Use the checks in README.md. Copy the module address manually.</noscript>
+  </section>
+  <section>
+    <div class="step"><b>2</b><h2>Copy the @COUNT@ files</h2></div>
+    <p>After verification, create <code>@FOLDER@</code> inside Home Assistant’s <strong>www</strong> folder. Copy only the @COUNT@ checked files into it. Anyone with the address can read them.</p>
+    <p>Keep the ZIP, this guide and personal files outside www. Check the hosted files against SHA256SUMS before activation.</p>
+  </section>
+  <section>
+    <div class="step"><b>3</b><h2>Register one module</h2></div>
+    <p>In Home Assistant open <strong>Settings → Dashboards → ⋮ → Resources</strong>. For a new install, add a <strong>JavaScript module</strong> with this address.</p>
+    <div class="copy"><code id="url">/local/@FOLDER@/taplin.js</code><button data-copy="url">Copy address</button></div>
+    <p id="url-status" role="status"></p>
+    <p>Reload Home Assistant. No pet appears until you add a card or view.</p>
+  </section>
+  <section>
+    <div class="step"><b>4</b><h2>Give your pet a home</h2></div>
+    <div class="choices" role="group" aria-label="Choose a layout">
+      <button aria-pressed="true" aria-controls="card">Card</button>
+      <button aria-pressed="false" aria-controls="floating">Floating</button>
+    </div>
+    <div id="card" class="guide">
+      <h3>Stay inside a card</h3>
+      <ol>
+        <li>In a trial dashboard, choose <strong>Edit dashboard → Add card</strong>. Search for <strong>Taplin</strong>.</li>
+        <li>Choose your pet. In Sections, open <strong>Layout</strong> to resize in columns and rows. In Masonry, choose a height.</li>
+        <li>Save and exit editing. Tap the <strong>lower-left light</strong> for settings. Administrators can choose any eligible assistant. Use Resident assistants in the card editor to offer more than built-in Assist to a resident.</li>
+      </ol>
+    </div>
+    <div id="floating" class="guide">
+      <h3>Float above your cards</h3>
+      <ol>
+        <li>On a separate trial tab, use <strong>Edit dashboard → Add card → Taplin</strong>. Save and exit editing.</li>
+        <li>Tap that card’s lower-left light and choose <strong>Set up Taplin</strong>. Select a different Sections or Masonry tab with an explicit path.</li>
+        <li>Review who will see the pet and apply. This updates the shared resource. Reload the selected view. The paw opens settings.</li>
+      </ol>
+      <details><summary>Prefer a dedicated Taplin dashboard?</summary>
+        <p>Make a <strong>new empty admin-only dashboard</strong>. Check access first. In that new dashboard’s raw configuration editor only, use the supplied dashboard.yaml to create Floating and Card. This replaces the whole dashboard configuration. Open Floating and choose <strong>Start setup</strong> to place a pet on another tab for one account or all administrators.</p>
+        <pre id="yaml">@DASHBOARD@</pre>
+        <button data-copy="yaml">Copy dashboard YAML</button><p id="yaml-status" role="status"></p>
+        <p>Save and leave editing. On Floating, the <strong>paw</strong> opens settings.</p>
+      </details>
+    </div>
+  </section>
+  <section>
+    <div class="step"><b>5</b><h2>Check your first visit</h2></div>
+    <p>Return to the starter card’s light or the dedicated dashboard’s settings. Open <strong>Quick start → Check installation</strong>. Review any failed checks. Choose <strong>Back → Choose a pet</strong> and confirm <strong>Use pet</strong> to save it for that view in this browser.</p>
+    <p>Tap your pet to open Assist. Choose an available assistant if prompted. Close without sending. Keep the normal Home Assistant shortcut available.</p>
+    <details><summary>Can’t see Taplin?</summary>
+      <p>Check the exact address, module type and folder, then reload. Exit edit mode. If Resources is unavailable, check your administrator access and resource management mode. Keep your app data intact.</p>
+    </details>
+  </section>
+  <p>Private trial · Keep this kit private. See README.md for recovery and CREDITS.md for artwork.</p>
+</main>
+<script>
+'use strict';
+const files = @FILES@;
+const input = document.getElementById('files');
+const result = document.getElementById('result');
+let revision = 0;
+input.onchange = async () => {
+  const selected = Array.from(input.files);
+  input.value = '';
+  const run = ++revision;
+  delete result.dataset.error;
+  result.textContent = 'Checking on this device…';
+  if (selected.length !== files.length || files.some(item => !selected.some(file => file.name === item.name))) {
+    result.dataset.error = '';
+    result.textContent = 'Select just taplin.js and the @SHEETS@ matching WebP sheets and @PREVIEWS@ PNG previews together.';
+    return;
+  }
+  try {
+    for (const item of files) {
+      const file = selected.find(f => f.name === item.name);
+      if (run !== revision) return;
+      const bytes = file.size === item.bytes && await file.arrayBuffer();
+      const digest = bytes && await crypto.subtle.digest('SHA-256', bytes);
+      if (run !== revision) return;
+      if (!digest || Array.from(new Uint8Array(digest), n => n.toString(16).padStart(2,'0')).join('') !== item.sha) {
+        result.dataset.error = '';
+        result.textContent = item.name + ' does not match. Stop and unpack the trusted kit again.';
+        return;
+      }
+    }
+    result.textContent = 'All @COUNT@ selected files match this kit. Copy only those files.';
+  } catch {
+    if (run !== revision) return;
+    result.dataset.error = '';
+    result.textContent = 'Cannot verify in this browser. Use SHA256SUMS before continuing.';
+  }
+};
+for (const button of document.querySelectorAll('[data-copy]')) {
+  button.onclick = async event => {
+    if (!event.isTrusted) return;
+    const source = document.getElementById(button.dataset.copy);
+    const status = document.getElementById(source.id + '-status');
+    try {
+      await navigator.clipboard.writeText(source.textContent);
+      status.textContent = 'Copied.';
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(source);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      status.textContent = 'Select and copy the highlighted text.';
+    }
+  };
+}
+const layouts = document.querySelectorAll('.choices button');
+function choose(button) {
+  for (const option of layouts) {
+    option.setAttribute('aria-pressed', String(option === button));
+    document.getElementById(option.getAttribute('aria-controls')).hidden = option !== button;
+  }
+}
+for (const button of layouts) button.onclick = () => choose(button);
+choose(layouts[0]);
+</script>
+</body>
+</html>

@@ -1,0 +1,304 @@
+// A packaged Marketplace module, an unsaved native editor and a disposable HA model.
+// Browser requests are fulfilled in memory. No dashboard or credential is needed.
+const assert = require('node:assert/strict');
+const {execFileSync} = require('node:child_process');
+const sprout = require('node:fs').readFileSync('dist/sprout-1afe0cd9d765.webp');
+const {matrix,moduleBytes} = require('./offline.cjs');
+const bytes = execFileSync('python3',['-IB','-c',
+  'import runpy,sys;sys.stdout.buffer.write(runpy.run_path("scripts/marketplace_zip.py")["candidate"]()[1]["taplin.js"])']);
+const version = bytes.toString().match(/const marketplaceVersion = '(.+)'/)[1];
+const origin = 'http://127.0.0.1';
+const url = '/local/community/taplin/taplin.js?v=123-' + version;
+const create = 'lovelace/dashboards/create', save = 'lovelace/config/save';
+const publish = 'lovelace/dashboards/update', remove = 'lovelace/dashboards/delete';
+
+function fixture({url,admin}) {
+  const app = document.createElement('home-assistant');
+  document.body.append(app);
+  const f = window.test = {rows:[], writes:[], changes:0, unexpected:[], resource:{id:'one',type:'module',url}};
+  // Trigger the real deadline callback deterministically while a socket read
+  // or write is withheld. Other timers, including editor lifecycle, run normally.
+  const schedule = window.setTimeout;
+  window.setTimeout = (fn,ms,...args)=>{
+    if (ms===20000) f.expire=fn;
+    return schedule(fn,ms,...args);
+  };
+  const current = () => f.rows[0];
+  const h = app.hass = {
+    user:{id:'a'.repeat(32),is_admin:admin,is_owner:false},connected:true,connection:{connected:true},
+    config:{state:'RUNNING',recovery_mode:false,safe_mode:false},panels:{},
+    async callWS(msg) {
+      const {type,url_path} = msg;
+      if(f.wait===type)await new Promise(resolve=>{f.release=resolve;});
+      const row = current();
+      if(type==='lovelace/resources')return structuredClone([f.resource]);
+      if(type==='lovelace/dashboards/list')return structuredClone(f.rows);
+      if(type==='get_panels'){
+        const panels = row ? {[row.url_path]:{...row,component_name:'lovelace',config:{mode:'storage'}}} : {};
+        if(f.taken)panels.other={title:' Taplin '};
+        return panels;
+      }
+      if(type==='lovelace/config' && url_path==='taplin-manager'){
+        if(f.switchResource)f.resource.id='changed';
+        if(!f.doc)throw {code:'config_not_found'};
+        return structuredClone(f.doc);
+      }
+      f.writes.push(type);
+      if(f.fail===type)throw Error('Synthetic failure');
+      if(type==='lovelace/dashboards/create' && !row && url_path==='taplin-manager'){
+        const {type:ignored,...fields}=msg;
+        f.rows.push({...fields,id:'new_manager',mode:'storage'});
+      }else if(type==='lovelace/config/save' && row && !f.doc && url_path==='taplin-manager'){
+        f.doc=structuredClone(msg.config);
+      }else if(type==='lovelace/dashboards/update' && msg.dashboard_id===row?.id && f.doc){
+        Object.assign(row,{title:msg.title,show_in_sidebar:msg.show_in_sidebar});
+      }else if(type==='lovelace/dashboards/delete' && msg.dashboard_id===row?.id){
+        f.rows=[];f.doc=null;
+      }else{f.unexpected.push(type);throw Error('Unexpected operation');}
+      if(f.lost===type)throw Error('Reply lost');
+      if(f.disconnect===type)h.connection.connected=false;
+      return structuredClone(current());
+    }
+  };
+  f.hass=h;
+  f.open=()=>{
+    f.editor?.remove();
+    const editor=f.editor=customElements.get('taplin-card').getConfigElement();
+    editor.setConfig({type:'custom:taplin-card'});
+    editor.hass=h;
+    editor.addEventListener('config-changed',()=>{f.changes++;});
+    document.body.append(editor);
+  };
+  f.open();
+}
+
+// A retained renderer may know only editMode. The enclosing root can still
+// identify the manager. A normal dedicated view on the same route must work.
+function retainedView() {
+  test.editor.remove();
+  const root=document.createElement('hui-root');
+  const view=document.createElement('hui-view');
+  const pet=document.createElement('taplin-view');
+  const tab={path:'hall',type:'custom:taplin-view',taplin:{placement:'floating'}};
+  root.lovelace={urlPath:'rooms',editMode:false,current_view:0,config:{views:[tab],taplin_sidebar:{}}};
+  view.index=0;
+  root.attachShadow({mode:'open'}).append(view);
+  view.append(pet);
+  document.body.append(root);
+  test.hass.connection.subscribeMessage=()=>{throw Error('Unexpected Assist');};
+  pet.setConfig(tab);
+  pet.lovelace={editMode:false};
+  pet.hass=test.hass;
+  test.allowOrdinary=()=>{
+    delete root.lovelace.config.taplin_sidebar;
+    pet.lovelace={editMode:false};
+  };
+  test.retire=()=>root.remove();
+}
+
+async function exercise(browser,width,height,colorScheme,reduced) {
+  const context=await browser.newContext({offline:true,serviceWorkers:'block',hasTouch:true,
+    colorScheme,viewport:{width,height},reducedMotion:reduced?'reduce':'no-preference'});
+  const issues=[];
+  try {
+    let body=bytes, stale=false;
+    const page=await context.newPage();
+    page.setDefaultTimeout(4000);
+    page.on('pageerror',e=>issues.push(e.message));
+    await context.route('**/*',route=>{
+      const req=route.request();
+      if(req.url()===origin+'/rooms/hall')return route.fulfill({contentType:'text/html',
+        body:'<!doctype html><meta name="viewport" content="width=device-width"><body><script type="module" src="'+url+'"></script>'});
+      if(req.url()===origin+url && req.method()==='GET')return route.fulfill({contentType:'text/javascript',
+        body:stale && req.resourceType()!=='script' ? Buffer.from('/* old */') : body});
+      if(req.url()===origin+'/local/community/taplin/sprout-1afe0cd9d765.webp'){
+        return route.fulfill({contentType:'image/webp',body:sprout});
+      }
+      issues.push('unexpected request');return route.abort();
+    });
+    const tool=page.getByRole('region',{name:'Taplin sidebar'});
+    const click=name=>tool.getByRole('button',{name,exact:true}).click();
+    const see=text=>tool.getByText(text,{exact:true}).waitFor();
+    const review=()=>click('Add Taplin to sidebar');
+    const createNow=()=>click('Create sidebar entry');
+    // Let WebKit finish the real, local preview before replacing its document.
+    const painted=()=>page.waitForFunction(()=>{
+      const canvas=test.editor.shadowRoot.querySelector('.companion canvas');
+      return canvas?.getContext('2d').getImageData(0,0,192,208).data.some(value=>value);
+    });
+    const reload=async()=>{await page.evaluate(()=>test.open());await painted();};
+    const load=async(admin=true)=>{
+      await page.evaluate(()=>window.test?.editor?.remove());
+      await page.goto(origin+'/rooms/hall');
+      await page.evaluate(fixture,{url,admin});
+      await painted();
+    };
+    const check=async writes=>{
+      assert.deepEqual(await page.evaluate(()=>[test.writes,test.unexpected,test.changes]),[writes,[],0]);
+      assert.deepEqual(issues,[]);
+    };
+    await load(false);
+    assert.equal(await tool.count(),0);
+    await check([]);
+    await page.evaluate(retainedView);
+    const paw=page.locator('taplin-view .beacon');
+    assert.equal(await paw.isVisible(),false);
+    await page.evaluate(()=>test.allowOrdinary());
+    await paw.waitFor();
+    await page.evaluate(()=>test.retire());
+    body=moduleBytes;
+    await load();
+    assert.equal(await tool.count(),0);
+    body=bytes;
+    await load();
+    await review();
+    await click('Back');
+    await check([]);
+    await review();
+    await createNow();
+    await see('Taplin is ready');
+    await check([create,save,publish]);
+    const installed=await page.evaluate(()=>({rows:test.rows,doc:test.doc}));
+    const [row]=installed.rows;
+    assert.equal(row.require_admin,true);
+    assert.equal(row.show_in_sidebar,true);
+    assert.equal(installed.doc.views[0].type,'custom:taplin-view');
+    assert.equal(installed.doc.taplin_sidebar.id,row.id);
+    await reload();
+    await review();
+    await click('Remove sidebar entry');
+    await click('Keep manager');
+    await click('Remove sidebar entry');
+    await page.evaluate(()=>test.doc.views[0].cards.push({type:'markdown'}));
+    await click('Delete manager');
+    await see('Dashboard already in use');
+    await check([create,save,publish]);
+    await page.evaluate(doc=>{test.doc=doc;},installed.doc);
+    await reload();
+    await review();
+    await click('Remove sidebar entry');
+    await click('Delete manager');
+    await see('Sidebar entry removed');
+    await reload();
+    await check([create,save,publish,remove]);
+    assert.deepEqual(await page.evaluate(()=>test.rows),[]);
+    if(width===320 || width===736){
+      for(const failure of [save,publish]){
+        await load();
+        await page.evaluate(failure=>{test.fail=failure;},failure);
+        await review();await createNow();await see('Check the sidebar');
+        assert.equal(await page.evaluate(()=>test.rows[0].show_in_sidebar),false);
+        await page.evaluate(()=>{test.fail='';});
+        await reload();await review();await click('Finish setup');await see('Taplin is ready');
+        await check(failure===save?[create,save,save,publish]:[create,save,publish,publish]);
+      }
+      await load();
+      await page.evaluate(()=>{test.fail='lovelace/dashboards/update';});
+      await review();await createNow();await see('Check the sidebar');
+      await page.evaluate(()=>{test.fail='';test.taken=true;});
+      await click('Check again');await see('Taplin name already in use');
+      assert.equal(await tool.getByText('Finish setup').count(),0);
+      await click('Remove sidebar entry');await click('Delete manager');
+      await see('Sidebar entry removed');await check([create,save,publish,remove]);
+      await load();
+      await review();await see('Add Taplin to the sidebar?');
+      // A hidden tab may time out before its editor sees visibilitychange.
+      await page.evaluate(()=>{test.wait='get_panels';});
+      await createNow();await page.waitForFunction(()=>test.release);
+      await page.evaluate(()=>{
+        Object.defineProperty(document,'hidden',{configurable:true,value:true});
+        test.expire();test.wait='';
+        delete document.hidden;
+      });
+      await see('Could not verify setup');
+      await click('Check again');await see('Add Taplin to the sidebar?');
+      await page.evaluate(()=>test.release());
+      await check([]);
+      await load();
+      await review();await see('Add Taplin to the sidebar?');
+      await page.evaluate(()=>{test.wait='get_panels';});
+      await createNow();await page.waitForFunction(()=>test.release);
+      await page.evaluate(()=>{test.expire();test.wait='';});
+      await see('Could not verify setup');await check([]);
+      await click('Check again');await createNow();await see('Taplin is ready');
+      await page.evaluate(()=>test.release());
+      await check([create,save,publish]);
+      await load();
+      await review();await see('Add Taplin to the sidebar?');
+      await page.evaluate(()=>{test.wait='lovelace/dashboards/create';});
+      await createNow();await page.waitForFunction(()=>test.release);
+      await page.evaluate(()=>test.expire());await see('Setup still pending');
+      await reload();await review();await see('Setup still pending');
+      await page.evaluate(()=>test.release());
+      await page.waitForFunction(()=>test.rows.length);
+      await click('Back');await review();await see('Finish interrupted setup?');
+      await check([create]);
+      await load();
+      await page.evaluate(()=>{test.lost='lovelace/dashboards/create';});
+      await review();await createNow();await see('Check the sidebar');
+      await click('Check again');await click('Finish setup');await see('Taplin is ready');
+      await check([create,save,publish]);
+      await reload();await review();await click('Remove sidebar entry');
+      await page.evaluate(()=>{test.switchResource=true;});
+      await click('Delete manager');await see('Could not verify setup');
+      await check([create,save,publish]);
+      await load();
+      await page.evaluate(doc=>Object.assign(test,doc),installed);
+      await page.evaluate(()=>{test.lost='lovelace/dashboards/delete';});
+      await review();await click('Remove sidebar entry');await click('Delete manager');
+      await see('Check the sidebar');await click('Check again');
+      await see('Add Taplin to the sidebar?');await check([remove]);
+      await load();
+      await page.evaluate(()=>{test.disconnect='lovelace/dashboards/create';});
+      await review();await createNow();await tool.waitFor({state:'detached'});
+      await check([create]);
+    } else {
+      for(const reason of ['foreign','public','duplicate','changed','corrupt','recovery']){
+        await load();
+        stale=reason==='corrupt';
+        await page.evaluate(({reason,installed})=>{
+          if(reason==='recovery')test.hass.config.recovery_mode=true;
+          else if(reason!=='corrupt'){
+            Object.assign(test,installed);
+            if(reason==='foreign')test.doc={views:[]};
+            if(reason==='public')test.rows[0].require_admin=false;
+            if(reason==='duplicate')test.rows.push({...test.rows[0]});
+            if(reason==='changed')test.rows[0].id='other';
+          }
+        },{reason,installed});
+        await review();
+        await see(['corrupt','recovery'].includes(reason)?'Could not verify setup':'Dashboard already in use');
+        await check([]);
+        stale=false;
+      }
+      await load();
+      await page.evaluate(()=>{test.wait='get_panels';});
+      await review();await page.waitForFunction(()=>test.release);
+      await click('Stop checking');
+      await page.evaluate(()=>{test.release();test.wait='';});
+      await see('Prefer a floating pet?');await check([]);
+      await load();
+      await page.evaluate(()=>{test.wait='get_panels';});
+      await review();await page.waitForFunction(()=>test.release);
+      const residents=page.getByRole('button',{name:'Resident assistants'});
+      await residents.focus();await page.evaluate(()=>{test.release();delete test.release;});
+      await see('Add Taplin to the sidebar?');
+      assert.ok(await residents.evaluate(b=>b.matches(':focus')));
+      await createNow();await page.waitForFunction(()=>test.release);
+      await page.evaluate(()=>{
+        document.querySelector('home-assistant').hass={...test.hass,config:{...test.hass.config,safe_mode:true}};
+        test.release();
+      });
+      await see('Could not verify setup');await check([]);
+      await load();await review();await see('Add Taplin to the sidebar?');
+      await page.evaluate(()=>{test.wait='get_panels';});
+      await createNow();await page.waitForFunction(()=>test.release);
+      await page.evaluate(()=>{test.hass.user.is_admin=false;test.release();});
+      await tool.waitFor({state:'detached'});
+      await check([]);
+    }
+    console.log('PASS sidebar',width,'administrator only, explicit add, idempotence, edit conflict, removal and',
+      width===320||width===736?'interrupted setup recovery':'ownership, version, role loss');
+  } finally {await context.close();}
+}
+matrix(exercise).catch(error=>{console.error(error);process.exitCode=1;});
