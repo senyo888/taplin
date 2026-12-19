@@ -1,14 +1,26 @@
 ---
 name: Behaviour report
-about: Report a reproducible Floaty problem using synthetic details
+about: Report a Taplin problem with a fictional example
 ---
 
-For sensitive concerns, follow SECURITY.md privately.
+<!-- For security or privacy issues, stop and follow SECURITY.md privately.
+No real names, addresses, account IDs, tokens, messages, logs, screenshots of your home,
+configuration exports, backups or pet files. See SUPPORT.md. -->
 
-- Floaty release or commit, Home Assistant version, browser or app version
-- Installation route, dashboard layout, Browser Mod present or absent
-- Short reproduction with sample configuration and a synthetic pet
-- Expected behaviour and actual behaviour
-- Does the native Assist entry still work? Does the problem persist after reload?
+## What happened?
 
-Omit real instance addresses, account information, imported files, chat text and raw logs.
+What did you expect and what did you see instead? Which controls were visible?
+
+## Smallest example
+
+1. Start with a built-in pet on a sample tab.
+2. Describe each action, including navigation or reopening the app.
+3. Say how often this happens and what brings things back, if known.
+
+## Environment
+
+- Taplin and Home Assistant versions, installation method
+- App or browser version, physical device or simulation, orientation
+- Card or floating pet, dashboard layout, administrator or resident
+- Optional dashboard extensions, if relevant
+- For Assist problems, does native Assist work?

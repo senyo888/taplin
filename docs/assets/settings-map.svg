@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 756 282" role="img" aria-labelledby="title desc">
+ <title id="title">Two ways to find Taplin settings</title>
+ <desc id="desc">The floating layout has a speech paw below the dashboard toolbar. On a bordered card, use the light at the lower left. The dotted circles mark the touch areas.</desc>
+ <defs>
+  <linearGradient id="night" x2=".3" y2="1"><stop stop-color="#173759"/><stop offset="1" stop-color="#0b172b"/></linearGradient>
+  <linearGradient id="sky" x2=".9" y2=".4"><stop stop-color="#142f4c"/><stop offset="1" stop-color="#094651"/></linearGradient>
+  <radialGradient id="light"><stop stop-color="#f2fffc"/><stop offset=".48" stop-color="#66f5cf"/><stop offset="1" stop-color="#0caa98"/></radialGradient>
+  <g id="paw" fill="#c4d1e5">
+<g transform="translate(0 -6)"><ellipse cx="77" cy="128" rx="13.5" ry="18.7" transform="rotate(-29 77 128)"/>
+   <ellipse cx="108.5" cy="99" rx="14.8" ry="20" transform="rotate(-13 108.5 99)"/>
+   <ellipse cx="147.5" cy="99" rx="14.8" ry="20" transform="rotate(13 147.5 99)"/>
+   <ellipse cx="179" cy="128" rx="13.5" ry="18.7" transform="rotate(29 179 128)"/>
+   </g>
+   <path d="M128 128C104 128 80 149 80 167C80 178 87 186 98 191C96 198 91 204 85 209C82 212 84 215 88 215C103 214 119 207 129 196C157 196 176 184 176 167C176 149 152 128 128 128Z"/>
+  </g>
+ </defs>
+ <rect width="368" height="282" rx="24" fill="url(#night)"/>
+ <rect x="388" width="368" height="282" rx="24" fill="url(#sky)"/>
+ <g font-family="system-ui,sans-serif" font-weight="700" font-size="25" fill="#fff">
+  <text x="25" y="43">Floating</text><text x="413" y="43">Card</text>
+  <g font-size="20" font-weight="500" fill="#c6deff">
+   <text x="25" y="70">Tap the paw</text><text x="413" y="70" fill="#b8f7ed">Tap the light</text>
+  </g>
+ </g>
+ <rect x="24" y="91" width="320" height="167" rx="18" fill="#0d1829" stroke="#58708c"/>
+ <path d="M24 130H344" stroke="#4f637d"/>
+ <g stroke="#bdcce0" stroke-width="3" stroke-linecap="round"><path d="M44 105h17M44 111h17M44 117h17"/><path d="M316 105v0M316 111v0M316 117v0" stroke-width="5"/></g>
+ <g fill="#233953"><rect x="42" y="147" width="132" height="9" rx="4"/><rect x="42" y="165" width="84" height="7" rx="3"/><rect x="42" y="200" width="137" height="42" rx="12"/><rect x="187" y="200" width="137" height="42" rx="12"/></g>
+ <circle cx="302" cy="165" r="26" fill="none" stroke="#84c4ff" stroke-width="2" stroke-dasharray="4 4"/>
+ <use href="#paw" transform="translate(274 137) scale(.225)"/>
+ <circle cx="285" cy="175" r="4" fill="url(#light)"/>
+ <rect x="412" y="91" width="320" height="167" rx="23" fill="none" stroke="#a5c5ce" stroke-width="2"/>
+ <circle cx="450" cy="222" r="24" fill="none" stroke="#72efd1" stroke-dasharray="4 4" stroke-width="2"/>
+ <circle cx="450" cy="222" r="5" fill="url(#light)"/>
+ <g fill="none" stroke-linecap="round" stroke-width="2.5">
+  <path d="M197 168Q245 183 268 165m-4 12 5-12-13-2" stroke="#84c4ff"/>
+  <path d="M549 174Q529 214 484 222m8-9-9 9 11 6" stroke="#72efd1"/>
+ </g>
+</svg>
