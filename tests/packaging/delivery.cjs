@@ -164,6 +164,9 @@ async function exercise(browser,host,files,format,mode) {
         await page.waitForFunction(n=>window.attempts.length===n,cancelOn);
         await page.evaluate(()=>lab.grid.replaceChildren());
         await page.waitForFunction(()=>window.cancelled);
+        // The only retry follows the rejected promise directly. Let its microtasks,
+        // a paint and a subsequent task settle before inspecting the request log.
+        await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>setTimeout(resolve,0))));
       }
       if (!cancelOn) {
         await page.locator('button.pet:not([data-restoring])').tap({trial:true});

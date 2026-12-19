@@ -4,6 +4,7 @@ import json
 import os
 from pathlib import Path
 import runpy
+import stat
 import sys
 from tempfile import TemporaryDirectory
 
@@ -61,11 +62,26 @@ def verify(folder: Path, expected: dict[str, bytes]) -> None:
         raise ValueError("Expected a regular directory containing exactly the three release files")
     for name, data in expected.items():
         path = folder / name
-        if path.is_symlink() or not path.is_file() or path.stat().st_size != len(data):
+        before = path.lstat()
+        if not stat.S_ISREG(before.st_mode) or before.st_size != len(data):
             raise ValueError(f"Missing or incorrect release file {name}")
-        with path.open("rb") as stream:
-            if stream.read(len(data) + 1) != data:
+        # A swapped FIFO must not block the open. Validate the object we will
+        # actually read, including on platforms without O_NOFOLLOW.
+        flags = os.O_RDONLY | getattr(os, "O_BINARY", 0)
+        if os.name == "posix":
+            flags |= os.O_NONBLOCK | os.O_NOFOLLOW
+        fd = os.open(path, flags)
+        try:
+            opened = os.fstat(fd)
+            if (not stat.S_ISREG(opened.st_mode) or opened.st_size != len(data)
+                    or not os.path.samestat(before, opened)):
+                raise ValueError(f"Release file changed during verification {name}")
+            with os.fdopen(fd, "rb", closefd=False) as stream:
+                matches = stream.read(len(data) + 1) == data
+            if not matches or not os.path.samestat(opened, path.lstat()):
                 raise ValueError(f"Release mismatch in {name}")
+        finally:
+            os.close(fd)
 
 
 def save(root: Path, version: str, expected: dict[str, bytes]) -> Path:

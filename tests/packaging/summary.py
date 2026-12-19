@@ -12,10 +12,18 @@ def summarise(stream):
     engines = ["chromium", "webkit"]
     screens = [(390, 844), (1180, 820)]
     versions = ["full", "trio", "button", "local"]
-    assert launcher == "Launcher SHA-256 " + report["modules"]["local"]["sha256"]
-    rounds = 1 + max(row["round"] for row in rows)
+    if launcher != "Launcher SHA-256 " + report["modules"]["local"]["sha256"]:
+        raise ValueError("Launcher does not match the comparison")
+    rounds, run = report.get("rounds"), report.get("run")
+    if type(rounds) is not int or not 1 <= rounds <= 20:
+        raise ValueError("Missing or invalid planned round count")
+    if not isinstance(run, str) or not run or any(row.get("run") != run for row in rows):
+        raise ValueError("Missing or mixed comparison run identifiers")
     actual = [(r["engine"], (r["width"], r["height"]), r["variant"], r["round"]) for r in rows]
-    assert sorted(actual) == sorted(product(engines, screens, versions, range(rounds)))
+    if sorted(actual) != sorted(product(engines, screens, versions, range(rounds))):
+        raise ValueError("Duplicate or missing comparison samples")
+    if any(row["away"]["bytes"] != report["modules"][row["variant"]]["served"] for row in rows):
+        raise ValueError("Unexpected launcher transfer size")
     print(len(rows), "samples,", rounds, "rounds per configuration")
     print("All bytes on wire exclude page scaffolding and headers")
     for name, entry in report["sizes"].items():
@@ -24,7 +32,6 @@ def summarise(stream):
         group = [r for r in rows if r["variant"] == version]
         mod = report["modules"][version]
         print(version, mod["sha256"])
-        assert all(r["away"]["bytes"] == mod["served"] for r in group)
         for step in ["away", "cachedAway", "cold", "warm"]:
             print(step, sorted({r[step]["bytes"] for r in group}), end=" ")
         for step in ["gallery", "visitor"]:

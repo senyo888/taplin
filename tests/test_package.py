@@ -130,8 +130,10 @@ class PackageTests(unittest.TestCase):
             manifest.write_text(json.dumps({**base, **patch}))
             with self.assertRaises(ValueError):
                 verify(self.project)
-        manifest.write_text('{"name":"Taplin","filename":"other.js","filename":"taplin.js"}')
-        with self.assertRaises(ValueError):
+        duplicate = '{"filename":"other.js",' + json.dumps(base)[1:]
+        self.assertEqual(json.loads(duplicate), base)
+        manifest.write_text(duplicate)
+        with self.assertRaisesRegex(ValueError, "Duplicate manifest field"):
             verify(self.project)
 
     def test_input_identity_tracks_builder_and_manifest(self):

@@ -54,7 +54,7 @@ def prepare(version, base, directory):
     return identity + ":" + manifest["files"]["taplin.js"]
 
 
-def check(pr, repository, merge, approval):
+def approved_source(pr, repository, approval):
     base, head = pr["base"], pr["head"]
     if (not repository or base["ref"] != "main" or head["ref"] != "develop"
             or not head["repo"] or head["repo"]["id"] != base["repo"]["id"]
@@ -65,6 +65,25 @@ def check(pr, repository, merge, approval):
     if (not re.fullmatch("[0-9a-f]{64}", digest)
             or identity != candidate(version, base["sha"], head["sha"])):
         raise ValueError("Missing or stale TAPLIN_APPROVED_RC for this base and head")
+    return version, digest
+
+
+def confirm(pr, merge, approval):
+    """Run from the maintainer's trusted checkout, independently of the PR job."""
+    version, _ = approved_source(pr, "senyo888/taplin", approval)
+    head, base = pr["head"]["sha"], pr["base"]["sha"]
+    if (pr["state"] != "open" or pr["mergeable"] is not True
+            or not re.fullmatch("[0-9a-f]{40}", merge["sha"])
+            or pr["merge_commit_sha"] != merge["sha"]
+            or [p["sha"] for p in merge["parents"]] != [base, head]
+            or git("rev-parse", head + "^{tree}") != merge["commit"]["tree"]["sha"]):
+        raise ValueError("Live PR and merge do not match the approved candidate")
+    return version
+
+
+def check(pr, repository, merge, approval):
+    version, digest = approved_source(pr, repository, approval)
+    base, head = pr["base"], pr["head"]
     # A depth-two checkout must be the exact PR merge with both expected parents.
     # A conflict resolution or extra change needs a fresh rehearsal on develop.
     commit, tree, *parents = git("show", "-s", "--format=%H %T %P", "HEAD").split()
@@ -84,10 +103,19 @@ def main():
     local.add_argument("base", help="Full reviewed main commit ID")
     local.add_argument("directory", type=Path, help="Tested release set")
     modes.add_parser("check", help="Check the GitHub PR merge without downloading artwork")
+    trusted = modes.add_parser("confirm", help="Compare fresh GitHub metadata with a private approval")
+    trusted.add_argument("approval", type=Path, help="Separately retained approved prepare output")
+    trusted.add_argument("pr", type=Path, help="GitHub pull request JSON")
+    trusted.add_argument("merge", type=Path, help="GitHub test merge commit JSON")
     args = parser.parse_args()
     require_checkout()
     if args.mode == "prepare":
         print(prepare(args.version, args.base, args.directory))
+        return
+    if args.mode == "confirm":
+        version = confirm(json.loads(args.pr.read_bytes()), json.loads(args.merge.read_bytes()),
+                          args.approval.read_text(encoding="ascii").removesuffix("\n"))
+        print("PR metadata matches the retained candidate", version)
         return
     if os.environ.get("GITHUB_EVENT_NAME") != "pull_request":
         raise ValueError("Expected a pull request event")

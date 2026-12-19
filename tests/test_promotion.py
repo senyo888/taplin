@@ -107,6 +107,25 @@ class Promotion(unittest.TestCase):
                 self.run_check()
         self.launcher.assert_not_called()
 
+    def test_trusted_confirmation_ignores_pr_checks_and_uses_the_recorded_head(self):
+        confirm = promotion["confirm"]
+        pr = dict(self.pr, state="open", mergeable=True, merge_commit_sha=merge)
+        for part in ("base", "head"):
+            pr[part]["repo"]["full_name"] = "senyo888/taplin"
+        data = dict(sha=merge, parents=[{"sha": base}, {"sha": head}],
+                    commit={"tree": {"sha": tree}})
+        self.assertEqual(confirm(pr, data, approval), rc)
+        for update in ({"merge_commit_sha": head}, {"state": "closed"}, {"mergeable": None},
+                       {"head": dict(pr["head"], ref="other")}):
+            with self.assertRaises(ValueError):
+                confirm({**pr, **update}, data, approval)
+        for update in ({"parents": [{"sha": head}]}, {"commit": {"tree": {"sha": base}}}):
+            with self.assertRaises(ValueError):
+                confirm(pr, {**data, **update}, approval)
+        with self.assertRaises(ValueError):
+            confirm(pr, data, approval.replace(head, tree))
+        self.launcher.assert_not_called()
+
     def test_changed_launcher_or_stamp(self):
         self.launcher.return_value = b"different"
         with self.assertRaisesRegex(ValueError, "launcher"):

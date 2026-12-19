@@ -18,11 +18,11 @@ The empty dedicated Floating page introduces the paw, the live pet and dashboard
 | --- | --- |
 | Initial mount | Render one quiet companion on an enabled view. Reserve no full-screen pointer layer. |
 | Tap or keyboard activation during a visible knock | Give a playful clue, keeping the guest a surprise. **Open paw** closes the clue and opens settings at **Open the door**. Escape or **Close** returns to the pet. Keep paused chat private. |
-| Ordinary tap or keyboard activation | Open text input once. While Taplin’s chat is open, tap its pet again to dismiss the bubble. In full chat this pauses the conversation under [D21 and D57](decisions.md). Neither action sends a prompt or activates the microphone. |
+| Ordinary tap or keyboard activation | Open text input once. While Taplin’s chat is open, tap its pet again to dismiss the bubble. With a saved assistant, full chat pauses for up to five minutes under [D21 and D57](decisions.md). **Use until close** discards the chat and draft when dismissed. Neither action sends a prompt or activates the microphone. |
 | Movement | Separate drag from activation using measured movement and pointer cancellation. Clamp to safe edges after resize or rotation. Keep a reset option. |
 | Native handoff | Yield presentation to the host. Do not claim listening, thinking or success without an observed event. |
 | Custom chat | Identify the assistant, wait for explicit send, show progress while pending, handle long messages and multi-turn exchanges. |
-| Returning to a chat | On the same view, a pet tap within five minutes can recover the messages, draft and follow-up context. Keep content hidden until that tap and fresh account and assistant checks. × clears the chat. |
+| Returning to a chat | With a saved assistant on the same view, a pet tap within five minutes can recover the messages, draft and follow-up context. Keep content hidden until that tap and fresh account and assistant checks. × clears the chat. |
 | Assistant selection | Show the agent and provider warning before confirmation. Keep the default for this Taplin across chats. Switching clears the draft and previous conversation. An unavailable default requires another choice. |
 | Error or disconnect | Explain what failed without exposing diagnostics. Leave manual retry available only when safe. Uncertain command outcomes stay uncertain. |
 | Close, navigation or sign-out | Clear transient content, stop animation and subscriptions as appropriate. Prevent stale callbacks from reopening the session. |
