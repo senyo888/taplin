@@ -4,8 +4,9 @@
 
 - Taplin clears the conversation when Assist refuses access or a refreshed picker loses the selected assistant. Managed dashboards discard paused drafts when a settings check detects withdrawn access. A change reversed between checks can go unseen.
 
-- Switching accounts closes the previous account’s pet picker on a retained dashboard. A file returning from the system picker is checked against the active session before it is read.
-- Editing another tab preserves the current draft even on a numbered shortcut. Taplin limits unanswered settings reads and distinguishes same-name assistants by pipeline ID during backup recovery.
+- Switching accounts closes the previous account’s chat and pet picker. If Home Assistant goes offline during a request, Taplin reminds you to check the result before retrying.
+- Reopening the file picker cancels an unfinished import. Returning from Files checks the active session before reading the selected pair. If repeated connection problems prevent verification, Taplin releases the dashboard controls.
+- Editing another tab preserves the current draft even on a numbered shortcut. Taplin limits unanswered settings reads. Backup recovery shows pipeline IDs for same-name assistants and stops if two labels still look identical.
 
 - A link-only trial rechecks access after a browser history restore. Sidebar setup can recover from a timed-out check in a hidden tab. A late Save or Forget in the offline preview preserves a newer position saved in another tab. Closing the picker after the local change commits reloads the saved choice.
 

@@ -234,7 +234,7 @@ async function exercise(browser,files,embedded){
   }
   async function upload(data,extra){
     await wizard();
-    if(extra)await page.evaluate(agent=>hostTest.agents.pipelines.push(agent),extra);
+    if(extra)await page.evaluate(agents=>hostTest.agents.pipelines.push(...agents),extra);
     const chooser=page.waitForEvent('filechooser');
     await tap('Restore from backup');
     await (await chooser).setFiles({name:'taplin-settings.json',mimeType:'application/json',buffer:Buffer.from(data)});
@@ -342,8 +342,35 @@ async function exercise(browser,files,embedded){
     await show('Bubble');
     state.row=state.doc=undefined;
     await absent(resident);
-    await upload(content);
-    await review();
+    const beforeReview=attempts;
+    // Duplicate names can be selected by ID in setup. Restore must show
+    // the same identity, revalidate it and reject duplicate IDs.
+    const extra={id:'third',name:'Other',conversation_engine:'conversation.third'};
+    await upload(content,[extra]);
+    await page.getByText('Review floating assignments').waitFor();
+    assert.match(await dialog().innerText(),/Other · other \(other agent\)/);
+    await page.evaluate(()=>hostTest.agents.pipelines.pop());
+    await dialog().getByRole('checkbox').check();
+    await tap('Restore settings');
+    await page.getByText(/Nothing was written/).waitFor();
+    await upload(content,[{...extra,id:'other'}]);
+    await page.getByText(/Cannot use these settings/).waitFor();
+    assert.equal(attempts,beforeReview);
+    // A unique raw name can equal the label generated for a duplicate.
+    // Neither choice may be restored under an ambiguous label.
+    const mimic={id:'mimic',name:'Other · other',conversation_engine:'conversation.mimic'};
+    const mimicTag=hash('tapling:assistant:v1:'+JSON.stringify([mimic.id,mimic.conversation_engine,mimic.name]));
+    for(const backup of [content,stamp(first.replace(permit,mimicTag))]){
+      await upload(backup,[extra,mimic]);
+      await page.getByText(/Cannot use these settings/).waitFor();
+      assert.equal(attempts,beforeReview);
+    }
+    log('same-name assistants, changed label, duplicate ID and colliding display names');
+    await upload(content,[extra]);
+    await page.getByText('Review floating assignments').waitFor();
+    assert.match(await dialog().innerText(),/Other · other \(other agent\)/);
+    await dialog().getByRole('checkbox').check();
+    await tap('Restore settings');
     await page.getByText('Settings restored').waitFor();
     assert.deepEqual(state.doc,before);
     await go('/rooms/hall',resident);
@@ -439,19 +466,6 @@ async function exercise(browser,files,embedded){
     }
     log('conflicting edit, delayed grant after revocation, owner collision, denial and schema drift');
     state.row=state.doc=undefined;
-    // Duplicate names can be selected by ID in setup. Restore must show
-    // the same identity, revalidate it and reject duplicate IDs.
-    const extra={id:'third',name:'Other',conversation_engine:'conversation.third'};
-    await upload(content,extra);
-    await page.getByText('Review floating assignments').waitFor();
-    assert.match(await dialog().innerText(),/Other · other \(other agent\)/);
-    await page.evaluate(()=>hostTest.agents.pipelines.pop());
-    await dialog().getByRole('checkbox').check();
-    await tap('Restore settings');
-    await page.getByText(/Nothing was written/).waitFor();
-    await upload(content,{...extra,id:'other'});
-    await page.getByText(/Cannot use these settings/).waitFor();
-    assert.equal(attempts,priorWrites);
     for(const bad of [content.slice(0,-1),content.replace('110','120'),content.replace('{','{"rules":"",'),
       stamp(first+'&v=private'),stamp(first+'&resident=x'),stamp(first.replace(tag(resident),tag(other))),
       stamp(first.replace(permit,'1'.repeat(64))),stamp(first.replaceAll('/rooms/hall','/rooms/sub')),

@@ -120,6 +120,9 @@ function configureManagedOverlays() {
     const connection = session.connection;
     const count = outstanding.get(connection) ?? 0;
     if (count >= 2) {
+      // A suspended file picker still owns its modal dialog. Without a
+      // free read slot there is no pending deadline to release it on wake.
+      if (binding?.paused) drop();
       floatingStatus = 'Waiting for Home Assistant to verify floating settings. Reload if it stays offline.';
       return;
     }

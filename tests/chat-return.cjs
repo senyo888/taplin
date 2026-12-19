@@ -331,7 +331,7 @@ async function isolation(browser) {
 // A retained HA view may keep the old hass property while the app changes
 // logins. Exercise the interval between host replacement and the next poll.
 async function retained(browser) {
-  for (const state of ['file','idle','paw','preview']) {
+  for (const state of ['file','idle','chat','paw','preview','cancel']) {
     const {page,errors} = await offlinePage(browser,390,844,'dark',true,true,undefined,true);
     try {
       await page.evaluate(setup,'floating');
@@ -349,10 +349,63 @@ async function retained(browser) {
       const pet=page.locator('button.pet');
       const picker=page.getByRole('dialog',{name:'Choose a pet'});
       await pet.waitFor();
+      if (state === 'chat') {
+        // No socket event or hass update reaches the retained view.
+        await pet.click();
+        const draft=page.getByRole('textbox');
+        await draft.fill('Only for the first account');
+        await page.evaluate(()=>switchLogin());
+        await draft.waitFor({state:'detached',timeout:1500});
+        assert.equal(await pet.count(),0);
+        await page.evaluate(()=>hostTest.identity('two'));
+        await pet.click();
+        assert.equal(await draft.inputValue(),'');
+        assert.deepEqual(await page.evaluate(()=>hostTest.runs),[]);
+        assert.deepEqual(errors,[]);
+        console.log('PASS idle chat closed on a silent enclosing account change');
+        continue;
+      }
       if (state !== 'idle') await page.locator('.beacon').click();
-      if (state === 'file' || state === 'preview') {
+      if (['file','preview','cancel'].includes(state)) {
         await page.getByRole('button',{name:'Pet and movement',exact:true}).click();
         await picker.waitFor();
+      }
+      if (state === 'cancel') {
+        // Files can be opened again while the previous manifest is still being read.
+        const input=page.locator('dialog[open] input[type=file]');
+        await page.evaluate(()=>{
+          const read=File.prototype.arrayBuffer;
+          File.prototype.arrayBuffer=function(){
+            File.prototype.arrayBuffer=read;
+            window.delayedRead=new Promise(resolve=>{ window.finishRead=()=>resolve(read.call(this)); });
+            return window.delayedRead;
+          };
+        });
+        const pair=['fixtures/ember/pet.json','fixtures/ember/spritesheet.webp'];
+        await input.setInputFiles(pair);
+        await page.waitForFunction(()=>!!window.finishRead);
+        await input.evaluate(input=>{
+          input.click=()=>{};
+          input.getRootNode().querySelector('.choose').click();
+          Object.defineProperty(document,'hidden',{configurable:true,value:true});
+          document.dispatchEvent(new Event('visibilitychange'));
+          finishRead();
+        });
+        await page.evaluate(async()=>{await delayedRead;});
+        await input.evaluate(input=>{
+          input.dispatchEvent(new Event('cancel'));
+          delete document.hidden;
+          document.dispatchEvent(new Event('visibilitychange'));
+        });
+        await picker.waitFor();
+        assert.doesNotMatch(await picker.innerText(),/Checking the file pair|Ember is ready/);
+        await input.setInputFiles(pair);
+        await picker.locator('.adopt').waitFor();
+        assert.equal(await picker.locator('#pet-name').textContent(),'Ember');
+        assert.deepEqual(await page.evaluate(()=>hostTest.runs),[]);
+        assert.deepEqual(errors,[]);
+        console.log('PASS second file picker cancelled during a slow read, successful retry');
+        continue;
       }
       if (state === 'file') {
         await picker.locator('input[type=file]').evaluate(input=>{

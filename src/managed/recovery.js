@@ -35,7 +35,7 @@ async function settingsReview(read,text) {
             // engine and name must still match a single eligible pipeline.
             settingsRequire(match.length === 1);
             const label = agentLabel(match[0],agents);
-            settingsRequire(!agents.some(other => other !== match[0] && other.name === label));
+            settingsRequire(!agents.some(other => other !== match[0] && agentLabel(other,agents) === label));
             return label + (match[0].builtIn ? ' (built-in)' : ' (other agent)');
           }).join(', ');
         } else access = 'All eligible assistants, including future additions';

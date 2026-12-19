@@ -4,7 +4,9 @@ Use [two matching local files](#choose-a-local-pair) for a custom pet, or choose
 
 ## Launch companions
 
-[Bubble and Sprout](../README.md#meet-the-launch-companions) each have a ChatGPT adoption page and a Codex Pets package. The two versions use different sprite sheets. Taplin uses the Codex Pets files for both and for [Ember, the fireside fox](#ember). You can import a local pair without an account or connection.
+[Bubble and Sprout](../README.md#meet-the-launch-companions) each have a ChatGPT adoption page and a Codex Pets package. The two versions use different sprite sheets. Taplin uses the Codex Pets files for both and for [Ember, the fireside fox](#ember).
+
+On a dashboard, stay signed in and connected to Home Assistant while importing. With both files on your device, you need no Codex account or external download. The offline demo works without Home Assistant.
 
 1. If you need files, open **Pet and movement → More pets → Use a link**. Choose **Bubble**, **Sprout** or **Ember**, or paste a trusted HTTPS address into **Custom download link**. Check the destination before choosing **Open link**.
 2. Your browser opens the site in a separate tab. Save `pet.json` and `spritesheet.webp` for the same pet. On a Codex Pets page, use the two file links below the desktop installer. If a file opens in your browser, use **Save link as**. Give each pet its own folder to preserve the filenames. Extract any archive yourself.

@@ -167,7 +167,13 @@ async function exercise(browser){
     assert.equal(await draft.inputValue(),'Unsent on shortcut');
     // Same numeric URL, new tab order. Use the newly granted pet and
     // discard the old draft instead of carrying it over to Study.
-    await page.evaluate(()=>{lab.root.lovelace.config.views=[{path:'study'},{path:'hall'}];});
+    // Force a synchronous session check before the next overlay timer.
+    // Even during that interval the old editor must no longer be attached.
+    assert.equal(await draft.evaluate(input=>{
+      lab.root.lovelace.config.views=[{path:'study'},{path:'hall'}];
+      document.querySelector('taplin-view').hass=lab.root.hass;
+      return input.isConnected;
+    }),false);
     await page.clock.runFor(1300);
     await page.getByRole('button',{name:'Open text Assist with Sprout',exact:true}).waitFor();
     assert.equal(await dialog.count(),0);
@@ -207,6 +213,39 @@ async function exercise(browser){
     assert.deepEqual(await modes(),['wander']);
     await open();await movement('Wander','Stay');
     assert.deepEqual(await modes(),[]);
+
+    // A suspended system file picker still owns a modal dialog. Two
+    // stalled renewals across short wakes must not trap the dashboard.
+    await open();
+    await page.locator('.beacon').click();
+    await page.getByRole('button',{name:'Pet and movement',exact:true}).click();
+    await page.locator('dialog[open] input[type=file]').evaluate(input=>{
+      input.click=()=>{};
+      input.getRootNode().querySelector('.choose').click();
+      const hass=lab.root.hass,original=hass.callWS;
+      window.held=[];
+      hass.callWS=async req=>{
+        if(req.type!=='lovelace/config')return original(req);
+        return new Promise(resolve=>held.push(()=>resolve(original(req))));
+      };
+      window.wake=()=>{
+        for(const hidden of [true,false]){
+          Object.defineProperty(document,'hidden',{configurable:true,value:hidden});
+          document.dispatchEvent(new Event('visibilitychange'));
+        }
+      };
+    });
+    for(const count of [1,2]){
+      await page.evaluate(()=>wake());
+      await page.waitForFunction(n=>held.length===n,count);
+    }
+    await page.evaluate(()=>wake());
+    await page.clock.fastForward(42000);
+    assert.equal(await page.evaluate(()=>held.length),2);
+    assert.equal(await page.locator('dialog[open]').count(),0,'hidden file picker retained modal ownership');
+    await page.getByRole('button',{name:'Original card 0',exact:true}).tap();
+    assert.equal(await page.evaluate(()=>lab.clicks),1);
+    console.log('PASS rapid wakes with blocked reads release dashboard input');
 
     // Transport calls have no abort API. Never accumulate blocked reads
     // across deadlines, tab changes and repeated wakes on one connection.

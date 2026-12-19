@@ -560,22 +560,25 @@ async function exercise(browser, width, height, theme, reduced) {
     document.body.append(f.app);
     f.identity();
   });
-  for (const lookup of [true, false]) {
+  // A retained view can see the app go offline before the transport changes.
+  // Test both the visibility wake and the session monitor without a wake.
+  for (const [lookup, appOffline] of [[true, false], [false, false], [false, true], [true, true]]) {
     await page.evaluate(wait => { hostTest.wait = wait; }, lookup);
     const prior = await page.evaluate(() => hostTest.runs.length);
     await send('What time is it?');
     await page.getByText('Waiting for a reply…').waitFor();
-    await page.evaluate(() => {
+    await page.evaluate(appOffline => {
       const f = hostTest;
       if (!f.wait) f.events.at(-1)({ type: 'run-start', data: { pipeline: 'other' } });
-      f.connection.connected = false;
+      if (appOffline) f.app.hass.connected = false;
+      else f.connection.connected = false;
       // A wake can find the lost connection before the pending run does.
       if (!f.wait) document.dispatchEvent(new Event('visibilitychange'));
-    });
+    }, appOffline);
     await pet.waitFor({ state: 'detached', timeout: 1500 });
     await inactive();
     await page.getByText(/Check the result before trying again/).waitFor({ timeout: 1000 });
-    await invoke('identity'); // A stale update is still paired with a closed connection.
+    if (!appOffline) await invoke('identity'); // Stale data paired with a closed transport.
     await inactive();
     await page.evaluate(() => {
       const f = hostTest;

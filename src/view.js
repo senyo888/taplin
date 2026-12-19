@@ -866,7 +866,10 @@ class TaplinView extends HTMLElement {
     if (!this.isConnected) return;
     // A wake or host check can beat the pending Assist turn's disconnect
     // listener. Preserve its warning before releasing the old session.
-    if (this.#context?.connection.connected === false) {
+    const current = this.#context;
+    const app = current && document.querySelector('home-assistant')?.hass;
+    if (current && (current.connection.connected === false ||
+        (app?.connected === false && app.connection === current.connection && app.user?.id === current.id))) {
       this.hass = null;
       return;
     }

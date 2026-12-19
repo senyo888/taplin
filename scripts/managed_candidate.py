@@ -12,7 +12,7 @@ read = CUSTOM["read"]
 
 def compose(module: bytes, *, split: bool, marketplace: bool = False) -> bytes:
     """Use checked extension points against the verified manual and embedded sources."""
-    if split and sha256(module).hexdigest() != "49211b35d1546e651b495e70fde8095361d094e8525333ff12131b4d84732c53":
+    if split and sha256(module).hexdigest() != "ff97f4ed54d4c3e2cd2e150673984d34659403d4438dcba27b3ceca301033f03":
         raise ValueError("Re-review the managed adapter before changing the manual base")
     source = module.decode()
 

@@ -993,7 +993,17 @@ class PetSelection {
       input.onchange = finish;
       input.oncancel = event => { event.stopPropagation(); finish(); };
       const choose = find('.choose');
+      // Leaving again supersedes an unfinished read. Its result may arrive
+      // while this dialog is suspended, even if the next chooser is cancelled.
+      const cancelRead = () => {
+        if (!this.#next) return;
+        this.#next = undefined;
+        rejected = false;
+        status.textContent = '';
+        changed();
+      };
       const leavingForDownload = (returnTo = choose) => {
+        cancelRead();
         clearAddress();
         find('details').open = false;
         returnTo.focus();
@@ -1019,6 +1029,7 @@ class PetSelection {
       };
       choose.onclick = () => {
         if (!active()) return;
+        cancelRead();
         find('details').open = false;
         clearAddress();
         returned = false;

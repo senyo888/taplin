@@ -103,6 +103,8 @@ Use the [Marketplace editor](sidebar.md) once to set up a floating pet without a
 | 5.17 · Device checks | Confirm first launch, return, keyboard, rotation, movement, guests and permissions on iPhone, iPad and desktop. |
 | 5.18 · Stable trial | After the preceding checks, verify recovery first, switch the approved build and start a fresh 72-hour assessment. |
 | 5.19 · Public repository review | Check the exact candidate, history, privacy, security, licences, support routes and remaining remote evidence against the [publication checklist](publication.md). |
+| 5.19a · Candidate consolidation | Verify the packaged files, session changes, visitor recovery and an actual local pet import across a browser restart. Keep physical Companion checks separate. |
+| 5.19b · Private beta review | Match the reviewed source to the beta commit, run CI and independent reviews, and reproduce reported issues. Record which revision each check covers and any difference from the installed trial. |
 | 5.20 · Release readiness | Reconcile installed and packaged bytes, reviews, observations, recovery evidence and open limits. Present a release decision under the [promotion sequence](distribution.md#promotion-sequence). |
 
 A read-only browser projection helps test layout compatibility. It cannot establish persistent installation, physical behaviour or a completed observation. Publication is a separate decision.
