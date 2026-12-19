@@ -82,8 +82,9 @@ reload if a check fails. Skip the first installation steps.
    harmless date question only if authorised. Send can control real devices. Home
    Assistant may keep history. Closing clears the local conversation. Follow tilt is
    optional and needs a secure context, app support and device permission.
-6. Check a normal dashboard remains unchanged. Report a blank view, unexpected prompt,
-   loss of native controls or mismatched files immediately and stop the trial.
+6. Check a normal dashboard remains unchanged. Stop for a blank view, unexpected prompt,
+   loss of native controls or mismatched files. Contact the maintainer privately through
+   the channel that supplied this kit. Keep logs, household data and credentials private.
 
 ## Visual setup
 

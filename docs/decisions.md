@@ -115,7 +115,9 @@ The design must work across dashboards without relying on a particular sidebar, 
 
 ## Unresolved before promotion
 
-Choose the supported host range, implementation toolchain, long-term storage, distributed default character and rights, support and private disclosure channels, release cadence and exact public transition. A GitHub namespace identifies the repository custodian. It does not confer approval over these decisions.
+Confirm the supported host range, implementation toolchain, long-term storage, support and private disclosure channels, release cadence and public transition. D84 records the default companion and artwork scope. A GitHub namespace identifies the repository custodian. The owner approves promotion.
+
+## Further owner decisions
 
 **D61 · Restore free movement outside Panel.** After a report of pets snapping to cards, the owner requested the earlier movement back. This supersedes D60 on Sections and Masonry. Restore their original travel and resting positions regardless of card content. Keep the control protections in native Panel. Determine behaviour from the host layout for every user. Keep the pet visible during scrolling. No dashboard or account change is needed.
 
@@ -160,3 +162,7 @@ Choose the supported host range, implementation toolchain, long-term storage, di
 **D81 · Trial private checks on beta.** The owner approved committing the reviewed candidate and trial repairs to `senyo888-patch-1`, pushing only that branch and opening a private draft into `develop`. Trial [Foundation and CodeRabbit](publication.md#ci-and-independent-review) on the reviewed source. Keep both installed environments and the observation unchanged. Merging, promotion, publication and enforcement remain separate decisions.
 
 **D82 · Curated visiting friends.** The maintainer excluded Áureo from Taplin’s built-in catalogue and packages. The seven approved friends are Bella, AetherWing, AetherCore, AetherMite, Aetherbite, Calian and Scarlet. Pocket Santa remains a separate special guest. Use the approved list when refreshing catalogue data. Preserve personal imports and existing visits.
+
+**D83 · Promotion and release branches.** The owner clarified D05. Develop betas on `senyo888-patch-1`. A beta may advance only as far as `develop`. Prepare release candidates on `develop`. RC1 is the earliest candidate eligible for promotion to `main`. A full version release must come from `main`. Promoting a candidate and publishing a full release require separate approval.
+
+**D84 · Release safeguards and artwork.** The owner approved preparing [promotion checks and private reporting](publication.md#promotion-checks) and retaining [Taplin’s own branding](brand.md). Use Sprout as the starting pet for new cards and floating assignments. Keep the three residents, seven friends from D82 and Pocket Santa with their [separate credits](../THIRD_PARTY_NOTICES.md). Respect existing choices. Distribution covers this reviewed set in the proposed package and guides. Recheck changes to assets or terms. Public distribution still requires the separate visibility or release decision. Preparing controls does not activate hosted settings.

@@ -149,7 +149,7 @@ The custom view default is off. Under **Pet and movement**, choose a companion t
 
 For an update, retain the earlier folder and switch to the complete new folder. Confirm all 19 file hashes. Quick start checks only the three resident sheets. Test a visitor separately. Restore the previous module URL and reload to roll back. For builds that predate catalogue support, remove `pet_catalogue` first. Remove any unwanted saved pet from each affected view and browser before reverting. Disabling the catalogue removes the shortcuts and leaves adoptions intact.
 
-**Credit.** [Bubble](https://github.com/senyo888/codex-pets/tree/7f054fcbae7c85fcfa0fea74cd02d89962e47215/pets/floaty), [Sprout](https://github.com/senyo888/codex-pets/tree/7f054fcbae7c85fcfa0fea74cd02d89962e47215/pets/sprout) and [Ember](https://github.com/senyo888/codex-pets/tree/7f054fcbae7c85fcfa0fea74cd02d89962e47215/pets/ember) by Senyo, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The optional sheets are unchanged. Taplin crops frames in the browser for playback.
+**Credit.** [Bubble](https://github.com/senyo888/codex-pets/tree/7f054fcbae7c85fcfa0fea74cd02d89962e47215/pets/floaty), [Sprout](https://github.com/senyo888/codex-pets/tree/7f054fcbae7c85fcfa0fea74cd02d89962e47215/pets/sprout) and [Ember](https://github.com/senyo888/codex-pets/tree/7f054fcbae7c85fcfa0fea74cd02d89962e47215/pets/ember) by Senyo, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The optional sheets are unchanged. Taplin crops frames in the browser for playback. See the [full credits](../THIRD_PARTY_NOTICES.md) for visiting friends, Pocket Santa and the resident profiles.
 
 ## Assistant comparison
 

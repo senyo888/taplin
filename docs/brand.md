@@ -24,4 +24,10 @@ At dashboard size, use the grey **speech-bubble paw** from the same artwork. Lea
 | [Ember fixture](pets.md#provenance) | Published sheet and a shortened sample manifest. Retain the [published source credit](../THIRD_PARTY_NOTICES.md). |
 | Residents, visitors and [Pocket Santa](tour.md#answer-a-knock) | The managed package carries 11 sheets and seven previews. The [notices](../THIRD_PARTY_NOTICES.md) identify the revisions, creators, licence, profile changes and display crops. The seasonal door is original to Taplin. |
 
-The [MIT licence](../LICENSE) covers the original software. Keep CC BY 4.0 attribution with the pet artwork and profiles, including in screenshots. Review brand and artwork permissions before public use. No third-party endorsement or trademark rights are implied.
+## Distribution scope
+
+Under [D84](decisions.md), Sprout is the default for new cards and floating assignments. A configured pet or personal adoption takes precedence. The reviewed set includes Bubble, Sprout and Ember, the seven friends in D82 and Pocket Santa. The seven friends come from Codex Pets revision `7ec88506` and Pocket Santa from `ce401e3d`. See [the complete credits](../THIRD_PARTY_NOTICES.md) for each source and modification. The published Ember sheet preserves its browser-generated sRGB colour profile marked Google Inc. 2016.
+
+The [MIT licence](../LICENSE) covers the original software. Keep the [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) credits, source links and changes with the pet artwork and profiles, including in screenshots. Carry the notices inside the installed module. For replacements, review the source, rights, modifications and file hashes again. Keep permission records private.
+
+Use the At Home mark to identify Taplin. Follow [Home Assistant’s name and logo guidance](https://contributors.home-assistant.io/brand/name-and-logo/). Describe compatibility in words. Do not imply certification, sponsorship, third-party endorsement or permission to use someone else’s marks.

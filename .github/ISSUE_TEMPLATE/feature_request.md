@@ -3,8 +3,9 @@ name: Feature idea
 about: Suggest an improvement to the dashboard experience
 ---
 
-<!-- Keep this fictional. Leave out household details, messages, screenshots, files and credentials.
-Follow SECURITY.md privately for security or privacy concerns. -->
+> **Security or privacy concern?** Follow the private reporting instructions in the repository’s `SECURITY.md`. Keep the details out of this issue.
+>
+> Use a fictional example. Omit real names, home URLs, account IDs, chat text, screenshots, logs, exports, pet files and credentials.
 
 ## What would you like to do?
 
