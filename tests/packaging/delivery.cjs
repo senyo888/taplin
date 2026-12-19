@@ -100,7 +100,12 @@ async function mount({url,cancelOn}) {
         reject(new TypeError('Cancelled read'));
       },{once:true});
     });
-    return original(input,options);
+    const request=original(input,options);
+    if (window.attempts.length===1) {
+      // Record the real browser result independently of Taplin's retry decision.
+      window.firstResult=request.then(response=>response.status,error=>error.name);
+    }
+    return request;
   };
   await import(url);
   const {root,view,grid}=window.lab;
@@ -131,7 +136,7 @@ async function exercise(browser,host,files,format,mode) {
       if (mode!=='healthy' && e.message.endsWith('/'+files.file+' due to access control checks.')) return;
       host.issues.push(e.message.slice(0,120));
     });
-    async function visit(version,attempts) {
+    async function visit(version,attempts,{afterRepair=false}={}) {
       host.version=version;
       host.requests.length=0;
       await page.goto(host.origin+'/rooms/card');
@@ -157,6 +162,12 @@ async function exercise(browser,host,files,format,mode) {
           c.getContext('2d').getImageData(0,0,c.width,c.height).data.some((v,i)=>i%4===3&&v>32)));
       }
       const calls=await page.evaluate(()=>window.attempts);
+      if (afterRepair) {
+        const first=await page.evaluate(()=>window.firstResult);
+        assert.ok([200,404,'TypeError'].includes(first),'unexpected response after repair');
+        if (first===200) attempts=normal;
+        console.log('First fetch after repair',browser.browserType().name(),mode,first);
+      }
       assert.deepEqual(calls,attempts.map(cache=>({file:prefix+files.file,cache,
         pin:'sha256-'+createHash('sha256').update(files.sheet).digest('base64'),
         redirect:'error',credentials:'omit',mode:'same-origin',sameSignal:true})));
@@ -181,9 +192,10 @@ async function exercise(browser,host,files,format,mode) {
       const retry=['default','reload'];
       assert.deepEqual(await visit('B',retry),[moduleURL('B'),sheet,sheet]);
       host.mode='healthy';
-      // The earlier 404 or bad body is fresh for 31 days. An ordinary return
-      // must repair the same cache entry without clearing browser data.
-      const repaired=await visit('B',retry);
+      // A cache may discard a failed response despite its 31-day lifetime.
+      // A retained failure requires a retry. Either way exactly one sheet
+      // must cross the network and the next visit must use the repaired cache.
+      const repaired=await visit('B',retry,{afterRepair:true});
       assert.deepEqual(repaired,[sheet]);
       assert.deepEqual(await visit('B',normal),[]);
     }
