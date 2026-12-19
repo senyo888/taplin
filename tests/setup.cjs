@@ -120,6 +120,7 @@ async function exercise(browser,width,height,theme,reduced) {
     assert.equal((await writes()).length,0);
     await init();
     await choose();
+    assert.ok(await root.locator('[value=sprout]').isChecked());
     await root.locator('[value=ember]').check();
     await select('movement','playful');
     await select('size','120');
@@ -297,6 +298,7 @@ async function exercise(browser,width,height,theme,reduced) {
       lab.root.hass.user={id:'user',is_admin:false,is_owner:false};
       lab.root.lovelace={urlPath:'rooms',editMode:false,current_view:0,config:{views:[{path:'hall'}]}};
     });
+    assert.ok(await page.locator('[value=sprout]').isChecked());
     await page.locator('[value=bubble]').check();
     await select('size','120');
     await select('movement','stay');

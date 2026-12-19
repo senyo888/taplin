@@ -2,6 +2,8 @@
 
 ## Current maintenance brief
 
+For 5.24a, follow [D83 and D84](decisions.md), the [promotion checks](publication.md#promotion-checks), [reporting checks](publication.md#private-reporting) and [artwork register](brand.md). Verify the actual branch rules and intake before relying on them. A local run cannot establish hosted enforcement.
+
 For 5.19, review [CI and independent review](publication.md#ci-and-independent-review) alongside the [managed session and recovery checks](validation.md#managed-session-and-recovery). Keep the repository private. The [D81 trial](decisions.md) stays on beta with a draft targeting `develop`. Check both hosted events and record any skipped review separately. Separate offline preparation from hosted checks, external review, physical testing and the release decision.
 
 For 5.12, check [sidebar setup](sidebar.md) and [recovery and removal](validation.md#sidebar-manager) with the current Marketplace build. A confirmed action in the card editor replaces the separate 5.11 experiment. The card remains optional. Rebuild from source. Prior package receipts only identify older files. The manual launcher stays at the 5.11 baseline. Retain the [assistant parity checks](validation.md#card-and-floating-assistants) in both layouts.

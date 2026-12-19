@@ -41,8 +41,6 @@ The [Foundation workflow](../.github/workflows/foundation.yml) checks the source
 | Marketplace launcher | Two identical builds for the selected label, valid JavaScript and the software licence and pet credits in the module |
 | Separate package run | [Full offline matrix](development.md#combined-regression-run), exact ZIP, artwork, install and recovery results |
 
-**Recommended branch policy.** Keep the beta branch for development. On pull requests to `develop` and `main`, require the verified Foundation job and independent human review. First observe the actual check name and source app on a private test pull request. Confirm the reviewer is available before enforcing the rule. A passing workflow with skipped catalogue tests still needs the separate package run.
-
 ### CodeRabbit
 
 The [beta configuration](../.coderabbit.yaml) starts with automatic and incremental reviews, approvals and automated repairs disabled. Reviews are advisory. The [public schema](https://www.coderabbit.ai/integrations/schema.v2.json) describes the settings. A configuration file alone grants no access.
@@ -52,6 +50,30 @@ The [beta configuration](../.coderabbit.yaml) starts with automatic and incremen
 3. Record reproducible issues, repairs and retests against the same revision. Have an independent person review the final change. Keep automated suggestions separate from merge and release decisions.
 
 If the service is unsuitable, stop requesting reviews and revoke its repository access. Removing the YAML alone does not disconnect the app. Keep the [private reporting route](../SECURITY.md) available regardless of review tooling.
+
+## Promotion checks
+
+Under [D83](decisions.md), work on beta in `senyo888-patch-1`. A beta may advance only as far as `develop`. Only a verified release candidate from this repository’s `develop` can advance to `main`. The [promotion workflow](../.github/workflows/promotion.yml) applies only to pull requests into `main`. It has read-only access. It cannot publish or change branch rules.
+
+1. On a clean `develop` checkout, build and test the [versioned package](marketplace-zip.md#versioned-rehearsal). Retain the tested directory and archive digest. Obtain the full current `main` commit ID from a trusted source. Run the following command with the actual RC label, base ID and directory.
+
+   ```sh
+   python3 -IB scripts/promotion.py prepare "$version" "$main_commit" "$tested_directory"
+   ```
+
+2. [The script](../scripts/promotion.py) rebuilds the package and compares the exact release set. It prints a proposed record containing the version, base commit, candidate commit and launcher SHA-256. Check those values and the full ZIP digest against the independent test evidence. After explicit approval, an authorised maintainer sets the non-secret repository Actions variable `TAPLIN_APPROVED_RC` to that one record. Never put credentials in it.
+3. Run the checks on the current PR. The promotion job compares source repository, branch, commits, merge parents and resulting file tree, then rebuilds the RC launcher and checks its digest. It cannot inspect the separate artwork bundle. Recheck the stored approval and live base and head before merging. A changed base or candidate needs a fresh comparison. Clear the variable after promotion or withdrawal. Clearing it does not revoke an earlier green result.
+4. For an approved full release, compare the resulting `main` tree with the reviewed tree and verify that the tag resolves to the explicitly approved `main` commit. Rebuild and test the full-version package. Keep the [release decision](distribution.md#promotion-sequence) separate.
+
+**Hosted enforcement needs separate setup.** For `develop` and `main`, require PRs, resolved discussions and the current GitHub Actions `verify` check. Block force pushes and branch deletion. Additionally require `verify-promotion` on `main`. Confirm each job and its source app on an actual PR first. Require independent review and verify the workflow and promotion scripts against a trusted copy. A PR can change its own checks. With one eligible maintainer, record independent review manually. Require one GitHub approval when another eligible reviewer is available.
+
+Use ordinary pull requests. These workflows do not cover a merge queue. Before relying on [branch rules](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches), test an allowed and refused path, syncing `main` changes back to `develop`, and recovery access. Check bypass permissions and tag protections separately. Until enforcement is confirmed, perform the same comparisons manually.
+
+## Private reporting
+
+Keep the [preview route](../SECURITY.md) available to invitees. Before changing visibility, designate a monitored private contact that a new reporter can reach. A dedicated project alias is one option. With authorisation, send a harmless reference number from an external account and verify private receipt and reply. List only the verified route in the security policy. Keep personal addresses and test records private.
+
+At an approved public opening, [enable private vulnerability reporting](https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/configure-vulnerability-reporting/configure-for-a-repository), check maintainer notifications and confirm that an ordinary signed-in contributor can open the private form without submitting a report. Link the form from the security policy and keep the verified contact as fallback. Check both before announcing installation. If neither works, withhold sensitive details and pause the announcement.
 
 ## What still needs verification
 

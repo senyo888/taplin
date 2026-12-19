@@ -4,6 +4,8 @@
 
 **Tap a pet. Ask your home.** Taplin brings an animated companion to your Home Assistant dashboard. Ask which lights are still on, check another room and come back to finish the conversation. Your pet can live inside a card or float above your dashboard.
 
+Taplin is an independent community project for Home Assistant.
+
 ## A family favourite
 
 My daughter loves Sprout. My partner wanted a pet of her own, so she made one with OpenAI’s Hatch Pets and imported it onto her Home Assistant dashboard.

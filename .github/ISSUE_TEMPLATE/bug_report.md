@@ -3,9 +3,9 @@ name: Behaviour report
 about: Report a Taplin problem with a fictional example
 ---
 
-<!-- For security or privacy issues, stop and follow SECURITY.md privately.
-No real names, addresses, account IDs, tokens, messages, logs, screenshots of your home,
-configuration exports, backups or pet files. See SUPPORT.md. -->
+> **Security or privacy concern?** Follow the private reporting instructions in the repository’s `SECURITY.md`. Keep the details out of this issue.
+>
+> Use a fictional example. Omit real names, home URLs, account IDs, chat text, screenshots, logs, exports, pet files and credentials.
 
 ## What happened?
 

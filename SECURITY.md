@@ -4,9 +4,11 @@
 
 ## Where to report
 
-- During the private preview, contact the maintainer through the private channel that gave you access.
-- If this repository offers **Security → Report a vulnerability**, use that private form. Its availability still needs verification before public launch.
-- If neither route is available, withhold the details. Keep the report out of public issues, pull requests, discussions and support posts.
+**Private preview.** Reply privately to the maintainer through the channel that supplied your invitation or test kit. Start with a request for a private conversation. Confirm you are talking to the maintainer before sharing a minimal example.
+
+If you have no invitation, look under **Security → Advisories → Report a vulnerability**. Use the form only if it is available. There is no verified public contact address during the preview.
+
+If you cannot reach a private route, withhold the details. Keep them out of public issues, pull requests, discussions and support posts. Never attach a report to an ordinary bug or feature request.
 
 ## What helps
 
