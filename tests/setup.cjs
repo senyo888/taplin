@@ -235,12 +235,17 @@ async function exercise(browser,width,height,theme,reduced) {
       await init();
       await page.evaluate(()=>hostTest.agents.pipelines.push(
         {id:'third',name:'Other',conversation_engine:'conversation.third'},
-        {id:'mimic',name:'Other · other',conversation_engine:'conversation.mimic'}));
+        {id:'mimic',name:'Other · other',conversation_engine:'conversation.mimic'},
+        {id:'spaces',name:'Other  · other',conversation_engine:'conversation.spaces'},
+        {id:'tab',name:'Other\t· other',conversation_engine:'conversation.tab'},
+        {id:'newline',name:'Other\n· other',conversation_engine:'conversation.newline'}));
       await choose(true);
       await select('policy','only');
       const ambiguous = root.getByRole('checkbox',{name:/^Other · other ·/});
-      assert.equal(await ambiguous.count(),2);
-      assert.ok(await ambiguous.first().isDisabled() && await ambiguous.last().isDisabled());
+      // Control characters never reach the editor. Three eligible labels
+      // collapse to the same visible text, while the third pipeline is safe.
+      assert.equal(await root.getByRole('checkbox').count(),5);
+      assert.deepEqual(await ambiguous.evaluateAll(boxes=>boxes.map(box=>box.disabled)),[true,true,true]);
       assert.ok(await button('Review').isDisabled());
       await root.getByRole('checkbox',{name:/Other · third/}).check();
       assert.ok(await button('Review').isEnabled());
