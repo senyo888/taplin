@@ -69,7 +69,7 @@ For new overlay and resident rules, `bubble` and `floaty` select the same compan
 These steps apply to the manual kit.
 
 1. Keep both versions, the current resource ID, exact URL including any overlay query and the dashboard configuration. Check for concurrent changes. Confirm a separate management route and a working native Assist shortcut.
-2. Verify the new kit and served files in a fresh hash-named folder using the [manual installation procedure](manual-trial.md). Retain the previous folder.
+2. [Verify the new kit](manual-trial.md#verify-the-kit) and [stage the files](manual-trial.md#stage-the-files) in a fresh hash-named folder. Once the served files pass, return here without adding a resource. Retain the previous folder.
 3. Edit the existing module URL once, keeping any intentional overlay query. Never register two versions. Reload a returning client and a fresh client. Verify the fetched digest, one launcher per opted-in view, pet, movement, assistant and native controls. Drafts should clear.
 4. If anything fails, restore the previous URL and matching configuration. Reload and check the same items again. If the frontend cannot load, use the independent management route. If a resource was recreated, discover and verify its current ID. Stop on an unexpected registration or dashboard edit.
 

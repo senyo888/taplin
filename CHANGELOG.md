@@ -2,6 +2,9 @@
 
 ## Private candidate
 
+- Replacing a dedicated Taplin view with another view type closes its chat and removes its controls even if the tab address stays the same.
+- Managed installations recheck the module registration before using a settings response. If an update replaces the module mid-read, reload Home Assistant to use the new version.
+
 - The picker offers seven year-round visiting friends. Pocket Santa remains a separate special guest. Existing saved visits and custom imports stay on the device.
 
 - Both editors flag assistants whose names still look identical after Taplin adds pipeline IDs. Administrators can rename those assistants in Home Assistant or choose others.

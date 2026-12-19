@@ -293,6 +293,16 @@ async function exercise(browser,width,height,colorScheme,reduced) {
       await load();await review();await see('Add Taplin to the sidebar?');
       await page.evaluate(()=>{test.wait='get_panels';});
       await createNow();await page.waitForFunction(()=>test.release);
+      // The root may switch administrators before HA refreshes the editor.
+      await page.evaluate(()=>{
+        document.querySelector('home-assistant').hass={...test.hass,user:{...test.hass.user,id:'b'.repeat(32)}};
+        test.release();
+      });
+      await tool.waitFor({state:'detached'});
+      await check([]);
+      await load();await review();await see('Add Taplin to the sidebar?');
+      await page.evaluate(()=>{test.wait='get_panels';});
+      await createNow();await page.waitForFunction(()=>test.release);
       await page.evaluate(()=>{test.hass.user.is_admin=false;test.release();});
       await tool.waitFor({state:'detached'});
       await check([]);

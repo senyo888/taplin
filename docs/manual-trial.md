@@ -8,8 +8,11 @@ Use only the trusted [manual kit](distribution.md#private-trial-kit) and a separ
 
 - Use an administrator account and confirm you have a working built-in text assistant. Keep a separate native Assist shortcut available.
 - Record the current module resources, dashboard configuration, access restrictions and file hashes privately. Check that you can restore them independently if the frontend stops loading.
-- Stop if another Taplin resource or the destination folder exists. For an existing installation follow [update and recovery](migration.md). One module registration affects all dashboard clients, even when the test dashboard requires an administrator.
-- Obtain the expected ZIP SHA-256 independently from the maintainer. Compare the **entire** digest before unpacking. A checksum alongside the download alone cannot establish its origin.
+- For an existing manual installation, start with [Update in place](migration.md#update-in-place). For a new installation stop if a Taplin resource already exists. One module registration affects all dashboard clients, even when the test dashboard requires an administrator.
+
+## Verify the kit
+
+Obtain the expected ZIP SHA-256 independently from the maintainer. Compare the **entire** digest before unpacking. A checksum alongside the download alone cannot establish its origin.
 
 Set `KIT` to your archive path. Replace the example filename below.
 
@@ -28,12 +31,19 @@ shasum -a 256 -c SHA256SUMS
 
 Open **START-HERE.html** in the unpacked directory. Select the 19 files together to check their names, sizes and SHA-256 values on this device. The guide cannot authenticate itself, access Home Assistant or inspect files you did not select. If the browser cannot check files, use the command above. Keep the guide open for the exact module address and the Card and Floating instructions. If copying fails, copy the selected text manually.
 
+## Stage the files
+
+1. Create `<config>/www/taplin-<hash>/` under your Home Assistant configuration directory. Match the exact folder name in the guide. Stop if the destination already exists. The suffix is the first 12 characters of the module SHA-256. Copy only the verified `taplin.js` and 11 WebP sheets and seven PNG previews into it. Files under `/local/` are accessible without signing in. Keep the archive, checksums, documentation, offline guide and personal files outside `www`.
+2. Compare each served file against `SHA256SUMS`. In the URL replace the initial `www/` with `/local/`. Check that the server returns JavaScript, WebP and PNG with the correct content types. A successful status with a login page is a failure.
+
+**Updating an existing installation?** Return to [step 3 of Update in place](migration.md#update-in-place). Keep the previous folder and edit the existing resource.
+
 ## Install one resource
 
-1. Create `<config>/www/taplin-<hash>/` under your Home Assistant configuration directory. Match the exact folder name in the guide. The suffix is the first 12 characters of the module SHA-256. Copy only the verified `taplin.js` and 11 WebP sheets and seven PNG previews into it. Files under `/local/` are accessible without signing in. Keep the archive, checksums, documentation, preview and personal files outside `www`.
-2. Compare each served file against `SHA256SUMS`. In the URL replace the initial `www/` with `/local/`. Check that the server returns JavaScript, WebP and PNG with the correct content types. A successful status with a login page is a failure.
-3. In dashboard resources add a single **JavaScript module** using the exact `/local/taplin-<hash>/taplin.js` URL from the kit README. Use no query string for this trial. Reload the test client.
-4. For a standalone card, [use the visual editor](setup.md#put-a-pet-inside-a-card) on an authorised trial view. For the dedicated dashboard, create an empty storage dashboard restricted to administrators. Verify its access setting. In **that new dashboard only**, apply the supplied `dashboard.yaml` in the raw configuration editor. It creates Floating and Card. For a single view the equivalent configuration is below.
+Follow these steps only for a first installation.
+
+1. In dashboard resources add a single **JavaScript module** using the exact `/local/taplin-<hash>/taplin.js` URL from the kit README. Use no query string for this trial. Reload the test client.
+2. For a standalone card, [use the visual editor](setup.md#put-a-pet-inside-a-card) on an authorised trial view. For the dedicated dashboard, create an empty storage dashboard restricted to administrators. Verify its access setting. In **that new dashboard only**, apply the supplied `dashboard.yaml` in the raw configuration editor. It creates Floating and Card. For a single view the equivalent configuration is below.
 
 ```yaml
 views:

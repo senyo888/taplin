@@ -3,6 +3,7 @@ const assert = require('node:assert/strict');
 const {execFileSync} = require('node:child_process');
 const {createHash} = require('node:crypto');
 const fs = require('node:fs');
+const {tmpdir} = require('node:os');
 const path = require('node:path');
 const {pathToFileURL} = require('node:url');
 const {matrix,moduleBytes} = require('./offline.cjs');
@@ -20,11 +21,7 @@ assert.equal(assets.length,19);
 assert.ok(assets.find(file=>file.name==='taplin.js').buffer.equals(moduleBytes));
 const expected = '/local/taplin-'+digest(moduleBytes).slice(0,12)+'/taplin.js';
 const yaml = read('dashboard.yaml').toString();
-const tmp = fs.mkdtempSync(path.resolve('.tmp/guide-'));
-const local = path.join(tmp,'START-HERE.html');
-fs.writeFileSync(local,read('START-HERE.html'));
-const url = pathToFileURL(local).href;
-async function exercise(browser,width,height,colorScheme) {
+async function exercise(url,browser,width,height,colorScheme) {
   const context = await browser.newContext({viewport:{width,height},colorScheme,hasTouch:true,
     offline:true,serviceWorkers:'block'});
   try {
@@ -86,4 +83,14 @@ async function exercise(browser,width,height,colorScheme) {
     console.log('PASS offline kit, missing/duplicate/corrupt/valid files, layouts, copy and fallback',width);
   } finally { await context.close(); }
 }
-matrix(exercise).finally(()=>fs.rmSync(tmp,{recursive:true})).catch(error=>{console.error(error);process.exitCode=1;});
+async function main() {
+  const tmp = fs.mkdtempSync(path.join(tmpdir(),'taplin-guide-'));
+  try {
+    const local = path.join(tmp,'START-HERE.html');
+    fs.writeFileSync(local,read('START-HERE.html'));
+    await matrix(exercise.bind(null,pathToFileURL(local).href));
+  } finally {
+    fs.rmSync(tmp,{recursive:true,force:true});
+  }
+}
+main().catch(error=>{console.error(error);process.exitCode=1;});

@@ -531,6 +531,10 @@ This trial verifies the local installation and browser path. Signed-in public di
 
 The [combined runner](development.md#combined-regression-run) checks the Marketplace launcher and its settings.
 
+- [Retain a dedicated view](../tests/host.cjs) at the same address while the host replaces its type. Check explicit configuration, a refreshed dashboard and an in-place edit. The old chat must close without sending. Keep the previous Taplin spelling working.
+- During settings retrieval, remove, duplicate or replace the module. Verify that the old session loses its pet and paw. Repeat with an empty dashboard list, a missing document and an unavailable final lookup. Setup must stop without writing. Adding an unrelated module must preserve the current chat.
+- [Test delivery](../tests/packaging/delivery.cjs) with the browser cache enabled. The fixture checks the launcher bytes against each build’s digest, including rollback. Serve the older module at the new address and require rejection. These integrity checks belong to the fixture. They do not establish installer enforcement.
+
 - [Two clients](../tests/managed-session.cjs) share a synthetic settings document. An edit for another resident must keep the pet mounted and preserve the open draft on the named tab and its numbered shortcut. Removing a group opt-in must disable both spellings of its trial link even when the administrator has a personal pet. Changing the current resident’s assistant grant closes the old chat. Revocation removes the paw and pet. Granting access again must never reveal the discarded draft.
 - On a view starting in Stay, select Wander, reload and return to Stay. Verify removal of the override. With storage unavailable, dismiss a temporary chat with an unsent draft. The next choice must open an empty conversation.
 - On a numbered shortcut, edit a different tab for the same resident and retain the draft. Reorder tabs at the same URL and trigger an immediate session check. The old editor must detach before the next timer and the new tab must get its own pet and an empty chat.

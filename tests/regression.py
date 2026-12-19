@@ -54,10 +54,6 @@ def main():
         # Only pass a verified kit from this build to the installer guide.
         result = subprocess.check_output([*PYTHON, "scripts/private_candidate.py"], cwd=ROOT, text=True)
         env["TAPLIN_KIT"] = result.strip().split(maxsplit=1)[1]
-        scratch = ROOT / ".tmp"
-        if scratch.is_symlink():
-            raise SystemExit("Refusing a linked scratch directory")
-        scratch.mkdir(mode=0o700, exist_ok=True)
 
     for index, (_, cmd) in enumerate(selected, 1):
         print(f"[{index}/{len(selected)}]", *cmd, flush=True)
