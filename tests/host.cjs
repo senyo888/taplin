@@ -40,7 +40,10 @@ function setup(placement) {
         async callWS(request) {
           f.calls.push(request);
           if (f.denyList) throw Error('PRIVATE PERMISSION');
-          if (f.wait) await new Promise(resolve => { f.release = resolve; });
+          if (f.wait) {
+            await new Promise(resolve => { f.release = resolve; });
+            f.release = undefined;
+          }
           if (f.listing) return f.listing;
           return { preferred_pipeline: f.pipeline, pipelines: [
             { id: 'local', conversation_engine: f.agent }, { id: 'other', conversation_engine: 'homeassistant' }
@@ -349,6 +352,43 @@ async function exercise(browser, width, height, theme, reduced) {
   await page.evaluate(() => { hostTest.view.lovelace = hostTest.dashboard; });
   await pet.waitFor();
   assert.equal(await pet.count(), 1);
+  // An older renderer can keep the element but omit hui-view and current_view.
+  // A reused path with leftover options is not evidence of a Taplin view.
+  const retarget = type => page.evaluate(type => {
+    const { view, config } = hostTest;
+    hostTest.tab = { ...config, type };
+    view.lovelace = { editMode:false, config:{ views:[hostTest.tab] } };
+  }, type);
+  // Legacy hosts may supply the type only to setConfig.
+  await clear();
+  await input.fill('Discard after explicit change');
+  assert.ok(await page.evaluate(() => {
+    try { hostTest.view.setConfig({ ...hostTest.config, type:'masonry' }); }
+    catch { return true; }
+    return false;
+  }));
+  await inactive();
+  await page.evaluate(() => hostTest.view.setConfig(hostTest.config));
+  await retarget('custom:taplin-view');
+  await clear();
+  await input.fill('Discard after silent change');
+  await page.evaluate(() => { hostTest.tab.type = 'sections'; });
+  await pet.waitFor({ state:'detached', timeout:2000 });
+  await inactive();
+  assert.ok(await page.locator('.beacon').isHidden());
+  for (const type of ['masonry', 'sections', undefined]) {
+    await retarget('custom:tapling-view');
+    await pet.waitFor();
+    await clear();
+    await input.fill('Retained view');
+    await retarget(type);
+    await inactive();
+    assert.ok(await page.locator('.beacon').isHidden());
+  }
+  await retarget('custom:taplin-view');
+  await pet.waitFor();
+  assert.deepEqual(await page.evaluate(() => hostTest.runs), []);
+  await page.evaluate(() => { hostTest.view.lovelace = hostTest.dashboard; });
   await capture(placement);
   await page.click('.beacon');
   await page.click('.toggle');

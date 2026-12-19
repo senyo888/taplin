@@ -215,25 +215,40 @@ async function exercise(browser,width,height,theme,reduced) {
       await options(all.slice(0,1));
       await idle();
     }
-    await load('a',saved);
-    await open();
-    await input.waitFor();
-    await input.fill('One pending turn');
-    await button('Send').click();
-    await page.waitForFunction(()=>lab.runs.length===1);
-    await page.evaluate(c=>lab.card.setConfig(c),config);
-    await input.waitFor({state:'hidden'});
-    assert.ok(await page.evaluate(()=>lab.unsubscribed));
-    await page.evaluate(()=>{
-      lab.reply({type:'run-start',data:{pipeline:'ai'}});
-      lab.reply({type:'intent-end',data:{intent_output:{response:{speech:{plain:{speech:'Late answer'}}}}}});
-      lab.reply({type:'run-end'});
-    });
-    await open();
-    await options(all.slice(0,1));
-    assert.equal(await page.getByText('Late answer').count(),0);
-    assert.deepEqual(await page.evaluate(()=>[lab.runs.length,lab.unexpected]),[1,[]]);
-    assert.deepEqual(issues,[]);
+    // A retained card must discard a late response, even on a same-user reconnect.
+    for(const change of ['connection','account','policy']){
+      await load('a',saved);
+      await open();
+      await input.waitFor();
+      await input.fill('One pending turn');
+      await button('Send').click();
+      await page.waitForFunction(()=>lab.runs.length===1);
+      await page.evaluate(({change,config})=>{
+        if(change==='policy')lab.card.setConfig(config);
+        if(change==='account')lab.as('b');
+        if(change==='connection'){
+          const h=lab.root.hass;
+          h.connection={...h.connection};
+          lab.card.hass=h;
+        }
+      },{change,config});
+      await input.waitFor({state:'hidden'});
+      assert.ok(await page.evaluate(()=>lab.unsubscribed));
+      await page.evaluate(()=>{
+        lab.reply({type:'run-start',data:{pipeline:'ai'}});
+        lab.reply({type:'intent-end',data:{intent_output:{response:{speech:{plain:{speech:'Late answer'}}}}}});
+        lab.reply({type:'run-end'});
+      });
+      await open();
+      if(change==='connection'){
+        await input.waitFor();
+        assert.equal(await input.inputValue(),'');
+      } else await options(all.slice(0,1));
+      assert.equal(await page.getByText('One pending turn').count(),0);
+      assert.equal(await page.getByText('Late answer').count(),0);
+      assert.deepEqual(await page.evaluate(()=>[lab.runs.length,lab.unexpected]),[1,[]]);
+      assert.deepEqual(issues,[]);
+    }
     assert.ok(await page.evaluate(()=>{
       try{lab.card.setConfig({resident_assistants:{bad:'all'}});return false;}catch{return true;}
     }));

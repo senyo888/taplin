@@ -40,11 +40,13 @@ async function connect(page){
   await page.evaluate(({row,url})=>{
     const hass=lab.root.hass, original=hass.callWS;
     window.policyReads=0;
+    window.registration=[{id:'tap',type:'module',url}];
     hass.callWS=async req=>{
-      if(req.type==='lovelace/resources')return [{id:'tap',type:'module',url}];
+      if(req.type==='lovelace/resources')return structuredClone(registration);
       if(req.type==='lovelace/dashboards/list')return [row];
       if(req.type==='lovelace/config'&&req.url_path===row.url_path&&req.force){
         const doc=await window.readPolicy();
+        if(window.replaceDuringRead) window.registration=window.replaceDuringRead;
         window.policyReads++;
         return doc;
       }
@@ -92,6 +94,26 @@ async function exercise(browser){
       await page.waitForFunction(n=>policyReads>n,reads);
       await page.clock.runFor(300);
     }
+    // An upgrade can replace the resource between reading it and receiving
+    // the settings. The same valid policy must not renew a retired module.
+    for (const change of ['url','id','duplicate','removed']) {
+      await open();
+      const start=await page.evaluate(change=>{
+        const [row]=registration;
+        window.replaceDuringRead={
+          url:[{...row,url:row.url+'&changed=1'}],
+          id:[{...row,id:'replacement'}],
+          duplicate:[row,{...row,id:'second'}],
+          removed:[]
+        }[change];
+        return policyReads;
+      },change);
+      await page.clock.fastForward(30500);
+      await page.waitForFunction(n=>policyReads>n,start);
+      await pet.waitFor({state:'detached'});
+      assert.equal(await page.locator('.beacon').count(),0);
+      assert.equal(await page.evaluate(()=>lab.runs.length),0);
+    }
     await open();
     await pet.click();
     await dialog.getByRole('button',{name:'Use as default'}).click();
@@ -99,6 +121,10 @@ async function exercise(browser){
     const original=await pet.elementHandle();
     const other=hash('tapling:v1:/rooms/hall:'+'b'.repeat(32));
     const adjacent='float=/rooms/study:sprout&resident='+rule+',/rooms/hall:'+other+':sprout';
+    // Installing an unrelated resource during a renewal must preserve the session.
+    await page.evaluate(()=>{
+      window.replaceDuringRead=[{id:'other',type:'module',url:'/local/other.js'},...registration];
+    });
     await apply(adjacent);
     assert.ok(await original.evaluate(node=>node.isConnected),'unrelated edit replaced the resident pet');
     assert.equal(await draft.inputValue(),'Unsent resident draft');
