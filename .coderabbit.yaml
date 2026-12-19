@@ -1,0 +1,92 @@
+# yaml-language-server: $schema=https://www.coderabbit.ai/integrations/schema.v2.json
+# Advisory, on request only. Review a sanitised pull request after approval.
+language: en-GB
+reviews:
+  profile: chill
+  auto_review:
+    enabled: false
+    auto_incremental_review: false
+    drafts: false
+    base_branches:
+      - "^senyo888-patch-1$"
+      - "^develop$"
+      - "^main$"
+  auto_approvals:
+    enabled: false
+  commit_status: false
+  high_level_summary: false
+  auto_apply_labels: false
+  auto_assign_reviewers: false
+  poem: false
+  finishing_touches:
+    autofix:
+      enabled: false
+    fix_ci:
+      enabled: false
+    resolve_merge_conflict:
+      enabled: false
+    simplify:
+      enabled: false
+    unit_tests:
+      enabled: false
+  tools:
+    github-checks:
+      enabled: false
+    actionlint:
+      enabled: true
+    gitleaks:
+      enabled: true
+  path_instructions:
+    - path: "src/**/*.js"
+      instructions: >-
+        Trace dashboard, account and assistant changes through teardown and
+        resume. Check that opening chat sends nothing, a deliberate send runs
+        once, and revocation drops access and drafts. Check touch, keyboard,
+        reduced motion, clipping and cleanup in both layouts.
+    - path: "src/{pet-files,pet-picker,friends,preferences}.js"
+      instructions: >-
+        Treat manifests and artwork as untrusted data. Check size and decode
+        limits, visitor replacement, account isolation and preservation of
+        the current pet after any rejected import.
+    - path: "scripts/**"
+      instructions: >-
+        Check version identity, exact file sets, artwork credits and rollback.
+        Flag network access, leaking private inputs or publishing from a check.
+    - path: "tests/**"
+      instructions: >-
+        Look for a failing case before a fix, synthetic fixtures, negative
+        controls and assertions on user-visible outcomes. Distinguish a
+        simulated browser from an installed or physical client.
+    - path: ".github/workflows/**"
+      instructions: >-
+        Check action pins, read-only permissions, event input handling and
+        private data in logs. Flag access to secrets or privileged runners.
+    - path: "**/*.md"
+      instructions: >-
+        Check setup steps against the implementation. Flag duplicate
+        instructions, real household details, missing credits and claims
+        beyond the tested version or distribution status.
+chat:
+  auto_reply: false
+  allow_non_org_members: false
+  integrations:
+    jira:
+      usage: disabled
+    linear:
+      usage: disabled
+knowledge_base:
+  automatic_linking_mode: disabled
+  web_search:
+    enabled: false
+  learnings:
+    scope: local
+  issues:
+    scope: local
+  pull_requests:
+    scope: local
+  jira:
+    usage: disabled
+  linear:
+    usage: disabled
+  mcp:
+    usage: disabled

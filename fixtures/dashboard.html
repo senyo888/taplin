@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Taplin · Offline dashboard</title>
+<style>
+  * { box-sizing: border-box }
+  :root {
+    color-scheme: light dark;
+    --bg: #f6f6fa; --surface: white; --text: #242338; --soft: #686779;
+    --border: #e6e5ed; --accent: #5945b6; --lilac: #ebe7ff;
+    --warm: #fff0ca; --amber: #965109;
+    --space: clamp(16px, 4vw, 34px);
+    font: 100%/1.35 system-ui, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #171725; --surface: #252539; --text: #f2f1ff; --soft: #bdbcd1;
+      --border: #36364a; --accent: #c8bbff; --lilac: #3d3563;
+      --warm: #493a28; --amber: #ffd284;
+    }
+  }
+  body { margin: 0; color: var(--text); background: var(--bg) }
+  #preview-link { margin: 12vh auto; max-width: 26rem; padding: 24px; line-height: 1.5 }
+  #preview-link a {
+    display: inline-block; padding: 12px 20px; margin-top: 16px; border-radius: 16px;
+    color: var(--surface); background: var(--accent); font-weight: 600; text-decoration: none;
+  }
+  button {
+    color: inherit; font: inherit; font-size: .9rem; font-weight: 600; background: transparent;
+    min-height: 48px; min-width: 48px; cursor: pointer; border: 0; border-radius: 16px;
+    display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 0 12px;
+  }
+  [hidden] { display: none !important }
+  button:disabled { opacity: .5; cursor: default }
+  button:focus-visible, main:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px }
+  @media (hover: hover) { button:hover:enabled { filter: brightness(.94); box-shadow: inset 0 0 0 2px var(--accent) } }
+  svg.speech-paw { width:22px; height:22px; flex:none; color:light-dark(#5e6977,#bdc7d2) }
+  svg.icon { width: 22px; height: 22px; flex: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; fill: none }
+  #app {
+    height: 100dvh; display: grid; grid-template-rows: auto minmax(0, 1fr) auto;
+    max-width: 1024px; margin: auto;
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  }
+  header, nav, footer, .brand, .tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap }
+  header { justify-content: space-between; padding: 14px var(--space) 8px }
+  .brand { font-weight: 760; font-size: 1.4rem; letter-spacing: -.04em }
+  .brand svg { width: 32px; height: 32px }
+  .badge { font-size: .72rem; letter-spacing: .02em; font-weight: 600; background: var(--lilac); color: var(--accent); border-radius: 99px; padding: 4px 9px }
+  #stock { background: var(--surface); border: 1px solid var(--border); border-radius: 24px; padding: 0 16px }
+  #stock svg { color: var(--accent) }
+  #float { margin-inline-start: auto; min-width: 88px; color: var(--surface); background: var(--accent); border-radius: 24px }
+  @media (max-width: 430px) {
+    #float { min-width: 64px; padding: 0 10px }
+    #float svg.icon { display: none }
+    #stock { padding-inline: 12px }
+  }
+  @media (max-width: 390px) {
+    header { gap: 5px }
+    #stock svg.icon { display: none }
+    #float { min-width: 54px; padding: 0 7px }
+  }
+  @media (max-width: 365px) {
+    .brand { display: grid; grid-template-columns: auto 1fr; row-gap: 1px }
+    .brand > svg { grid-row: span 2 }
+    .brand .badge { padding-block: 1px; width: fit-content }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #float { display: none }
+  }
+  nav { padding: 0 var(--space) 8px; gap: 2px }
+  nav button { color: var(--soft) }
+  nav button[aria-current] { background: var(--lilac); color: var(--accent) }
+  #edit { margin-inline-start: auto }
+  #pets { margin-inline-start: auto; color: var(--accent) }
+  #pets + #edit { margin-inline-start: 0 }
+  @media (max-width: 425px) {
+    nav button { padding-inline: 9px }
+    #edit svg { display: none }
+  }
+  @media (max-width: 370px) {
+    nav svg.icon, nav svg.speech-paw { display: none }
+  }
+  #view { position: relative; overflow: clip; transform: translateZ(0); isolation: isolate }
+  main { position: relative; overflow: auto; height: 100%; padding: 6px var(--space) 100px; overscroll-behavior: contain }
+  #card-slot { overflow: hidden; transform: translateZ(0) }
+  #card-slot:not([hidden]) { margin-top: 12px }
+  .scene {
+    position: relative; isolation: isolate; overflow: hidden; border-radius: 24px; padding: 24px;
+    background: linear-gradient(115deg,#fbe6cd,#f9ceaa 76%); color: #41283c;
+    min-height: clamp(160px, 26vw, 245px); display: flex; flex-direction: column; justify-content: center;
+  }
+  .art { z-index: -1; position: absolute; right: 0; bottom: 0; height: 100%; width: auto }
+  .scene::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg,#ffe6cc 10%,#ffe6cce6 34%,transparent 61%) }
+  h1, h2, p { margin: 0 }
+  h1 { font-size: clamp(1.65rem,4vw,2.5rem); letter-spacing: -.055em; line-height: 1.06; max-width: 58%; overflow-wrap: anywhere }
+  .scene p { margin-top: 12px; font-weight: 550; font-size: .95rem }
+  h2 { margin: 24px 0 14px; font-size: 1.12rem; letter-spacing: -.02em }
+  #controls { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px }
+  .tile {
+    display: grid; position: relative; align-content: start; justify-items: start; justify-content: stretch;
+    gap: 0; background: var(--surface); border: 1px solid var(--border); border-radius: 20px;
+    text-align: start; padding: 16px; overflow-wrap: anywhere; min-width: 0;
+  }
+  .tile b { font-size: 1rem; font-weight: 620 }
+  .tile small { color: var(--soft); font-size: .85rem; margin-top: 2px; font-weight: 450 }
+  .orb { display: grid; place-items: center; background: var(--bg); width: 40px; height: 40px; border-radius: 50%; margin-bottom: 12px }
+  [aria-pressed=true] .orb { color: var(--amber); background: var(--warm) }
+  .toggle { position: absolute; top: 25px; inset-inline-end: 16px; border-radius: 15px; background: var(--soft); width: 32px; height: 20px; padding: 3px }
+  .toggle::before { content: ""; display: block; width: 14px; height: 14px; background: var(--surface); border-radius: 50% }
+  [aria-pressed=true] .toggle { background: var(--accent) }
+  [aria-pressed=true] .toggle::before { margin-inline-start: auto }
+  .note { padding: 18px; border: 1px solid var(--border); border-radius: 18px; background: var(--surface); color: var(--soft); font-size: .93rem; line-height: 1.6 }
+  #recovery {
+    margin-top: 14px; padding: 16px; background: var(--surface);
+    border: 1px solid var(--border); border-radius: 18px;
+  }
+  #recovery h2 { margin: 0 0 4px }
+  #recovery p, #resource-hint { color: var(--soft); font-size: .9rem; line-height: 1.5 }
+  #recover { margin-top: 12px; color: var(--accent); background: var(--lilac) }
+  #pin { position: absolute; top: 14px; right: calc(var(--space) + 8px); width: 48px; height: 48px; border-radius: 50%; background: var(--surface); box-shadow: 0 2px 12px #2222; color: var(--accent) }
+  #pin[aria-pressed=true] svg { fill: currentColor }
+  #pin:focus-visible { z-index: 1 }
+  footer { padding: 8px var(--space); background: var(--surface); border-top: 1px solid var(--border); justify-content: space-between; gap: 4px }
+  footer button { font-size: .86rem; padding: 0 9px }
+  #hint { display: none; color: var(--soft); font-size: .8rem; width: 100%; text-align: center }
+  @media (max-width: 560px) and (min-height: 560px) {
+    #hint { display: block }
+  }
+  #availability { color: var(--accent); background: var(--lilac) }
+  #settings { background: var(--bg); gap: 4px }
+  #settings::after { content: '▾' }
+  #settings-panel { text-align: start; padding: 0; max-height: 90dvh }
+  #settings-panel[open] { display: flex; flex-direction: column }
+  #settings-panel .options { overflow: auto; padding: 20px 22px; overscroll-behavior: contain }
+  #settings-panel label { display: grid; gap: 4px; margin-top: 12px; font-weight: 550 }
+  #settings-panel select {
+    min-height: 48px; min-width: 0; width: 100%; border: 1px solid var(--border); padding: 8px;
+    background: var(--bg); color: var(--text); border-radius: 10px; font: inherit;
+  }
+  #settings-panel p { font-size: .9rem }
+  #settings-panel .actions { display: flex; gap: 10px; padding: 12px 22px; border-top: 1px solid var(--border) }
+  #settings-panel .actions button { margin: 0; min-width: 0; overflow-wrap: anywhere }
+  #discard { background: var(--bg); color: var(--text) }
+  dialog {
+    border: 1px solid var(--border); color: var(--text); background: var(--surface); border-radius: 24px;
+    padding: 26px; width: min(380px, 90vw); max-height: 85dvh; box-shadow: 0 16px 80px #15143340;
+  }
+  dialog::backdrop { background: #16112877 }
+  dialog h2 { margin: 16px 0 10px; font-size: 1.55rem }
+  dialog p { line-height: 1.55; color: var(--soft) }
+  dialog button { background: var(--accent); color: var(--surface); width: 100%; margin-top: 24px }
+  @media (min-width: 561px) {
+    .note { padding-inline-end: 92px }
+  }
+  @media (max-width: 560px) {
+    .scene { padding: 18px }
+    .scene p { font-size: .82rem }
+    .scene h1 { max-width: 45% }
+    .art { right: -12px }
+    #controls { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px }
+    .tile { padding: 13px }
+    .toggle { top: 22px; inset-inline-end: 12px }
+    footer { padding-inline: 10px }
+    footer button { padding: 0 6px }
+    footer svg.icon { width: 18px }
+  }
+  @media (max-width: 22rem) {
+    .brand { font-size: 1.15rem; gap: 5px }
+    .brand svg { width: 27px; height: 27px }
+    .brand .badge { font-size: .65rem; padding: 4px 6px }
+    #stock { padding: 0 10px }
+    footer svg.icon, footer svg.speech-paw, #edit svg { display: none }
+    #controls { grid-template-columns: repeat(auto-fit,minmax(min(100%,7.5rem),1fr)) }
+    .scene p { max-width: 42% }
+    .art { right: -28px }
+    .scene { padding: 14px }
+  }
+  @media (max-width: 16rem), (max-height: 21rem) {
+    #app { min-height: 34rem; height: auto; grid-template-rows: auto 18rem auto }
+    .scene { background: #ffe6cc }
+    .art { display: none }
+    .scene p, .scene h1 { max-width: 100% }
+  }
+  @media (max-height: 480px) {
+    header { padding-block: 0 }
+    nav, footer { padding-block: 0 }
+  }
+  @media (forced-colors: active) {
+    .tile, button { border: 1px solid ButtonText }
+    .art, .toggle { display: none }
+  }
+</style>
+</head>
+<body>
+<section id="preview-link">
+  <h2>Taplin offline preview</h2>
+  <p>The interactive dashboard runs from the built preview file.</p>
+  <a href="../dist/preview.html">Open the preview</a>
+</section>
+<div id="app" hidden>
+  <div>
+    <header>
+      <div class="brand">
+        Taplin <span class="badge">Offline demo</span>
+      </div>
+      <button id="float" data-icon="wind" title="Preview a glide across the dashboard" hidden>Float</button>
+      <button id="stock" data-icon="spark">Assist</button>
+    </header>
+    <nav aria-label="Dashboard views">
+      <button id="home" data-icon="home" aria-current="page">Home</button>
+      <button id="garden" data-icon="leaf">Garden</button>
+      <button id="pets" data-icon="paw" aria-haspopup="dialog">Pet</button>
+      <button id="edit" data-icon="edit" aria-pressed="false">Edit</button>
+    </nav>
+  </div>
+  <div id="view">
+    <main tabindex="0" aria-label="Dashboard controls">
+      <section id="room">
+        <div class="scene" dir="ltr">
+          <svg class="art" aria-hidden="true" viewBox="0 0 320 180" fill="none">
+            <defs>
+              <linearGradient id="sky" x2="0" y2="1">
+                <stop stop-color="#e69595"/><stop offset="1" stop-color="#ffce85"/>
+              </linearGradient>
+              <linearGradient id="floor"><stop stop-color="#ba6a58" stop-opacity="0"/><stop offset="1" stop-color="#ae604e"/></linearGradient>
+            </defs>
+            <rect x="182" y="-15" width="118" height="140" rx="4" fill="#bd7360"/>
+            <path fill="url(#sky)" d="M189 0h105v118H189z"/>
+            <circle cx="261" cy="39" r="20" fill="#ffefb5"/>
+            <path d="M189 84q33-29 52-11t53-10v55H189" fill="#c47979"/>
+            <path d="M189 72q21 18 36 14t32-10 37 8v34H189" fill="#965d73"/>
+            <path stroke="#ffe1b0" stroke-width="5" d="M230 0v115m-43-55h110"/>
+            <path fill="#ac5c45" d="M176 111h132v8H176z"/>
+            <path fill="#ffd69c" opacity=".7" d="M187 0h17l-5 113h-22zM285 0h35v129l-36-7z"/>
+            <path fill="url(#floor)" d="M0 150h320v30H0z"/>
+            <ellipse cx="238" cy="169" rx="96" ry="7" fill="#743d4c" opacity=".6"/>
+            <path stroke="#703f49" stroke-width="3" d="M149 73v86m-13 0h26"/>
+            <path fill="#ffefb7" d="M138 47h22l10 30h-42z"/>
+            <path fill="#f9ba6f" d="M128 77q20 9 42 0z"/>
+            <path stroke="#693a43" stroke-width="6" d="M184 156v16m104-16v16"/>
+            <rect x="178" y="92" width="116" height="65" rx="14" fill="#964c4d"/>
+            <rect x="182" y="93" width="53" height="42" rx="10" fill="#dc7858"/>
+            <rect x="237" y="93" width="52" height="42" rx="10" fill="#d46e55"/>
+            <rect x="185" y="126" width="114" height="20" rx="7" fill="#f09566"/>
+            <path d="M169 128q0-13 11-13t11 13v14h91v-14q0-13 11-13t11 13v35H169Z" fill="#b6574c"/>
+            <rect x="186" y="106" width="28" height="26" rx="5" transform="rotate(-12 186 106)" fill="#ffda8f"/>
+            <path d="M192 114l12 7 8-11" stroke="#eb9957" stroke-width="3"/>
+            <path fill="#734253" d="M243 120l28-7 14 30v22h-29v-25z"/>
+            <path d="M259 130l6 13v22m2-38 6 14v24" stroke="#bb7181" stroke-width="3"/>
+            <path d="M311 140q-4-47 13-67m-11 49q-9-35-27-39m30 19q-6-29-20-36" stroke="#2e5551" stroke-width="3"/>
+            <path d="M314 119q-34-2-30-38 27 4 30 38M317 102q-31-17-22-41 20 4 22 41M318 94q-12-48 14-44v32Z" fill="#32645a"/>
+            <path fill="#724152" d="M299 132h32v36h-26z"/>
+          </svg>
+          <h1>Living room</h1>
+          <p>21°C &nbsp; · &nbsp; 48% humidity</p>
+        </div>
+        <section id="recovery" aria-labelledby="recovery-title" hidden>
+          <h2 id="recovery-title" tabindex="-1"></h2>
+          <p id="recovery-note"></p>
+          <button id="recover" aria-describedby="recovery-note">Restore Taplin</button>
+        </section>
+        <div id="card-slot" hidden></div>
+        <h2>Quick controls</h2>
+        <div id="controls"></div>
+        <h2>Try Taplin</h2>
+        <p class="note">Choose Pet to try a sample or import a local pair. Tap your pet to open text Assist and tap it again to close the chat.
+          Drag a floating pet aside or use the arrow keys. Home resets its position.
+          For a pet that scrolls with the controls, choose Dashboard card in the menu below.
+          Switch to Garden or Edit to see the dashboard without Taplin.
+          Use the mode menu below to compare the bubble and a mock native dialog.
+          All controls and replies are simulated.</p>
+      </section>
+      <section id="other" hidden>
+        <h1>Garden</h1>
+        <h2>Outdoor controls</h2>
+        <p class="note">Taplin is off on this view. The dashboard Assist button is still available.</p>
+      </section>
+      <button id="pin" aria-label="Favourite view" aria-pressed="false" data-icon="star"></button>
+    </main>
+  </div>
+  <footer aria-label="Demo settings">
+    <p id="hint">Tap for Assist · Drag or use arrows to move</p>
+    <div class="tools">
+      <button id="hide" data-icon="eye">Hide</button>
+      <button id="reset" data-icon="reset">Reset</button>
+      <button id="find" data-icon="paw" aria-label="Find Taplin card" hidden>Find</button>
+    </div>
+    <button id="settings" aria-haspopup="dialog" title="Demo settings">Bubble</button>
+    <button id="availability" aria-pressed="true" title="Simulate Assist availability">Assist on</button>
+  </footer>
+</div>
+<dialog aria-labelledby="title" aria-describedby="description">
+  <span class="badge">Offline demo</span>
+  <h2 id="title"></h2>
+  <p id="description"></p>
+  <button autofocus>Close</button>
+</dialog>
+<dialog id="settings-panel" aria-labelledby="settings-title">
+  <div class="options">
+    <span class="badge">Offline demo</span>
+    <h2 id="settings-title">Demo settings</h2>
+    <p>Try a sample question in either view. No real assistant or device is connected.</p>
+    <label>Placement
+      <select id="placement">
+        <option value="floating">Floating pet</option><option value="card">Dashboard card</option>
+      </select>
+    </label>
+    <label>Text view
+      <select id="mode">
+        <option value="bubble">Bubble</option>
+        <option value="choose">Bubble with assistant picker</option>
+        <option value="native">Native (mock)</option>
+      </select>
+    </label>
+    <label hidden>Native handoff
+      <select id="handoff">
+        <option value="ready">Available</option>
+        <option value="unsupported">Dashboard button only</option>
+        <option value="silent">No confirmation</option>
+      </select>
+    </label>
+    <label>Assistant
+      <select id="pipeline">
+        <option value="preferred">Preferred</option><option value="evening">Evening</option>
+        <option value="missing">Unavailable assistant</option>
+      </select>
+    </label>
+    <label>Sample user
+      <select id="account">
+        <option value="standard">Standard</option><option value="admin">Administrator</option>
+        <option value="out">Signed out</option>
+      </select>
+    </label>
+    <label>Sample dashboard
+      <select id="dashboard">
+        <option value="house">House</option><option value="studio">Studio</option>
+      </select>
+    </label>
+    <label>Simulate dashboard resource
+      <select id="resource" aria-describedby="resource-hint">
+        <option value="ready">Loaded</option>
+        <option value="removed">Removed</option>
+        <option value="stale">Out of date</option>
+      </select>
+    </label>
+    <p id="resource-hint">Removing or replacing Taplin clears temporary pets. Saved pets stay in this browser.</p>
+    <label>Simulate
+      <select id="scenario">
+        <option value="normal">Normal replies</option><option value="slow">Slow reply</option>
+        <option value="silent">Timeout</option><option value="empty">Empty reply</option>
+        <option value="disconnect">Connection lost</option><option value="error">Error</option>
+        <option value="long">Long reply</option>
+      </select>
+    </label>
+  </div>
+  <div class="actions">
+    <button type="button" id="discard">Cancel</button>
+    <button type="button" id="apply">Apply</button>
+  </div>
+</dialog>
+<div id="host-dialog"></div>
+<script type="module">
+/* LAUNCHER */
+</script>
+<script type="module">
+// The independent mock dialog has no pet artwork.
+const petStyles = '';
+/* HOST */
+</script>
+</body>
+</html>
