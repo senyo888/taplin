@@ -4,7 +4,7 @@ async function settingsReview(read,text) {
   const { targets,links,sidebar } = parseSettings(text);
   const dashboards = setupDashboards(await read('lovelace/dashboards/list'));
   const loaded = new Map();
-  let people, agents;
+  let people, agents, ambiguous;
   const rows = [];
   const address = settingsAddress(text);
   for (const [route,who] of [...targets,...links.map(path => [path,'link'])]) {
@@ -29,13 +29,14 @@ async function settingsReview(read,text) {
         if (!rule.access) access = 'Built-in only';
         else if (rule.access.startsWith('only-')) {
           agents ??= assistantChoices(await read('assist_pipeline/pipeline/list'),'all');
+          ambiguous ??= ambiguousAssistants(agents);
           access = rule.access.slice(5).split('.').map(tag => {
             const match = agents.filter(choice => assistantTag(choice) === tag);
             // Use the same disambiguation as setup. The exact saved ID,
             // engine and name must still match a single eligible pipeline.
             settingsRequire(match.length === 1);
+            settingsRequire(!ambiguous.has(match[0]));
             const label = agentLabel(match[0],agents);
-            settingsRequire(!agents.some(other => other !== match[0] && agentLabel(other,agents) === label));
             return label + (match[0].builtIn ? ' (built-in)' : ' (other agent)');
           }).join(', ');
         } else access = 'All eligible assistants, including future additions';

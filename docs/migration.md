@@ -79,6 +79,8 @@ Existing installs start with automatic paw placement. The earlier temporary side
 
 ## Before removal
 
+If a visitor is on this view, choose **Manage visit → Return to regular pet** and reopen **Pet and movement** to see the saved pet controls. Choose **End visit** only to remove that guest across all hosting views for this account in this browser at this address.
+
 On each affected account, view and browser, choose **Reset paw** if available to clear the paw location, the configured starting mode followed by **Use pet** to clear the movement preference, **Remove saved pet** to clear adoption and **Change assistant → Forget default** to clear the assistant. Do this before removing access or reusing a path. Clearing all site data can affect other dashboard settings. Removing a resource leaves browser choices and server history in place. For manual trials only, finish with [trial removal](manual-trial.md#verify-and-remove).
 
 ## Visual setup trial

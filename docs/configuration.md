@@ -71,7 +71,7 @@ const preferences = { instance: 'offline-demo', account: 'standard', dashboard: 
 launcher.configure({ ...state, petScope, preferences }, fakeAssist);
 ```
 
-In the demo, choose **Bubble → Sample dashboard → Studio → Apply** to try a separate dashboard with the same sample layout. Switch back to **House** to see its saved choice. **Sample user** changes the account independently. The fixture starts as Standard on House after every reload. Only the optional pet choice and position persist.
+In the demo, choose **Bubble → Sample dashboard → Studio → Apply** to try a separate dashboard with the same sample layout. Switch back to **House** to see its saved choice. **Sample user** changes the account independently. The fixture starts as Standard on House after every reload. The browser can remember the adopted pet, position, movement, pace and saved assistant. See [assistant defaults](privacy.md#assistant-defaults) for how to clear that choice.
 
 ## Adapter choices
 

@@ -75,6 +75,12 @@ function welcomePage(admin, full, setup, hide) {
         .actions button { padding-inline:4px; font-size:.8rem }
         .start span { display:none }
       }
+      @media (max-width:380px) and (max-height:600px) {
+        section { padding-block:2px }
+        .tag { display:none }
+        ol { gap:6px; margin-block:8px }
+        li p { line-height:1.32 }
+      }
       @media (forced-colors:active) { button { border:1px solid ButtonText } }
     </style>
     <section aria-labelledby="intro-title">
@@ -86,7 +92,7 @@ function welcomePage(admin, full, setup, hide) {
         <li><div class="icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
           <path d="M7 3h10a4 4 0 0 1 4 4v7a4 4 0 0 1-4 4h-6l-6 4v-4.5A4 4 0 0 1 3 14V7a4 4 0 0 1 4-4Z"/>
           <path stroke-linecap="round" d="M8 10.5h.1m3.9 0h.1m3.9 0h.1"/></svg></div>
-          <h2>Tap your pet</h2><p>${full ? 'Ask Assist. Tap again to pause for up to five minutes.' :
+          <h2>Tap your pet</h2><p>${full ? 'Ask Assist. With a saved assistant, tap again to pause.' :
             'Open Assist and try one of the two sample questions.'}</p></li>
         <li><div class="icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
           <rect x="3" y="3" width="18" height="18" rx="4"/><path d="M3 10h18M11 10v11"/></svg></div>

@@ -2,6 +2,10 @@
 
 ## Private candidate
 
+- Both editors flag assistants whose names still look identical after Taplin adds pipeline IDs. Administrators can rename those assistants in Home Assistant or choose others.
+- Leaving the installation check stops further settings lookups even when a request is still in flight.
+- The local builder checks both output files and the build directory for links before replacing either file.
+
 - Taplin clears the conversation when Assist refuses access or a refreshed picker loses the selected assistant. Managed dashboards discard paused drafts when a settings check detects withdrawn access. A change reversed between checks can go unseen.
 
 - Switching accounts closes the previous account’s chat and pet picker. If Home Assistant goes offline during a request, Taplin reminds you to check the result before retrying.

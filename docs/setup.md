@@ -4,6 +4,8 @@ After [installation](installation.md), use the [sidebar manager](sidebar.md) for
 
 ## Put a pet inside a card
 
+Use a regular Sections or Masonry tab. Give it a unique path using letters, digits, hyphens or underscores. If the path is omitted, Taplin uses the tab’s number, starting at zero. Avoid a matching numeric path on another tab. Duplicate paths and subviews leave the card paused.
+
 Choose **Edit dashboard → Add card → By card → Taplin**. Pick a starting pet, movement and size. Save the card and leave edit mode. The launcher pauses during editing and preview.
 
 - **Sections** uses the native **Layout** tab. Taplin starts at 12 columns by 3 rows.
@@ -15,10 +17,12 @@ Everyone who can see the card can use it. Administrators can [choose assistants 
 ## Float over your existing cards
 
 1. As an administrator, choose **Taplin → Start setup** in the sidebar. If you have a standalone card, its light also offers **Set up Taplin**. A paw above an existing dashboard controls that pet only.
-2. Choose a dashboard and view. **Continue** shows the audience options. The view needs a unique path consisting of letters, digits, hyphens or underscores. Choose a native Sections, Masonry or Panel tab. Panel requires a single top-level card, which can be a vertical stack. Keep the existing card in place. Custom views, legacy panel flags, subviews and tabs without explicit paths are excluded.
+2. On the dashboard selection screen, open **Backup and recovery → Download backup** if you already have saved assignments. Store the file privately. Then choose a dashboard and view. **Continue** shows the audience options. The view needs a unique path consisting of letters, digits, hyphens or underscores. Choose a native Sections, Masonry or Panel tab. Panel requires a single top-level card, which can be a vertical stack. Keep the existing card in place. Custom views, legacy panel flags, subviews and tabs without explicit paths are excluded.
 3. Select **Choose an account** for one owner, administrator or resident. A shared tablet login counts as one account. Choose **All administrators** for a group default instead. A personal administrator rule takes priority on that tab.
 4. Pick Bubble, Sprout or Ember, then movement and pet size. **Auto** uses the device size. Administrators keep all eligible assistants. For a resident, review [Available assistants](#available-assistants).
-5. **Review** the tab, audience, current rule and proposed rule. For an existing managed setup, [download a backup](settings-recovery.md#administrator-rehearsal) before changing it. Your first save creates the hidden settings dashboard. **Download backup** becomes available after that save. Keep a fresh copy after each change. The manual build instead updates the existing shared module registration, so keep a private copy of its URL. Use one setup window at a time. Choose **Apply** and wait for **Setup saved**. **Undo** is available on that screen. Choose **Done** and reload the affected dashboards.
+5. **Review** the tab, audience and proposed changes. Choose **Apply** and wait for **Setup saved**. You can **Undo** here. Choose **Done** and reload the affected dashboards.
+
+The first managed save creates the hidden settings dashboard. Reopen **Set up Taplin** after each change to [download a fresh backup](settings-recovery.md#administrator-rehearsal). Use one setup window at a time. Manual builds instead update the shared module registration, so keep a private copy of its URL.
 
 Repeat for each additional view or account. Browser choices take precedence over starting settings. An adopted pet stays adopted. To change a saved choice use **Pet and movement** on the affected device. Tap the pet to open Assist. Opening sends no prompt.
 
@@ -43,9 +47,11 @@ This list covers floating assignments. Standalone cards and administrator trial 
 
 ## Available assistants
 
+If names match, Taplin adds pipeline IDs. When two labels still look identical, both choices are disabled. Rename the assistants in Home Assistant and reopen setup. To replace a previously selected ambiguous entry, choose **Clear unavailable entries**, check the remaining choices and review the change before saving. This also clears other unavailable choices from the current selection.
+
 Taplin lists assistants already configured in Home Assistant. If the one you want is missing, [check its conversation agent or create an assistant](installation.md#choose-or-create-an-assistant-in-home-assistant) first. Administrators can choose any eligible assistant. The resident chooses their own default from the list you allow. Taplin remembers it separately for the card and floating view on this browser. Home Assistant still controls access.
 
-New residents start with **Built-in only**. The number beside **Available assistants** counts the choices an administrator can offer. The resident sees only the assistants allowed by the saved rule on that view.
+New residents start with **Built-in only**. The number beside **Available assistants** includes disabled choices. The resident sees only the assistants allowed by the saved rule on that view.
 
 **On a card** open the card editor on a saved, shared storage dashboard. Select **Resident assistants** and choose a resident on this tab. Under **Available assistants**, choose **Choose specific assistants** and tick one to sixteen assistants. Include built-in Assist if you want it available. Choose **Apply to card** for each person, then **Save** in Home Assistant. Reload the card on the resident’s device to pick up the new choices. Use **Discard changes** to drop an unfinished selection before switching residents. To restore the default, choose **Built-in only** and apply and save again.
 

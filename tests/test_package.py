@@ -42,6 +42,38 @@ class PackageTests(unittest.TestCase):
         self.assertEqual(extra.read_bytes(), b"unrelated")
         self.assertFalse(list((self.project / ".tmp").iterdir()))
 
+    def test_build_rejects_linked_outputs_before_writing_either_file(self):
+        target = self.project / "retained"
+        target.write_bytes(b"unrelated")
+        for path in (self.module, self.preview):
+            for hard in (False, True):
+                with self.subTest(output=path.name, hard=hard):
+                    other = self.module if path == self.preview else self.preview
+                    other.write_bytes(b"original")
+                    path.unlink()
+                    if hard:
+                        path.hardlink_to(target)
+                    else:
+                        path.symlink_to(target)
+                    result = subprocess.run([sys.executable, "-IB", "scripts/build.py"],
+                                            cwd=self.project, capture_output=True)
+                    path.unlink()
+                    path.write_bytes(b"placeholder")
+                    self.assertNotEqual(result.returncode, 0)
+                    self.assertEqual(target.read_bytes(), b"unrelated")
+                    self.assertEqual(other.read_bytes(), b"original")
+
+    def test_build_rejects_linked_dist(self):
+        folder = self.project / "dist"
+        retained = self.project / "retained"
+        folder.rename(retained)
+        folder.symlink_to(retained, target_is_directory=True)
+        (retained / "taplin.js").write_bytes(b"original")
+        result = subprocess.run([sys.executable, "-IB", "scripts/build.py"],
+                                cwd=self.project, capture_output=True)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertEqual((retained / "taplin.js").read_bytes(), b"original")
+
     def test_unreviewed_inline_art_cannot_replace_build(self):
         before = self.module.read_bytes(), self.preview.read_bytes()
         mark = self.project / "docs/assets/taplin.svg"

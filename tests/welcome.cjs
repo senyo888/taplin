@@ -89,6 +89,15 @@ async function exercise(browser,width,height,theme,reduced) {
     const actions=await landing.locator('.actions').boundingBox();
     assert.ok(actions.y+actions.height <= stage.y);
     await button(/^Start setup/).tap({trial:true});await button('Hide guide').tap({trial:true});
+    if (width===320) {
+      await page.setViewportSize({width,height:568});
+      await page.waitForTimeout(250);
+      assert.ok(await landing.evaluate(el=>el.scrollHeight<=el.clientHeight+1));
+      await button(/^Start setup/).tap({trial:true});
+      await button('Hide guide').tap({trial:true});
+      await page.setViewportSize({width,height});
+      await page.waitForTimeout(250);
+    }
     if (width===390) {
       await page.setViewportSize({width:844,height:390});
       await page.waitForTimeout(250);

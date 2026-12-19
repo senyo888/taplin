@@ -176,6 +176,29 @@ async function exercise(browser,files,embedded){
     await tap('Set up Taplin');
   }
   async function health(count){
+    // Back leaves the parent settings panel open. A delayed registration
+    // read must not initiate another settings lookup after cancellation.
+    await go('/setup/test');
+    await paw();
+    await tap('Quick start');
+    await page.evaluate(()=>{
+      const h=hostTest.hass, original=h.callWS;
+      let reads=0;
+      window.late=[];
+      h.callWS=async req=>{
+        if (req.type==='lovelace/resources' && ++reads===2)
+          await new Promise(resolve=>{window.resumeCheck=resolve;});
+        if (window.cancelled) late.push(req.type);
+        return original(req);
+      };
+    });
+    await tap('Check installation');
+    await page.waitForFunction(()=>window.resumeCheck);
+    await page.locator('#back').tap();
+    await page.evaluate(()=>{window.cancelled=true;resumeCheck();});
+    await page.waitForFunction(()=>late.length>0);
+    await page.waitForTimeout(150);
+    assert.deepEqual(await page.evaluate(()=>late),['lovelace/resources']);
     await go('/setup/test');
     await paw();
     await tap('Quick start');

@@ -54,7 +54,7 @@ You only need to add the manager once. Residents use their pets on the views you
 
 ## Add your first card
 
-Use this route for a pet inside a card. You can skip the sidebar controls. Choose a tab without a floating Taplin.
+Use this route for a pet inside a card. You can skip the sidebar controls. Choose a regular Sections or Masonry tab without a floating Taplin. Use a unique tab path or [check the numbered fallback](setup.md#put-a-pet-inside-a-card). Subviews are unsupported.
 
 1. Select **Edit dashboard → Add card → By card**. Find and open **Taplin**.
 2. Pick Bubble, Sprout or Ember. Leave **Wander** and **Auto** selected to start.
@@ -82,7 +82,7 @@ The example uses **1.0.0** as a rehearsal label. Compare the version on your scr
 
 No message is sent. After an [update](migration.md#managed-updates-and-rollback), open each floating view and check the pet, paw and assistant choices. If you expected assignments and see **None saved**, check setup even if all five checks passed. [Troubleshoot a failed check](troubleshooting.md#installation).
 
-Choose **Back** twice, then **×**. To choose your own pet, go to the assigned dashboard tab and open **Pet and movement** from its paw or card light. Choose **Use pet**, then reload that tab to check it. Changing the welcome page’s pet affects only that page. For a floating pet’s starting choice, use [Manage Taplins](setup.md#manage-taplins). To change a card’s starting pet, edit and save the card.
+Choose **Back** twice, then **×**. To choose your own pet, go to the assigned dashboard tab and open **Pet and movement** from its paw or card light. Tap a different name to preview it, then choose **Use pet**. To keep the current default, choose **Adopt pet**. Reload that tab to check your choice. Changing the welcome page’s pet affects only that page. For a floating pet’s starting choice, use [Manage Taplins](setup.md#manage-taplins). To change a card’s starting pet, edit and save the card.
 
 ## Start a chat or let your pet roam
 

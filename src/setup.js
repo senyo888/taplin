@@ -54,6 +54,20 @@ function agentLabel(choice, assistants) {
   const duplicate = assistants.some(a => a.name === choice.name && a.id !== choice.id);
   return choice.name + (duplicate ? ' · ' + choice.id : '');
 }
+
+// A literal pipeline name can match another pipeline's generated label.
+// Compare what is shown, including the way HTML collapses spaces.
+function ambiguousAssistants(assistants) {
+  const seen = new Map(), ambiguous = new Set();
+  for (const choice of assistants) {
+    const label = agentLabel(choice, assistants).normalize().replace(/ +/g, ' ');
+    if (seen.has(label)) {
+      ambiguous.add(seen.get(label));
+      ambiguous.add(choice);
+    } else seen.set(label, choice);
+  }
+  return ambiguous;
+}
 // The two editors share the same exact allowlist, warnings and stale-entry handling.
 function assistantFields(main, assistants, access, onChange) {
   const menu = setupSelect(main,'Available assistants (' + assistants.length + ')','policy',
@@ -62,7 +76,8 @@ function assistantFields(main, assistants, access, onChange) {
   const box = document.createElement('div');
   main.append(box);
   const selected = new Set(access.startsWith('only-') ? access.slice(5).split('.') : []);
-  const available = new Set(assistants.map(assistantTag));
+  const ambiguous = ambiguousAssistants(assistants);
+  const available = new Set(assistants.filter(a => !ambiguous.has(a)).map(assistantTag));
   const limit = assistants.length > 16 ? 'Select up to 16.' : 'Select one or more.';
   function note(text) {
     const p = document.createElement('p');
@@ -71,6 +86,7 @@ function assistantFields(main, assistants, access, onChange) {
   }
   note(assistants.length ? limit + ' Other agents may access personal data or control devices.' :
     'No eligible assistants are available.');
+  if (ambiguous.size) note('Some labels match. Rename those assistants in Home Assistant and reopen setup to select them.');
   const update = () => {
     const custom = menu.value === 'only';
     box.hidden = !custom;
@@ -86,6 +102,7 @@ function assistantFields(main, assistants, access, onChange) {
     label.append(input);
     input.type = 'checkbox';
     const key = assistantTag(choice);
+    input.disabled = ambiguous.has(choice);
     input.checked = selected.has(key);
     input.onchange = () => { if (input.checked) selected.add(key); else selected.delete(key); update(); };
     label.append(agentLabel(choice, assistants) + (choice.builtIn ? ' · Built-in' : ' · Other agent'));
@@ -97,6 +114,7 @@ function assistantFields(main, assistants, access, onChange) {
     box.append(clear);
     clear.onclick = () => {
       for (const key of selected) if (!available.has(key)) selected.delete(key);
+      for (const input of box.querySelectorAll('input:disabled')) input.checked = false;
       update();
       clear.remove();
     };

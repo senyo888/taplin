@@ -12,7 +12,7 @@ read = CUSTOM["read"]
 
 def compose(module: bytes, *, split: bool, marketplace: bool = False) -> bytes:
     """Use checked extension points against the verified manual and embedded sources."""
-    if split and sha256(module).hexdigest() != "ff97f4ed54d4c3e2cd2e150673984d34659403d4438dcba27b3ceca301033f03":
+    if split and sha256(module).hexdigest() != "35ea9024921606ec88658060c78605dc026258aca90dd18f466eff7d5de25cd7":
         raise ValueError("Re-review the managed adapter before changing the manual base")
     source = module.decode()
 
@@ -74,12 +74,12 @@ def compose(module: bytes, *, split: bool, marketplace: bool = False) -> bytes:
     change("assistants or resource changed.", "assistants or saved settings changed.")
     # The extra installation check may read only this designated manifest.
     change("admin:current() ? { current, picker:", """admin:current() ? { current,
-          settings:() => readSettings((type,data) => {
-            if (!current()) throw new Error('Check unavailable');
+          settings:stillHere => readSettings((type,data) => {
+            if (!stillHere()) throw new Error('Check stopped');
             return context.callWS({type,...data});
           }), picker:""")
     change("    row('Text assistant listed',", """    row('Floating assignments', async () => {
-      const item = await admin.settings();
+      const item = await admin.settings(stillHere);
       if (!item.owner) return 'No settings found. Use Set up Taplin to add a pet or recover a backup.';
       if (!item.revision) return 'Setup was interrupted. Review the empty dashboard in Set up Taplin.';
       const policy = parseSettings(item.text);
@@ -111,9 +111,6 @@ def compose(module: bytes, *, split: bool, marketplace: bool = False) -> bytes:
         change(send, send + "\n      settingsRequire(!marketplaceSetupIssue());")
         # Check every packaged file only on the administrator's explicit request.
         change("function quickStart(parent,", fragment("installation") + "\nfunction quickStart(parent,")
-        change("settings:() => readSettings((type,data) => {",
-               "settings:stillHere => readSettings((type,data) => {\n"
-               "            if (!stillHere()) throw new Error('Check stopped');")
         section("  find('#disclosure').textContent = catalogue", "  next.hidden = hidden;\n  let job;",
                 "  find('#disclosure').textContent = 'Checks the version, settings, assistants and all pet files. "
                 "Reads about 31 MB from Home Assistant.';\n")

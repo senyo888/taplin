@@ -85,7 +85,7 @@ function quickStart(parent, { signal, card, catalogue, hidden, full, active, cho
     ? 'Tap the light at the bottom left for settings. Your pet moves inside the card. Choose Stay to keep it in place.'
     : 'Drag or use the arrow keys. Tap the paw for settings or hold to move it.';
   find('#chat-tip').textContent = 'Tap the pet to open Assist. ' + (full
-    ? 'Send or Enter submits. Tap the pet to pause. Tap it on this view within 5 minutes to resume. × or Escape clears the chat.'
+    ? 'Send or Enter submits. With a saved assistant, tap the pet to pause for up to 5 minutes. Temporary chats clear on close. × or Escape clears any open chat.'
     : 'Choose a trial question and press Send. Tap again to close.');
   find('aside').hidden = !admin;
   find('#disclosure').textContent = catalogue

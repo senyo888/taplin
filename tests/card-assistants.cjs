@@ -54,6 +54,9 @@ async function exercise(browser,width,height,theme,reduced) {
         if(req.type==='assist_pipeline/pipeline/list') {
           const value=await original(req);
           if(lab.rename)value.pipelines[1].name='Replaced agent';
+          if(lab.collision)value.pipelines.push(
+            {id:'third',name:'Other agent',conversation_engine:'conversation.third'},
+            {id:'mimic',name:'Other agent · ai',conversation_engine:'conversation.mimic'});
           return value;
         }
         if(req.type==='lovelace/dashboards/list')return [{url_path:'rooms',mode:'storage',require_admin:false}];
@@ -86,6 +89,20 @@ async function exercise(browser,width,height,theme,reduced) {
     const person=page.locator('select[name=resident]');
     const policy=page.locator('select[name=policy]');
     const apply=button('Apply to card');
+    await load('f',{edit:true,config:{...config,resident_assistants:{[resident]:'only-'+ai}}});
+    await page.evaluate(()=>{lab.collision=true;});
+    await loadRules.tap();
+    await person.selectOption({label:'Alex'});
+    const ambiguous=page.getByRole('checkbox',{name:/^Other agent · ai ·/});
+    assert.equal(await ambiguous.count(),2);
+    assert.ok(await ambiguous.first().isDisabled() && await ambiguous.last().isDisabled());
+    await page.getByRole('checkbox',{name:/Other agent · third/}).check();
+    assert.ok(await apply.isDisabled());
+    await button('Clear unavailable entries').tap();
+    assert.ok(await apply.isEnabled());
+    await apply.tap();
+    const third=hash('tapling:assistant:v1:'+JSON.stringify(['third','conversation.third','Other agent']));
+    assert.deepEqual(await page.evaluate(()=>lab.saved.resident_assistants),{[resident]:'only-'+third});
     await load('f',{edit:true,config});
     assert.equal(await page.evaluate(()=>lab.calls.length),0);
     await loadRules.tap();

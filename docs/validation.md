@@ -494,6 +494,8 @@ Run these from the Git root with Python 3.11+ and Git. Use [development](develop
 ```sh
 python3 -IB scripts/check.py
 python3 -IB scripts/check_public.py
+python3 -IB scripts/build.py
+python3 -IB scripts/check_package.py
 python3 -IB -m unittest discover -s tests
 git diff --check
 git diff --cached --check

@@ -74,8 +74,8 @@ async function exercise(browser,zip,width,height,theme) {
         id:'taplin_settings',show_in_sidebar:false,require_admin:false});
       f.doc=doc;f.writes=[];f.unexpected=[];
       const call=f.hass.callWS;
-      f.hass.callWS=async req=>{
-        if(f.afterTimeout) f.afterTimeout.push(req.type);
+      f.hass.callWS=async (req,policy=false)=>{
+        if(f.afterTimeout) (policy?f.policyReads:f.afterTimeout).push(req.type);
         if(f.fail===req.type)throw Error('Private detail');
         if(req.type==='lovelace/config'){
           f.calls.push(req);
@@ -427,7 +427,14 @@ async function exercise(browser,zip,width,height,theme) {
       await tap('Edit',person('Maya'));
       await select('movement','stay');
       await tap('Review');
-      await page.evaluate(()=>{hostTest.late=true;});
+      await page.evaluate(()=>{
+        // During the timeout the app can renew its policy on the same
+        // connection. Keep those reads distinct from the editor under test.
+        const f=hostTest;
+        f.late=true;
+        const app=document.querySelector('home-assistant');
+        app.hass={...f.hass,callWS:req=>f.hass.callWS(req,true)};
+      });
       await page.clock.install();
       await tap('Apply');
       await page.waitForFunction(()=>!!hostTest.replySave);
@@ -435,9 +442,14 @@ async function exercise(browser,zip,width,height,theme) {
       await dialog.getByText('Check the saved setup').waitFor();
       await page.evaluate(async()=>{
         hostTest.afterTimeout=[];
+        hostTest.policyReads=[];
+        window.dispatchEvent(new Event('connection-status'));
         hostTest.replySave();
         await new Promise(resolve=>setTimeout(resolve,20));
       });
+      const reads=await page.evaluate(()=>hostTest.policyReads);
+      assert.ok(reads.includes('lovelace/config'));
+      assert.ok(reads.every(type=>['lovelace/resources','lovelace/dashboards/list','lovelace/config'].includes(type)));
       assert.deepEqual(await page.evaluate(()=>hostTest.afterTimeout),[]);
       assert.equal((await writes()).length,1);
       await clean();

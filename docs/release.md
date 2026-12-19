@@ -8,7 +8,7 @@ An animated dashboard pet for Home Assistant. Tap to chat with Assist or flick y
 
 ## Introducing Taplin
 
-Which lights are still on? Tap the little fox on your dashboard and ask. Read the answer in the chat bubble and tap the fox again to pause. Check another dashboard and return to the same view within five minutes. Tap the fox to continue, or use **×** in the chat to clear it. On a card or a small screen, look for the fox in the chat header.
+Which lights are still on? Tap the little fox on your dashboard and ask. On a card or small screen, look for the fox in the chat header. With a saved assistant, tap the fox to pause. Visit another dashboard in the same browser tab, then return to the original view within five minutes and tap the fox to continue. **×** clears the chat. If you chose **Use until close**, hiding the chat or changing views clears the draft too.
 
 Choose **Bubble**, a quiet house spirit, **Sprout**, a curious seedling, or **Ember**, a fox who celebrates every little victory. Try a different pet whenever you like. Your assistant stays the same.
 

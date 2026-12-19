@@ -154,7 +154,7 @@ Ember’s transparent WebP contains 74 poses of the fox rendered with a 3D rig. 
 
 [Invite a friend](usage.md#invite-a-friend) from a snapshot of [Codex Pets](https://github.com/senyo888/codex-pets/tree/7ec8850648ff506ac433c1e3d33bbe8d8a10fdc6/pets). Bella, AetherWing, AetherCore, AetherMite, Aetherbite, Calian and Scarlet are by Senyo. Áureo by @0MartinSmith0 is **Reviewed with limitations**. Some leftward looks face right. See [credits and licence](../THIRD_PARTY_NOTICES.md). A character named Bella has no effect on the assistant you use.
 
-The manual kit loads local thumbnails near the visible part of the gallery as you scroll. Only selecting a pet loads its animation sheet. The single-file trial includes both. The installer checks independent hashes for the manifest, sheet and thumbnail. Runtime previews use the same image checks as a manual import. Third-party files never set host configuration or supply a download address.
+The manual kit loads local thumbnails near the visible part of the gallery as you scroll. Only selecting a pet loads its animation sheet. The single-file trial includes both. Taplin’s package builder checks the manifest, sheet and thumbnail against separate hashes. After installing, use [Quick start → Check installation](installation.md#check-your-installation) to verify the served images. An installer can accept an incomplete ZIP. Runtime previews use the same image checks as a manual import. Third-party files never set host configuration or supply a download address.
 
 ## Pocket Santa
 

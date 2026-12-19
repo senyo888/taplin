@@ -6,7 +6,7 @@ Use Python 3.11+ with its standard library. The reference build used Python 3.14
 
 ```sh
 python3 -I -B scripts/build.py
-node --check dist/taplin.js
+node --input-type=module --check < dist/taplin.js
 python3 -I -B scripts/check_package.py
 python3 -I -B tests/test_package.py
 python3 -I -B tests/test_prepare_pets.py
@@ -14,7 +14,7 @@ python3 -I -B tests/test_prepare_pets.py
 
 The [package check](distribution.md#offline-package-check) reads the current outputs and runs the trusted local builder again in a temporary directory under `.tmp/`. It prints the module size and three SHA-256 digests. A mismatch leaves your original files intact for comparison. The package tests modify disposable copies only.
 
-Open `dist/preview.html` as a local file. [Try the controls](configuration.md). The build prints SHA-256 digests and overwrites only the two generated files under ignored `dist/`. The module opens with the [MIT licence](../LICENSE) and [pet credits](../THIRD_PARTY_NOTICES.md) in a comment. The builder checks the [master SVG](assets/taplin.svg) against its reviewed SHA-256 and checks the paw structure before embedding it in [the two icons](../src/brand.js). A change to the master requires review of the markup, both digest pins and how the compact paw renders. No image request is needed. The module then joins the [native handoff](../src/native.js), [conversation](../src/conversation.js), [file checks](../src/pet-files.js), [motion player](../src/motion.js), [route planner](../src/travel.js), [tilt follower](../src/tilt.js), [local catalogue](../src/catalogue.js), [preferences](../src/preferences.js), [seasonal invitation](../src/season.js), [visiting friend](../src/friends.js), [pet picker](../src/pet-picker.js), [launcher](../src/taplin.js), [Assist adapter](../src/assist.js), [paw positioning](../src/paw.js), [welcome page](../src/welcome.js), [card scene](../src/scenery.js), [custom view](../src/view.js), [rules](../src/setup-rules.js), [assignment list](../src/manage.js), [setup](../src/setup.js), [card editor](../src/card.js) and [overlay adapter](../src/overlay.js) in order with one intervening newline. The preview inlines this module verbatim. A separate script combines the same icons and conversation helper with [the synthetic view](../fixtures/dashboard.html), [demo assistant](../fixtures/assist.js) and [fake host](../fixtures/host.js). The build embeds the original [Ember sample and artwork](pets.md#provenance) only in the standalone preview. The module contains 12 pinned manifests, including the [renamed Bubble package](pets.md#launch-companions). Optional dashboard artwork is prepared separately. Its content security policy blocks external resources. External download links leave the demo in a new tab when activated. Keep the preview local. Use the module only in an authorised [isolated trial](lab.md).
+Open `dist/preview.html` as a local file. [Try the controls](configuration.md). The build prints SHA-256 digests and overwrites only the two generated files under ignored `dist/`. The module opens with the [MIT licence](../LICENSE) and [pet credits](../THIRD_PARTY_NOTICES.md) in a comment. The builder checks the [master SVG](assets/taplin.svg) against its reviewed SHA-256 and checks the paw structure before embedding it in [the two icons](../src/brand.js). A change to the master requires review of the markup, both digest pins and how the compact paw renders. No image request is needed. See [the builder](../scripts/build.py) for the exact source order. A linked output or build directory stops the build before either file changes. The preview inlines this module verbatim. A separate script combines the same icons and conversation helper with [the synthetic view](../fixtures/dashboard.html), [demo assistant](../fixtures/assist.js) and [fake host](../fixtures/host.js). The build embeds the original [Ember sample and artwork](pets.md#provenance) only in the standalone preview. The module contains 12 pinned manifests, including the [renamed Bubble package](pets.md#launch-companions). Optional dashboard artwork is prepared separately. Its content security policy blocks external resources. External download links leave the demo in a new tab when activated. Keep the preview local. Use the module only in an authorised [isolated trial](lab.md).
 
 ### Custom repository rehearsal
 
@@ -68,9 +68,6 @@ node tests/adoption.cjs
 node tests/picker.cjs
 node tests/card.cjs
 node tests/dashboard.cjs
-node tests/panel.cjs --companions
-node tests/clearance.cjs --companions
-node tests/routes.cjs --companions
 node tests/overlay.cjs
 node tests/native.cjs
 node tests/resource.cjs
@@ -81,9 +78,17 @@ node tests/first-use.cjs
 node tests/access.cjs
 node tests/chat-return.cjs
 node tests/chat-size.cjs
-node tests/keyboard-entry.cjs --companions
 node tests/upgrade.cjs
 node tests/providers.cjs
+```
+
+For the following four checks, first prepare the [local catalogue](lab.md#local-pet-catalogue) in `dist/`.
+
+```sh
+node tests/panel.cjs --companions
+node tests/clearance.cjs --companions
+node tests/routes.cjs --companions
+node tests/keyboard-entry.cjs --companions
 ```
 
 If the library is outside Node's search path, set `NODE_PATH` to its containing `node_modules` directory. Use `CHROMIUM_EXECUTABLE` and `WEBKIT_EXECUTABLE` to select separately installed browser builds. The runner does no discovery or installation. The optional `--capture` flag saves synthetic Chromium screenshots in ignored local evidence. Keep them private.
@@ -114,7 +119,7 @@ The [adoption suite](../tests/adoption.cjs) uses a separate offline browser cont
 
 The [shared harness](../tests/offline.cjs) rejects stale output, uses offline contexts, rejects extra resources and denies media access. The launcher, conversation and pet suites simulate a first visit and disallow storage writes. The preference, motion, movement and Float suites and the card and resource transition tests enable IndexedDB and local storage in disposable browser profiles. The preference suite intercepts links before navigation. macOS WebKit uses Option+Tab for button navigation. See [coverage limits](validation.md).
 
-The included Ember pair is sufficient for testing. Compare the sheet against the [fixture checksum](pets.md#provenance). The build uses the original published WebP bytes directly.
+The included Ember pair is sufficient for the standalone import check. Checks with `--companions` require the separate local catalogue. Compare the sheet against the [fixture checksum](pets.md#provenance). The build uses the original published WebP bytes directly.
 
 ## Combined regression run
 

@@ -3,10 +3,10 @@ from base64 import b64encode
 from hashlib import sha256
 from pathlib import Path
 import re
+from tempfile import TemporaryDirectory
 
 root = Path(__file__).resolve().parents[1]
 out = root / "dist"
-out.mkdir(exist_ok=True)
 notices = b"\n".join((root / name).read_bytes() for name in ("LICENSE", "THIRD_PARTY_NOTICES.md"))
 if b"*/" in notices:
     raise ValueError("Unsafe module notice")
@@ -40,6 +40,20 @@ for marker, source in (
     if preview.count(marker) != 1 or b"</script" in source.lower():
         raise ValueError("Check preview slots and inline module safety")
     preview = preview.replace(marker, source)
-for name, data in (("taplin.js", module), ("preview.html", preview)):
-    (out / name).write_bytes(data)
-    print(sha256(data).hexdigest(), name)
+outputs = {"taplin.js": module, "preview.html": preview}
+if out.is_symlink() or out.resolve() != out:
+    raise ValueError("Refusing a linked build directory")
+out.mkdir(exist_ok=True)
+for name in outputs:
+    path = out / name
+    if path.is_symlink() or (path.exists() and (not path.is_file() or path.stat().st_nlink != 1)):
+        raise ValueError("Expected regular, unlinked build outputs")
+
+# Stage both writes before replacing either file. Never truncate an existing
+# destination, even if a link appears after the checks above.
+with TemporaryDirectory(dir=out) as folder:
+    for name, data in outputs.items():
+        (Path(folder) / name).write_bytes(data)
+    for name, data in outputs.items():
+        (Path(folder) / name).replace(out / name)
+        print(sha256(data).hexdigest(), name)

@@ -23,6 +23,13 @@ The proposed description and topics are copy for review. Confirm the actual repo
 4. Check the licence and attribution of each redistributed asset against the exact source revision. Confirm rights for the name, logo and artwork. Reject private artwork, pet-generation inputs, screenshots of real homes, archives, developer notes, logs or device data.
 5. Compare the [version rehearsal](marketplace-zip.md#versioned-rehearsal), receipts, ZIP contents, support notes and [compatibility table](compatibility.md). The example version in a screenshot is a test label. Exclude the receipts, rehearsal files and local evidence from the source tree.
 
+## Check the hosted repository
+
+- Compare all advertised branches and tags with the commits reviewed locally. For a draft pull request, verify the head and base. Compare the test merge tree with the reviewed files or audit any difference.
+- Review issues, comments, attached files, releases, jobs, logs, artifacts and caches, including older runs. Check for skipped checks and unavailable or expired evidence. Keep any findings private.
+- Confirm the default branch contains the intended customer README and artwork. Check repository access, workflow permissions, support contacts and private reporting. A denied request or missing endpoint leaves that check unresolved.
+- After a repair, repeat the affected checks and identify the final source, launcher and ZIP separately. Verify discovery and installation against that same package before claiming support.
+
 ## CI and independent review
 
 The [Foundation workflow](../.github/workflows/foundation.yml) checks the source on pushes, pull requests and manual runs. It has read-only contents permission, uses a pinned checkout without persisted credentials and needs no repository secrets. It neither installs on Home Assistant nor uploads a build. Follow [GitHub’s Actions security guidance](https://docs.github.com/en/actions/reference/security/secure-use) when changing the workflow.

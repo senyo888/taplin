@@ -233,6 +233,19 @@ async function exercise(browser,width,height,theme,reduced) {
     assert.equal((await writes()).length,0);
     if (width === 390) {
       await init();
+      await page.evaluate(()=>hostTest.agents.pipelines.push(
+        {id:'third',name:'Other',conversation_engine:'conversation.third'},
+        {id:'mimic',name:'Other · other',conversation_engine:'conversation.mimic'}));
+      await choose(true);
+      await select('policy','only');
+      const ambiguous = root.getByRole('checkbox',{name:/^Other · other ·/});
+      assert.equal(await ambiguous.count(),2);
+      assert.ok(await ambiguous.first().isDisabled() && await ambiguous.last().isDisabled());
+      assert.ok(await button('Review').isDisabled());
+      await root.getByRole('checkbox',{name:/Other · third/}).check();
+      assert.ok(await button('Review').isEnabled());
+      assert.equal((await writes()).length,0);
+      await init();
       await page.evaluate(()=>hostTest.agents.pipelines.push({id:'third',name:'Other',conversation_engine:'conversation.third'}));
       await choose(true);
       await select('policy','only');
