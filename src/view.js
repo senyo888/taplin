@@ -1,4 +1,10 @@
+function taplinViewType(type) {
+  return type === 'custom:taplin-view' || type === 'custom:tapling-view';
+}
+
 function viewOptions(config) {
+  // Internal cards and overlays omit the type. Never accept a different view.
+  if (config?.type !== undefined && !taplinViewType(config.type)) return;
   // A mixed config could silently enable the wrong conversation policy.
   const options = config && Object.hasOwn(config, 'taplin')
     ? (Object.hasOwn(config, 'tapling') ? undefined : config.taplin)
@@ -761,7 +767,7 @@ class TaplinView extends HTMLElement {
       this.#options = undefined;
       this.#stop();
       this.#render();
-      throw new Error('Check Taplin path, placement, pipeline_id, conversation, assistant_picker and pet_catalogue');
+      throw new Error('Check Taplin type, path, placement, pipeline_id, conversation, assistant_picker and pet_catalogue');
     }
     if (!this.#options || Object.keys(options).some(key => this.#options[key] !== options[key])) {
       this.#stop();
@@ -912,10 +918,10 @@ class TaplinView extends HTMLElement {
         }
         return context;
       };
-      // A retained dedicated view can miss a root login change even when
-      // no chat is open. Cards and overlays already monitor their host.
+      // HA can mutate a retained tab or switch accounts without calling a
+      // setter. Cards and overlays already monitor their own host.
       const monitor = this.#card || this.#overlay ? undefined : setInterval(() => {
-        if (!sameAppSession(context)) this.#render();
+        if (!this.#eligible()) this.#render();
       }, 250);
       const binding = this.#binding = {
         adapter: assistAdapter(this.#options, scope, session, disconnected, (this.#overlay ?? this.#card)?.allow, context,

@@ -125,6 +125,7 @@ function sameAppSession(context) {
 function dedicatedViewAddress(element, dashboard, base, bound) {
   const {path} = bound;
   const sameOptions = tab => {
+    if (!taplinViewType(tab?.type)) return false;
     const live = viewOptions(tab);
     return live && Object.keys(live).every(key => live[key] === bound[key]);
   };
@@ -141,6 +142,7 @@ function dedicatedViewAddress(element, dashboard, base, bound) {
     dashboard = root.lovelace;
     if (dashboard.editMode !== false || base !== '/' + dashboard.urlPath + '/') return false;
   }
+  if (!Array.isArray(dashboard.config.views)) return false;
   if (dashboard.current_view === undefined && !view) {
     const matches = dashboard.config.views.filter(tab => tab?.path === path);
     return exact && matches.length === 1 && sameOptions(matches[0]);
@@ -156,7 +158,7 @@ function dedicatedViewAddress(element, dashboard, base, bound) {
       !sameOptions(root.lovelace.config?.views?.[index]))) return false;
   const tab = dashboard.config.views[index];
   if (dashboard.current_view !== undefined && dashboard.current_view !== index) return false;
-  if (!tab || !sameOptions(tab) || tab.path !== path || (tab.type !== 'custom:taplin-view' && tab.type !== 'custom:tapling-view')) return false;
+  if (tab?.path !== path || !sameOptions(tab)) return false;
   if (exact) return dashboard.config.views.filter(v => v?.path === path).length === 1;
   return sameViewAddress(dashboard,index,path);
 }
