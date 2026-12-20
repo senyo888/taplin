@@ -1,6 +1,11 @@
 # Changes
 
-## Private candidate
+## Unreleased
+
+- The Marketplace branch preview includes the launcher and all 18 artwork files. The [installation guide](docs/installation.md#custom-marketplace-repository) covers GitHub connection, first-use delivery and recovery.
+- A card can now resume after **Save → Done** when Home Assistant moves it out of the editor without another state update. A stale session leaves the card paused.
+
+## Preview changes
 
 - Replacing a dedicated Taplin view with another view type closes its chat and removes its controls even if the tab address stays the same.
 - Managed installations recheck the module registration before using a settings response. If an update replaces the module mid-read, reload Home Assistant to use the new version.

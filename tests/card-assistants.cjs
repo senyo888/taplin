@@ -35,7 +35,7 @@ async function exercise(browser,width,height,theme,reduced) {
   const load = async (role,card,tab='hall') => {
     await page.goto(origin+'/rooms/'+tab);
     await page.evaluate(nativeDashboard,width<700?'hui-masonry-view':'hui-sections-view');
-    await page.evaluate(({role,card,tab})=>{
+    await page.evaluate(({role,card,tab,zip})=>{
       const h = lab.root.hass;
       const original = h.callWS;
       const app = document.createElement('home-assistant');
@@ -59,6 +59,8 @@ async function exercise(browser,width,height,theme,reduced) {
             {id:'mimic',name:'Other agent · ai',conversation_engine:'conversation.mimic'});
           return value;
         }
+        // A managed module checks registration while the card is paused.
+        if(zip && req.type==='lovelace/resources')return [{id:'entry',type:'module',url:'/assets/taplin.js'}];
         if(req.type==='lovelace/dashboards/list')return [{url_path:'rooms',mode:'storage',require_admin:false}];
         if(h.user.is_admin && req.type==='lovelace/config' && req.url_path==='rooms')return lab.root.lovelace.config;
         if(h.user.is_admin && req.type==='config/auth/list') {
@@ -78,7 +80,7 @@ async function exercise(browser,width,height,theme,reduced) {
       element.setConfig(card.edit?card.config:card);
       element.hass=h;
       lab.grid.replaceChildren(element);
-    },{role,card,tab});
+    },{role,card,tab,zip});
   };
   try {
     await page.clock.install({time:new Date(2026,5,15,12)});
@@ -89,6 +91,43 @@ async function exercise(browser,width,height,theme,reduced) {
     const person=page.locator('select[name=resident]');
     const policy=page.locator('select[name=policy]');
     const apply=button('Apply to card');
+    // After Save → Done the native editor can detach and reconnect the same
+    // hui-card without sending a fresh hass value to its child.
+    await load('a',config);
+    await pet.waitFor();
+    await page.evaluate(()=>{
+      lab.root.lovelace.editMode=true;
+      lab.wrapper=document.createElement('hui-card');
+      lab.wrapper.hass=lab.root.hass;
+      lab.wrapper.append(lab.card);
+      lab.grid.append(lab.wrapper);
+    });
+    await pet.waitFor({state:'detached'});
+    await page.evaluate(()=>{
+      lab.wrapper.remove();
+      lab.root.lovelace.editMode=false;
+      lab.grid.append(lab.wrapper);
+    });
+    await pet.waitFor({timeout:2200});
+    assert.equal(await pet.count(),1);
+    await open();
+    await options(['Local · Preferred']);
+    for(const changedRole of [false,true]){
+      await page.evaluate(changedRole=>{
+        lab.wrapper.remove();
+        // Same user and connection can still belong to an old host snapshot.
+        lab.wrapper.hass={...lab.root.hass};
+        if(changedRole)lab.wrapper.hass.user={...lab.root.hass.user,is_admin:true};
+        lab.grid.append(lab.wrapper);
+      },changedRole);
+      await pet.waitFor({state:'detached'});
+      await menu.waitFor({state:'detached'});
+      await page.waitForTimeout(600);
+      assert.equal(await pet.count(),0);
+      await page.evaluate(()=>{lab.card.hass=lab.wrapper.hass=lab.root.hass;});
+      await pet.waitFor();
+    }
+    await idle();
     await load('f',{edit:true,config:{...config,resident_assistants:{[resident]:'only-'+ai}}});
     await page.evaluate(()=>{lab.collision=true;});
     await loadRules.tap();

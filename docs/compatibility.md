@@ -1,13 +1,15 @@
 # Compatibility
 
-Private trial evidence through 18 December 2026. The [installer manifest](../hacs.json) requires Core **2026.12.2 or later** following the [critical security update](https://www.home-assistant.io/blog/2026/12/11/critical-security-update-in-home-assistant-2026-12-2/). The minimum is a prerequisite. Only the combinations listed below have evidence.
+Evidence through 20 December 2026. The [installer manifest](../hacs.json) requires Core **2026.12.2 or later** following the [critical security update](https://www.home-assistant.io/blog/2026/12/11/critical-security-update-in-home-assistant-2026-12-2/). The minimum is a prerequisite. Only the combinations listed below have evidence.
 
 ## Preview test coverage
 
-The [combined checks](validation.md#managed-session-and-recovery) cover the packaged launcher in isolated browsers, including a read-only projection on existing Home Assistant views. The settings dashboard and new resource were supplied to the browser in memory. The host still ran the earlier build. A disposable Linux host exercised package delivery and recovery. Physical clients, a persistent live installation and public Marketplace discovery remain open.
+The [public repository trial](validation.md#public-marketplace-installation) used disposable Core 2026.12.2 with frontend 20261125.5, WebKit and Chromium. The installer downloaded the branch preview. The repair was then tested from a local package. Neither trial used a published release.
 
 | Surface | Observed | Still open |
 | --- | --- | --- |
+| Public RC2 · `583c774` | Signed-in **Add from link**, Dashboard detection, 19 files, sidebar, resident assignment, uninstall and reinstall. A new web folder needed one Core restart. A newly saved card could stay paused until reload. | [Card repair](troubleshooting.md#installation) on the public branch, real update offer and default listing |
+| Local RC3 · card repair | Both engines showed one pet immediately after Save and Done. Five installation checks passed. The pet returned after reload and another edit. The original RC2 installation and settings were restored. | Public delivery of the repaired source, physical devices, real assistants and sustained use on this build |
 | [Sidebar manager](validation.md#sidebar-manager) | Disposable Core 2026.12.2, Marketplace preview, native card editor, interrupted setup, admin and resident checks, restart, removal and re-addition | Physical Companion, customised kiosk menus, other Core versions and concurrent edits |
 
 ## Previous installer and browser trials

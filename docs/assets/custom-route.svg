@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 304" role="img" aria-labelledby="title desc">
- <title id="title">Taplin’s planned custom repository installation</title>
+ <title id="title">Install the Taplin preview from a GitHub link</title>
  <desc id="desc">In Home Assistant Marketplace add senyo888/taplin as a custom Dashboard repository. Install Taplin once, reload, then open Taplin in the card picker to add the sidebar manager. The default catalogue listing is a later step.</desc>
  <defs>
   <linearGradient id="bg" x2="1" y2=".6"><stop stop-color="#08182c"/><stop offset="1" stop-color="#153853"/></linearGradient>

@@ -1,5 +1,5 @@
-const marketplaceDigest = '61a839b208f547d2e401353a29e9a878a733eb646008c97fd5584f42383d771b';
-const marketplaceVersion = '1.0.0-rc.2';
+const marketplaceDigest = '1ef570c43f86c59e55c007521bb29f2addaa9944d21a4f79cdc9c1b4770240da';
+const marketplaceVersion = '1.0.0-rc.3';
 /*!
 MIT License
 
@@ -10008,6 +10008,7 @@ class TaplinCard extends HTMLElement {
   #hass;
   #timer;
   #route;
+  #rebind = false;
   #paused = false;
   #editing = false;
   #root = this.attachShadow({ mode:'open' });
@@ -10030,12 +10031,25 @@ class TaplinCard extends HTMLElement {
     this.style.setProperty('--taplin-height',this.#defaults.height+'px');
     this.#sync();
   }
-  set hass(value) { this.#hass = value; this.#sync(); }
+  set hass(value) { this.#rebind = false; this.#hass = value; this.#sync(); }
   connectedCallback() {
+    // Save → Done can reinsert the same hui-card without calling our setter.
+    // Read a fresh host binding only when the wrapper and running app agree.
+    const wrapper = this.parentElement;
+    if (this.#rebind && wrapper?.localName === 'hui-card') {
+      const current = wrapper.hass;
+      if (current && current === document.querySelector('home-assistant')?.hass) this.#hass = current;
+    }
+    this.#rebind = false;
     this.#sync();
     this.#timer = setInterval(() => this.#sync(), 500);
   }
-  disconnectedCallback() { clearInterval(this.#timer); this.#clear(); this.#hass = undefined; }
+  disconnectedCallback() {
+    clearInterval(this.#timer);
+    this.#clear();
+    this.#rebind = Boolean(this.#hass);
+    this.#hass = undefined;
+  }
   #clear() { this.#view?.remove(); this.#view = undefined; }
   #host() {
     if (!this.getClientRects().length || this.checkVisibility?.({ visibilityProperty:true, opacityProperty:true }) === false ||

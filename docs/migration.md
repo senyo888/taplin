@@ -40,6 +40,8 @@ For an isolated trial, keep the old assets, registration ID, exact URL and dashb
 
 ## Remove a managed installation
 
+For a temporary reinstall, first confirm Marketplace still offers the same verified build. If the branch has moved, stop and [review recovery options](#backup-and-recovery-for-both-builds). Preserve the dashboard configuration and your browser data. In **Marketplace → Installed → Taplin**, open the menu and choose **Uninstall**. Confirm the removal. The [public preview trial](validation.md#public-marketplace-installation) removed the files and registration but kept the card, manager and floating settings. They need the module to work. Recheck the offered version, install that same build, reload each client and [check the installation](installation.md#check-your-installation).
+
 If you want to clear local preferences, do the [browser cleanup](#before-removal) before removing access. Use [Manage Taplins](setup.md#manage-taplins) to remove the floating assignments you want to retire. Keep a private backup of saved settings. While the current editor is available, [remove the sidebar manager](sidebar.md#remove-the-manager) if you added it. The hidden settings dashboard stays in place. Also remove any Taplin cards or dedicated views before uninstalling. Check other consumers before using the installer’s removal action. Confirm there is no obsolete resource and that the normal Assist route still works. For manual installations, follow the [private kit instructions](manual-trial.md).
 
 ## Remembered tilt
