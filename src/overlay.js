@@ -478,7 +478,7 @@ function configureOverlays() {
       !(customElements.get('tapling-view')?.prototype instanceof TaplinView)) return;
   const params = resource.searchParams;
   if (params.get('sidebar') === '1') {
-    try { registerSpeechPaw(); } catch { /* An incompatible host keeps its own icon registry. */ }
+    try { registerTaplinIcons(); } catch { /* An incompatible host keeps its own icon registry. */ }
   }
   const floating = floatingViews(params);
   const residents = residentViews(params);

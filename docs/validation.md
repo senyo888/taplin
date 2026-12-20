@@ -535,6 +535,8 @@ The 5.11 sidebar experiment used a separate creation driver. Repeat the checks b
 
 ## Sidebar manager
 
+Check [dashboard icons](sidebar.md#dashboard-icons) before creating a manager or saving a card. Search for **Taplin** in a fresh Home Assistant icon picker. Select each named result and confirm that it renders at sidebar size in light and dark themes. Expect one house and one paw. A custom text option can also appear. Test an unresolved sidebar on cold start, a registry owned by another provider and an existing settings dashboard without an icon. Loading and searching must leave the dashboard records unchanged.
+
 Run `node tests/sidebar.cjs` in the [offline browser environment](development.md). The suite loads the actual managed launcher and local Sprout artwork in WebKit and Chromium. It checks an unsaved editor, resident and manual-build exclusions, an explicit add, repeat inspection, cancellation, interrupted saves, lost replies, withheld reads and writes, title collisions, retained renderers, a detached session, an edited document, resource changes, host recovery, focus retention and confirmed deletion.
 
 For the native trial use a fresh, disposable Core 2026.12.2 with frontend 20261125.5, synthetic accounts and assistants, and loopback only. Block external requests, including native picker demo images. Use a local [Marketplace ZIP](marketplace-zip.md) and synthetic release metadata.

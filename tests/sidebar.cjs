@@ -98,6 +98,89 @@ function retainedView() {
   test.retire=()=>root.remove();
 }
 
+// Start the packaged module before the host supplies a user, a dashboard,
+// a card or any saved policy. HA reads the icon list once per picker session.
+async function iconProbe(browser) {
+  const context=await browser.newContext({offline:true,serviceWorkers:'block'});
+  const errors=[];
+  try {
+    const page=await context.newPage();
+    page.on('pageerror',err=>errors.push(err.message));
+    await context.route('**/*',route=>{
+      if(route.request().url()===origin+'/icons') return route.fulfill({contentType:'text/html',body:'<!doctype html><body>'});
+      if(route.request().url()===origin+url) return route.fulfill({contentType:'text/javascript',body:bytes});
+      errors.push('Unexpected icon request');
+      return route.abort();
+    });
+    for (const mode of ['normal','late','taken','locked']) {
+      await page.goto(origin+'/icons');
+      const result=await page.evaluate(async ({url,mode})=>{
+        const other={getIcon:()=>({path:'other'})};
+        const registry={mdi:other};
+        if(mode!=='late') window.customIcons=registry;
+        if(mode==='taken') registry.taplin=other;
+        if(mode==='locked') Object.freeze(registry);
+        // A cold sidebar can have several unresolved items before Lovelace loads.
+        let parent=document.body;
+        for(const tag of ['home-assistant','home-assistant-main','ha-sidebar']){
+          const child=document.createElement(tag);
+          parent.append(child);
+          parent=child.attachShadow({mode:'open'});
+        }
+        const rows=['taplin:home','taplin:speech-paw','tapling:speech-paw','mdi:home','taplin:unknown','taplin:home'];
+        const changes=rows.map((name,index)=>{
+          const node=document.createElement('ha-icon');
+          const values=[];
+          node.attachShadow({mode:'open'});
+          if(index!==rows.length-1) node.shadowRoot.append(document.createElement('iron-icon'));
+          node.updateComplete=Promise.resolve();
+          Object.defineProperty(node,'icon',{get:()=>name,set:value=>values.push(name=value)});
+          parent.append(node);
+          return values;
+        });
+        await import(url);
+        if(mode==='late'){
+          if(window.customIcons) throw Error('Taplin created a host registry');
+          window.customIcons=registry;
+          customElements.define('ha-icon',class extends HTMLElement {});
+          await new Promise(resolve=>setTimeout(resolve,0));
+        }
+        const state={started:!!customElements.get('taplin-view'),mdi:registry.mdi===other,changes};
+        if(mode==='taken'||mode==='locked')return {...state,preserved:mode==='taken'?registry.taplin===other:!registry.taplin};
+        const names=[];
+        for(const [prefix,provider] of Object.entries(registry)){
+          for(const item of await provider.getIconList?.() ?? []){
+            if(item.keywords.includes('taplin')) names.push(prefix+':'+item.name);
+          }
+        }
+        const paw=await registry.taplin.getIcon('speech-paw');
+        const home=await registry.taplin.getIcon('home');
+        const ctx=document.createElement('canvas').getContext('2d');
+        const samples=[[77,122],[108,93],[148,93],[179,122],[128,162],[92,211],[128,100],[40,189],[16,30]];
+        const ink=icon=>samples.map(([x,y])=>ctx.isPointInPath(new Path2D(icon.path),x,y));
+        return {...state,names:names.sort(),paw:ink(paw),home:ink(home),
+          legacy:(await registry.tapling.getIcon('speech-paw')).path===paw.path,
+          unknown:(await registry.taplin.getIcon('unknown')).path};
+      },{url,mode});
+      assert.ok(result.started && result.mdi);
+      const paw=['mdi:paw','taplin:speech-paw'],old=['mdi:paw','tapling:speech-paw'];
+      if(mode==='taken'||mode==='locked'){
+        assert.ok(result.preserved);
+        assert.deepEqual(result.changes,[[],[],mode==='taken'?old:[],[],[],[]]);
+        continue;
+      }
+      assert.deepEqual(result.changes,[['mdi:home','taplin:home'],paw,old,[],[],[]]);
+      assert.deepEqual(result.names,['taplin:home','taplin:speech-paw']);
+      assert.deepEqual(result.paw,[true,true,true,true,true,true,false,false,false]);
+      assert.deepEqual(result.home,[false,false,false,false,false,false,true,true,false]);
+      assert.ok(result.legacy);
+      assert.equal(result.unknown,'');
+    }
+    assert.deepEqual(errors,[]);
+    console.log('PASS Taplin picker, house cutout, legacy paw, cold sidebar and registry conflicts');
+  } finally { await context.close(); }
+}
+
 async function exercise(browser,width,height,colorScheme,reduced) {
   const context=await browser.newContext({offline:true,serviceWorkers:'block',hasTouch:true,
     colorScheme,viewport:{width,height},reducedMotion:reduced?'reduce':'no-preference'});
@@ -162,6 +245,7 @@ async function exercise(browser,width,height,colorScheme,reduced) {
     await check([create,save,publish]);
     const installed=await page.evaluate(()=>({rows:test.rows,doc:test.doc}));
     const [row]=installed.rows;
+    assert.equal(row.icon,'taplin:speech-paw');
     assert.equal(row.require_admin,true);
     assert.equal(row.show_in_sidebar,true);
     assert.equal(installed.doc.views[0].type,'custom:taplin-view');
@@ -322,4 +406,4 @@ async function exercise(browser,width,height,colorScheme,reduced) {
       width===320||width===736?'interrupted setup recovery':'ownership, version, role loss');
   } finally {await context.close();}
 }
-matrix(exercise).catch(error=>{console.error(error);process.exitCode=1;});
+matrix(exercise,iconProbe).catch(error=>{console.error(error);process.exitCode=1;});
