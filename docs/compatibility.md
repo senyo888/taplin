@@ -1,0 +1,40 @@
+# Compatibility
+
+Private trial evidence through 18 December 2026. The [installer manifest](../hacs.json) requires Core **2026.12.2 or later** following the [critical security update](https://www.home-assistant.io/blog/2026/12/11/critical-security-update-in-home-assistant-2026-12-2/). The minimum is a prerequisite. Only the combinations listed below have evidence.
+
+## Preview test coverage
+
+The [combined checks](validation.md#managed-session-and-recovery) cover the packaged launcher in isolated browsers, including a read-only projection on existing Home Assistant views. The settings dashboard and new resource were supplied to the browser in memory. The host still ran the earlier build. A disposable Linux host exercised package delivery and recovery. Physical clients, a persistent live installation and public Marketplace discovery remain open.
+
+| Surface | Observed | Still open |
+| --- | --- | --- |
+| [Sidebar manager](validation.md#sidebar-manager) | Disposable Core 2026.12.2, Marketplace preview, native card editor, interrupted setup, admin and resident checks, restart, removal and re-addition | Physical Companion, customised kiosk menus, other Core versions and concurrent edits |
+
+## Previous installer and browser trials
+
+| Surface | Observed | Still open |
+| --- | --- | --- |
+| [First-card walkthrough](validation.md#public-repository-checks) | Versioned private ZIP in WebKit and Chromium, simulated installation check, adoption, saved assistant, two turns and chat clearing | Signed-in discovery, real assistant replies and physical keyboards on this candidate |
+| [Combined candidate](validation.md#combined-candidate) | Disposable Core 2026.12.2, local Marketplace metadata, WebKit and Chromium, administrator and resident, explicit upgrade, interrupted registration, repair, rollback, removal and reinstall | Physical Companion, real release feed, signed-in discovery, full Linux rerun |
+| [Manage Taplins](setup.md#manage-taplins) | Synthetic WebKit and Chromium dashboards with the manual and Marketplace preview modules, separate administrator and resident roles | Live administrator sessions, physical touch keyboards and screen readers |
+| [Verified ZIP](marketplace-zip.md) | Disposable macOS Core 2026.12.2 with buffered serving, installation and forward repair. Separate WebKit and Chromium fixtures verified both private previews on a short dashboard. | Linux on this exact ZIP, real feed ordering, signed-in discovery and physical clients |
+| [Linux installer trial](installer-trial.md) | Core 2026.12.2, frontend 20261125.5. Marketplace installed the ZIP, preserved assignments and recovered from failed registration. In the [older client test](installer-trial.md), HACS 2.0.5 on isolated 2026.5.4 refused installation and update using the preloaded minimum-version manifest before fetching assets. Marketplace adopted a legacy fixture. | Signed-in discovery, additional Core versions, physical clients and default listing. Earlier Core versions are outside the installation target. |
+| [Managed settings on disposable Core](settings-recovery.md#disposable-core-trial) | Core 2026.12.2 and frontend 20261125.5. Local Marketplace file and registration methods, administrator and resident sessions, rollback, uninstall, reinstall and Core configuration restore. | Other versions, physical clients and Supervisor recovery |
+| [File delivery](delivery.md) | Split and standalone upgrades and rollback with buffered delivery. Native static transfers matched. WebKit and Chromium recovered after artwork repair. | Sandbox fallback corrupted responses under pressure. Native Linux transfers matched on the trial guest. Avoid replacing bytes under an existing version. |
+
+## Earlier manual installations and device reports
+
+| Surface | Observed | Still open |
+| --- | --- | --- |
+| [Single-file host trial](validation.md#single-file-lab-trial) | Manual registration on one isolated host. First use, saved preferences, load, JavaScript heap and restoration at two browser sizes. | Physical performance, live resident on this build and installer-managed registration |
+| Core 2026.12.2, frontend 20261125.5 | Manual storage resource, two custom view layouts, adoption, text Assist and [recovery](validation.md#shared-resource-recovery) | Other frontend versions and YAML resources. See the separate managed installation trial above. |
+| [Visual setup and standalone card](validation.md#visual-configuration) | Single local storage module on the trial host, live admin Apply and Undo, projected native Sections and Masonry editors | Other host versions, saving a standalone card to a live dashboard, live resident enrollment from the wizard, physical device checks |
+| [Panel free movement](setup.md#keep-controls-accessible) | Native single-card Panel with an open vertical stack in synthetic browser tests | Closed roots, ambiguous hosts, custom handlers and small overlapping targets require manual checks |
+| [Existing dashboards](validation.md#native-overlay-coverage) | Sections and Masonry on desktop. Two more Sections views at phone and tablet dimensions. Administrator links, configured visits and a [standard account](validation.md#household-accounts) on an accessible Sections dashboard. | Frontend changes, real device backgrounding and prolonged use |
+| [Assistant picker](validation.md#live-text-pipeline-checks) | Four live pipelines across three conversation agents. Two pipelines answered contextual follow-ups. | Live pipeline-specific refusal, direct pet-to-native handoff, provider-specific tool behaviour beyond tested cases |
+| iPad Companion app | Owner confirmed the floating pet and transparent paw after refresh on a prior administrator build | Long-term use, physical keyboard and account changes |
+| iPhone Companion app | Owner checked picker, profile, card, bounce, draft and Send through rotation on earlier trial builds. The owner also opened Files from the local picker and returned, and confirmed manual tilt over a mobile connection. The owner later reported a clipped editor and a newline after dictation. | Recheck keyboard placement, suggestions and dictated Return on the new build, adoption of an actual file pair, automatic tilt resume, VoiceOver, hardware keyboard and physical paw drag |
+| [Taplin upgrade](migration.md#upgrading-from-tapling) | Old view configuration, renamed built-in assistant, saved size and both link spellings in isolated browsers | Physical Companion app refresh and keyboard handling on the renamed build |
+| Chromium 159 and WebKit 27.2 | Offline fixtures cover touch, keyboard, motion preferences, synthetic tilt, automatic resume, consent, failures and recovery | Real sensor access, operating system keyboards, other engines and sustained use |
+
+The four-assistant trial used `f19b8054`. On a separate test host, [manual upgrades](validation.md#private-candidate-upgrade) to `52d13779` and then [`4c6300c6`](validation.md#speech-bubble-paw) verified both layouts and the existing overlays. That host has only a built-in agent. The personal-notes warning was checked with a simulated second agent using the served module. Browser dimensions are CSS pixels. The [offline preview](development.md) has synthetic controls and replies.

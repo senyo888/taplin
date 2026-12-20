@@ -1,0 +1,24 @@
+name: Release candidate
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, reopened, synchronize, edited, ready_for_review]
+
+permissions:
+  contents: read
+
+jobs:
+  verify-promotion:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Rebuild the standalone launcher
+        run: python3 -IB scripts/build.py
+      - name: Compare the merge and RC launcher with the approved rehearsal
+        env:
+          TAPLIN_APPROVED_RC: ${{ vars.TAPLIN_APPROVED_RC }}
+        run: python3 -IB scripts/promotion.py check

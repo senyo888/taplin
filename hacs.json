@@ -1,4 +1,5 @@
 {
-  "name": "Floaty",
-  "filename": "floaty.js"
+  "name": "Taplin",
+  "filename": "taplin.js",
+  "homeassistant": "2026.12.2"
 }

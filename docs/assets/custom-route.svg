@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 304" role="img" aria-labelledby="title desc">
+ <title id="title">Taplin’s planned custom repository installation</title>
+ <desc id="desc">In Home Assistant Marketplace add senyo888/taplin as a custom Dashboard repository. Install Taplin once, reload, then open Taplin in the card picker to add the sidebar manager. The default catalogue listing is a later step.</desc>
+ <defs>
+  <linearGradient id="bg" x2="1" y2=".6"><stop stop-color="#08182c"/><stop offset="1" stop-color="#153853"/></linearGradient>
+  <linearGradient id="path" x2="0" y2="1"><stop stop-color="#85befd"/><stop offset="1" stop-color="#68ebd3"/></linearGradient>
+ </defs>
+ <rect width="720" height="304" rx="26" fill="url(#bg)"/>
+ <g fill="none" stroke="#73cfff" opacity=".13"><path d="M460 304Q610 280 622 167T720 32"/><path d="M492 304Q628 267 640 176T720 58"/><path d="M510 312Q644 288 660 176T720 87"/></g>
+ <g fill="#a2ffed"><path d="M658 59l2 8 8 2-8 2-2 8-2-8-8-2 8-2Z"/><circle cx="632" cy="248" r="3"/><circle cx="678" cy="134" r="2"/></g>
+ <path d="M54 53V249" stroke="url(#path)" stroke-width="3" fill="none"/>
+ <g font-family="system-ui,sans-serif" font-weight="700" font-size="22">
+  <g fill="#83bbff"><circle cx="54" cy="64" r="23"/><circle cx="54" cy="152" r="23" fill="#68d7eb"/><circle cx="54" cy="240" r="23" fill="#7cf1d5"/></g>
+  <g fill="#0a1d31" text-anchor="middle"><text x="54" y="72">1</text><text x="54" y="160">2</text><text x="54" y="248">3</text></g>
+  <g fill="#f4fbff" font-size="26">
+   <text x="100" y="59">Marketplace → Add from link</text>
+   <text x="100" y="147">Install Taplin once</text>
+   <text x="100" y="235">Open Taplin under Add card</text>
+  </g>
+  <g fill="#c4dbf5" font-size="21" font-weight="450">
+   <text x="100" y="90">senyo888/taplin   ·   Dashboard if asked</text>
+   <text x="100" y="178">Reload and check for one module.</text>
+   <text x="100" y="266">Add Taplin to sidebar, then cancel the card.</text>
+  </g>
+ </g>
+</svg>

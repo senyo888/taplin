@@ -1,4 +1,4 @@
-"""Verify the staged Floaty foundation with Git and Python 3.11+."""
+"""Verify the staged Taplin foundation with Git and Python 3.11+."""
 
 from __future__ import annotations
 
@@ -14,7 +14,8 @@ from urllib.parse import unquote, urlsplit
 ROOT = Path(__file__).resolve().parents[1]
 PROFILE = ".fifth-ledger/project.toml"
 LINK = re.compile(r"!?\[[^\]]*\]\(([^)]+)\)")
-PRIVATE = {".codex", "local", "private", "evidence", "AGENTS.local.md", ".DS_Store"}
+PRIVATE = {".codex", "local", "private", "evidence", "AGENTS.local.md", ".DS_Store",
+           "draw-ember.cjs"}
 NEEDED = {
     "AGENTS.md", "README.md", "docs/README.md", "docs/handoff.md",
     "docs/decisions.md", "docs/validation.md", "docs/distribution.md",
@@ -30,7 +31,7 @@ def git(*args: str) -> bytes:
 
 def read_index() -> dict[str, bytes]:
     if Path(git("rev-parse", "--show-toplevel").decode().strip()).resolve() != ROOT:
-        raise ValueError("Run from the Floaty repository")
+        raise ValueError("Run from the Taplin repository")
     result = {}
     for record in git("ls-files", "-s", "-z").split(b"\0"):
         if not record:
@@ -81,8 +82,11 @@ def violations(files: dict[str, bytes]) -> list[str]:
             errors.extend(f"Missing route {i}" for i, p in enumerate(routes, 1) if p not in files)
     if "hacs.json" in files:
         manifest = json.loads(files["hacs.json"])
-        if (not isinstance(manifest, dict) or manifest.get("name") != "Floaty"
-                or manifest.get("filename") != "floaty.js"
+        # The module uses the lower-case product name from this snapshot.
+        title = files.get("README.md", b"").partition(b"\n")[0].decode().strip()
+        if (not isinstance(manifest, dict) or not title.startswith("# ") or not title[2:].strip()
+                or manifest.get("name") != title[2:]
+                or manifest.get("filename") != title[2:].lower() + ".js"
                 or manifest.get("content_in_root") or manifest.get("zip_release")):
             errors.append("Package entry does not match the single-module contract")
     return errors

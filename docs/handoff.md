@@ -1,6 +1,38 @@
-# Floaty project handoff
+# Taplin project handoff
 
-**Starting point · 12 December 2026 · Foundation only**
+## Current maintenance brief
+
+[D85](decisions.md) authorises the public source preview and Marketplace validation. Verify RC1 on `develop` before promotion to `main`. The private review instructions below describe earlier stages. Keep the [release decision](distribution.md#promotion-sequence) separate.
+
+For 5.24a, follow [D83 and D84](decisions.md), the [promotion checks](publication.md#promotion-checks), [reporting checks](publication.md#private-reporting) and [artwork register](brand.md). Verify the actual branch rules and intake before relying on them. A local run cannot establish hosted enforcement.
+
+For 5.19, review [CI and independent review](publication.md#ci-and-independent-review) alongside the [managed session and recovery checks](validation.md#managed-session-and-recovery). Keep the repository private. The [D81 trial](decisions.md) stays on beta with a draft targeting `develop`. Check both hosted events and record any skipped review separately. Separate offline preparation from hosted checks, external review, physical testing and the release decision.
+
+For 5.12, check [sidebar setup](sidebar.md) and [recovery and removal](validation.md#sidebar-manager) with the current Marketplace build. A confirmed action in the card editor replaces the separate 5.11 experiment. The card remains optional. Rebuild from source. Prior package receipts only identify older files. The manual launcher stays at the 5.11 baseline. Retain the [assistant parity checks](validation.md#card-and-floating-assistants) in both layouts.
+
+For 5.10, use the [publication checklist](publication.md) and [public-source checks](validation.md#public-repository-checks). Keep the feature set and packaged bytes stable while reviewing the guide.
+
+For 5.9, follow the [release rehearsal](marketplace-zip.md#versioned-rehearsal). Keep a separate record of the source check, full archive, browser run and any later installed trial.
+
+For 5.5–5.8, start with the [combined candidate](validation.md#combined-candidate). The manual launcher includes D68 and D69 directly. Never apply the old Panel transformations to a new build. Check the actual Marketplace ZIP separately, including the managed settings adapter and version stamp.
+
+Run the [navigation and stability checks](validation.md#shortcut-and-stability-review) before testing a navigation fix on an installed host. Use the same candidate for the independent review, the shortcut test and recovery checks. Include the actual navigation path in the test. A fresh reload can hide a fault that only occurs when moving between tabs.
+
+For floating dashboards, keep the [D69 address regression](validation.md#equivalent-view-addresses) alongside the movement tests. Reproduce a numbered first visit before navigating elsewhere. Check both the active tab and the saved pet. A similarly named tab on another dashboard is a separate opt-in.
+
+Start with the [unreleased changes](../CHANGELOG.md), [regression checks](validation.md#regressions-to-keep) and [current roadmap](roadmap.md). Keep the test that reproduces each repaired failure. When changing a shared component, exercise the existing dashboard, dedicated view and card paths it serves. Record the tested build and distinguish browser results from physical Companion observations.
+
+An enabled dashboard must work as the first page after a complete app close. Check the pet and paw **before touching the screen or visiting Taplin**. Opening the dedicated dashboard can change the address and conceal a startup regression. Test a fresh Companion sign-in and a silent return from the background separately. Never clear a resident's settings to make this test pass.
+
+When changing chat layout or focus, check [keyboard opening and rotation](validation.md#keyboard-opening-and-rotation) on phones and tablets. Check the first visible frame while the saved assistant is still loading. Track the bubble, pet and a dashboard landmark before and during keyboard opening. A settled screenshot can miss both the picker flash and a reversal during resize.
+
+For guest or storage changes, run the [visitor recovery suite](validation.md#visitor-recovery-and-memory). Verify the address, account and hosting view separately. Check the saved guest before opening settings. Include a late commit with the picker closed and a return to the original address after a browser restart.
+
+## Original work order
+
+**Historical starting point · 12 December 2026 · Foundation only**
+
+For the source preview see the [first installation guide](installation.md), [manual test kit](manual-trial.md), [validation](validation.md#single-file-lab-trial) and [distribution](distribution.md). The first work order below records the original scope.
 
 The first engineering question is simple. Can a person tap a small, movable companion on a Home Assistant dashboard, type a question to their chosen Assist assistant and return to exactly where they were?
 
@@ -8,7 +40,7 @@ There is no deployed implementation in this baseline. Prior design exploration u
 
 ## What to carry forward
 
-- The name is **Floaty**. The pet opens Assist. Its appearance is independent of the assistant, account and permissions.
+- The name is **Taplin**. The pet opens Assist. Its appearance is independent of the assistant, account and permissions.
 - Design for a wall tablet, phone and desktop. A tablet can be shared by several people under one signed-in account. Never infer who is present.
 - Importing a compatible two-file Codex pet is a product goal. No account linking, desktop synchronisation or bundled third-party artwork is assumed.
 - Compare the built-in Assist dialog and a small anchored bubble. Browser Mod is an optional experiment. See [open decisions](decisions.md) before committing to any of these.
@@ -16,7 +48,7 @@ There is no deployed implementation in this baseline. Prior design exploration u
 
 ## First work order
 
-Begin here when local engineering is authorised. Work only in Floaty. Assign one implementation owner and identify the base revision. Read [the source map](README.md) and the local supplement if present.
+Begin here when local engineering is authorised. Work only in Taplin. Assign one implementation owner and identify the base revision. Read [the source map](README.md) and the local supplement if present.
 
 1. **Prove the starting state.** Check the root, branch, upstream, dirt and parallel work. Run the foundation check. Record drift and any existing work. Do not initialise a second repository.
 2. **Check feasibility before polishing.** Inspect the supported extension and Assist action contracts first. Build a disconnected fixture with scrolling, a clickable control under the overlay area, clipping, view switches and an editable layout. Use a simple original placeholder with accessible text. If positioning fails, compare an in-layout launcher and document the trade-off before adding a dependency. No Home Assistant login or live network is needed.

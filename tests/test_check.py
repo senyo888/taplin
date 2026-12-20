@@ -1,5 +1,6 @@
 """Negative controls for the index checker. All altered inputs stay in memory."""
 
+import json
 import runpy
 import unittest
 from pathlib import Path
@@ -27,7 +28,7 @@ class FoundationTests(unittest.TestCase):
 
     def test_accidental_private_files(self):
         for path in (".codex/evidence.json", "AGENTS.local.md", "trace.har", "x/.env",
-                     "home.log", "tablet.mobileprovision"):
+                     "home.log", "tablet.mobileprovision", "scripts/draw-ember.cjs"):
             with self.subTest(path=path):
                 errors = check({**self.files, path: b""})
                 self.assertTrue(any("Private path" in x for x in errors))
@@ -48,9 +49,22 @@ visibility="tracked-public"
         del files["docs/pets.md"]
         self.assertIn("Missing docs/pets.md", check(files))
 
-    def test_wrong_package_layout(self):
-        extra = b'{"name":"Floaty","filename":"floaty.js","content_in_root":true}'
-        self.assertTrue(any("Package" in x for x in check({**self.files, "hacs.json": extra})))
+    def test_package_identity_and_layout(self):
+        manifest = json.loads(self.files["hacs.json"])
+        for change in ({"name": "Unrelated"}, {"filename": "other.js"},
+                       {"content_in_root": True}, {"zip_release": True}):
+            with self.subTest(change=change):
+                altered = json.dumps({**manifest, **change}).encode()
+                self.assertTrue(any("Package" in x for x in check({**self.files, "hacs.json": altered})))
+
+    def test_module_follows_product_name(self):
+        files = {**self.files, "README.md": b"# Taplin\n",
+                 "hacs.json": b'{"name":"Taplin","filename":"taplin.js"}'}
+        self.assertEqual(check(files), [])
+        for filename in ("Taplin.js", "dist/taplin.js", "previous.js"):
+            with self.subTest(filename=filename):
+                files["hacs.json"] = json.dumps({"name": "Taplin", "filename": filename}).encode()
+                self.assertTrue(any("Package" in x for x in check(files)))
 
 
 if __name__ == "__main__":
