@@ -31,7 +31,7 @@ The [5.2i delivery comparison](delivery.md) and [5.2j Linux trial](installer-tri
 
 ## Branch installation
 
-The default branch ships the verified 1.0.0-rc.2 launcher, 11 sheets and seven thumbnails together. The single-file experiment above remains outside Git. Do not add the manual build, preview, test data or ZIP to `dist/`. Branch files can reach users before a release is published. A branch update can change the installed files even when no tag exists.
+The branch package ships the version pinned in [check_dist.py](../scripts/check_dist.py), 11 sheets and seven thumbnails together. Check the [installation evidence](validation.md#public-marketplace-installation) for the exact version tested from GitHub. The single-file experiment above remains outside Git. Do not add the manual build, preview, test data or ZIP to `dist/`. Branch files can reach users before a release is published. A branch update can change the installed files even when no tag exists.
 
 Core 2026.12.2 uses the seven-character commit abbreviation as its cache key on the default branch. Taplin recognises that format only on the normal local resource URL. It checks the current registration and compares the freshly served launcher to the running module before setup and saving. The short ID alone cannot prove which bytes are running. Release URLs still require the exact embedded version.
 

@@ -2,9 +2,9 @@
 
 **Branch preview.** This checklist covers the first custom Dashboard repository. No stable release is available. Use the [distribution sequence](distribution.md#promotion-sequence) for decisions about visibility, releases and a later catalogue listing.
 
-## Repository details for review
+## Public repository details
 
-| Field | Proposed value |
+| Field | Verified on 20 December 2026 |
 | --- | --- |
 | Name | `senyo888/taplin` |
 | About | An animated dashboard pet for Home Assistant. Tap to chat with Assist or flick your floating Taplin to bounce it off the edge. |
@@ -13,7 +13,7 @@
 | Help | [Support](../SUPPORT.md), [troubleshooting](troubleshooting.md) and [private security reporting](../SECURITY.md) |
 | Licence and illustrations | [MIT software licence](../LICENSE), [credits](../THIRD_PARTY_NOTICES.md) and [artwork inventory](brand.md#artwork-in-the-repository) |
 
-The proposed description and topics are copy for review. Confirm the actual repository settings separately. Keep the release candidate notice until people can install the advertised stable release. Leave untested store buttons and status badges out.
+Recheck the description, topics and support links when the installation route changes. Keep the release candidate notice until people can install the advertised stable release. Leave untested store buttons and status badges out.
 
 ## Review the candidate offline
 
@@ -76,18 +76,28 @@ Under [D83](decisions.md), work on beta in `senyo888-patch-1`. A beta may advanc
    This compares the proposed merge parents and tree to the approved source without running PR code. Check the live PR still has the same base, head and merge. Repeat if anything changes. The owner must still authorise the merge.
 5. For an approved full release, compare the resulting `main` tree with the reviewed tree and verify that the tag resolves to the explicitly approved `main` commit. Rebuild and test the full-version package. Keep the [release decision](distribution.md#promotion-sequence) separate.
 
-**Hosted enforcement needs separate setup.** For `develop` and `main`, require PRs, resolved discussions and the current GitHub Actions `verify` check. Block force pushes and branch deletion. Additionally require `verify-promotion` on `main`. Confirm each job and its source app on an actual PR first. Require independent review and verify the workflow and promotion scripts against a trusted copy. A PR can change its own checks. With one eligible maintainer, record independent review manually. Require one GitHub approval when another eligible reviewer is available.
+**Active branch protections.** On 20 December 2026, GitHub reported the following [rules](https://github.com/senyo888/taplin/rules) applied to the named branches. Check them again before promotion.
 
-Use ordinary pull requests. These workflows do not cover a merge queue. Before relying on [branch rules](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches), test an allowed and refused path, syncing `main` changes back to `develop`, and recovery access. Check bypass permissions and tag protections separately. Until enforcement is confirmed, perform the same comparisons manually.
+| Branch | Pull request | Required GitHub Actions checks |
+| --- | --- | --- |
+| `senyo888-patch-1` | Writable beta | Run Foundation and Marketplace validation before promotion |
+| `develop` | Required, discussions resolved, up to date | `verify` |
+| `main` | Required, discussions resolved, up to date | `verify` and `verify-promotion` |
+
+Both protected branches block force pushes and deletion. Neither ruleset has a bypass actor. The sole maintainer can administer rulesets. Record independent review manually while there is only one eligible maintainer. Require a GitHub approval once another eligible reviewer is available. Continue to check the separate Marketplace workflow.
+
+Use ordinary pull requests. These workflows do not cover a merge queue. Before advancing a new beta, incorporate the current `main` and `develop` ancestry through the approved branch workflow. Preserve the reviewed files, compare trees and repeat validation. Rebuild and verify the RC from the new `develop` commit. Refresh an approval if either branch moves.
+
+**Recovery.** If a required check stops reporting, first inspect the PR event, job name, source app and head commit. Prefer restoring the check and rerunning it. If the rules themselves prevent recovery, an authorised administrator can inspect **Settings → Rules → Rulesets**, retain the previous configuration and seek approval for the smallest temporary change. Restore and verify the applied rules before resuming promotion. No destructive push test was performed. Verify an accepted and a blocked PR on the next authorised promotion. Check tag protection separately.
 
 ## Private reporting
 
-Use [GitHub private vulnerability reporting](../SECURITY.md) for the source preview. At public opening, enable it for this repository and verify its status. Check maintainer notifications and confirm that an ordinary signed-in contributor can open the private form without submitting a report. Keep the invitation route available to existing testers. No fallback address has been verified. If a private route is unavailable, withhold sensitive details and keep them out of public issues.
+[GitHub private vulnerability reporting](../SECURITY.md) is enabled for the public source preview. Confirm that an ordinary signed-in contributor can open the private form and a maintainer receives notifications. The setting alone cannot verify either outcome. Keep the invitation route available to existing testers. No fallback address has been verified. If a private route is unavailable, withhold sensitive details and keep them out of public issues.
 
 Before announcing an installer, verify private intake end to end. For a fallback contact, designate a monitored address. With authorisation, send a harmless reference number from an external account and verify private receipt and reply before listing it. Keep personal addresses and test records private. [GitHub reporting setup](https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/configure-vulnerability-reporting/configure-for-a-repository)
 
 ## What still needs verification
 
-- **Before visibility changes**, compare the selected files with the actual release branch. Verify remote history and refs, past attachments and release assets, issues, comments, automation logs, repository settings and access. Local refs alone cannot establish what will become visible. When visibility changes, correct repository status in the [README](../README.md), [documentation index](README.md), [installation guide](installation.md) and [troubleshooting](troubleshooting.md#installation). Keep installation availability conditional until verified. Confirm support ownership, the planned reporting route, brand permissions and the intended client range. Verify the [private reporting setup](#private-reporting) as the repository opens.
-- **Before a release**, obtain the separate decisions in [the promotion sequence](distribution.md#promotion-sequence). Recheck current installer requirements, unfiltered hosted validation and the branch artifact policy. A green Foundation job covers only local source checks. Keep the current [migration and recovery guide](migration.md) with the verified package.
-- **Before announcing installation**, test the public custom repository from a clean signed-in client after approved publication. Check discovery, installed bytes, registration, confirmed sidebar creation and removal, optional card, floating permissions, removal and recovery. Check any real update offer once there is a published predecessor. Then update the preview notices together in the README, installation, contribution, support, security and release pages. Default catalogue submission is a later decision.
+- **After promotion**, compare the exact public tree, support links, history, installer assets and validation results with the reviewed revision. Include artwork and attachment checks. Recheck the reporting route and retain the previous working package.
+- **Before a release**, obtain the separate decisions in the [promotion sequence](distribution.md#promotion-sequence). Recheck the current installer requirements, unfiltered hosted validation and [recovery guide](migration.md). Keep the public branch trial separate from the tagged release test.
+- **Before announcing installation**, repeat the [signed-in trial](validation.md#public-marketplace-installation) against the version users actually receive. Include first-run delivery, saved card activation, floating permissions, uninstall and recovery. Check real update offers once there is a published predecessor. Align the preview notices in the README, installation, contribution, support, security and release pages. Default catalogue submission is a later decision.

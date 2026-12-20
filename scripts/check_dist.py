@@ -5,8 +5,8 @@ from pathlib import Path
 import runpy
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = "1.0.0-rc.2"
-LAUNCHER = "0177a65ac423e4bb62a836587df23dcc139cef4b3b839cc5f1dc278fe9be6325"
+VERSION = "1.0.0-rc.3"
+LAUNCHER = "fa7ec9aef052e32d5fd1fbdf758aee68fb3a9e5302acd7f63e75927a03a46df4"
 
 
 def pins():

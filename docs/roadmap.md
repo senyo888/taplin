@@ -36,7 +36,7 @@ The [layout trial](validation.md#dashboard-layout-coverage) confirmed the revise
 
 [5.2c · Documentation and presentation](tour.md) puts the [custom Marketplace route](installation.md#custom-marketplace-repository) first. It includes an illustrated guide, troubleshooting, a [release draft](release.md) and an offline rehearsal of a single-file Dashboard plugin. The manual kit remains the tested installation path.
 
-[5.2d · First installation and single-file trial](validation.md#single-file-lab-trial) introduces Taplin as a new product. The isolated host trial covered the check-to-chat flow, initial load, memory, saved choices and recovery. The measured cost applies to desktop browsers at two viewport sizes. The [installation guide](installation.md) describes the planned custom Marketplace route.
+[5.2d · First installation and single-file trial](validation.md#single-file-lab-trial) introduces Taplin as a new product. The isolated host trial covered the check-to-chat flow, initial load, memory, saved choices and recovery. The measured cost applies to desktop browsers at two viewport sizes. The [installation guide](installation.md) describes the custom Marketplace route.
 
 [5.2e · Offline packaging comparison](packaging.md) tested four delivery options, ZIP sizes and two first-use concepts. Loading just the chosen pet from an installation on Home Assistant is the leading proposal. The current single-file contract remains in place.
 
@@ -109,3 +109,13 @@ Use the [Marketplace editor](sidebar.md) once to set up a floating pet without a
 | 5.20 · Release readiness | Reconcile installed and packaged bytes, reviews, observations, recovery evidence and open limits. Present a release decision under the [promotion sequence](distribution.md#promotion-sequence). |
 
 A read-only browser projection helps test layout compatibility. It cannot establish persistent installation, physical behaviour or a completed observation. Publication is a separate decision.
+
+## First public release
+
+| Slice | Evidence and remaining decisions |
+| --- | --- |
+| 5.27 · Public preview | [Signed-in installation and recovery](validation.md#public-marketplace-installation) on disposable Core. Repeat with the card repair after promotion. |
+| 5.28 · Repository safeguards | [Branch protections](publication.md#promotion-checks), draft review coverage, support and [private intake](publication.md#private-reporting). Confirm notification delivery and the live PR checks. |
+| 5.29 · Launch materials | Align the [guide](installation.md), [compatibility record](compatibility.md), changelog, release draft, credits and companion site. Keep preview and release claims distinct. |
+| 5.30 · Release decision | Reconcile the exact proposed source, installer, independent reviews, device results, observation interruptions, known limits and recovery. Record the revision covered by each check. |
+| 5.31 · Publish and verify | Only after explicit approval, build the full version from `main`, publish the verified release and test the signed-in download. Default catalogue submission is separate. |
