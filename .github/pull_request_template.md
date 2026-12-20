@@ -6,7 +6,8 @@ What changes for a dashboard user? Which decision or reported problem does this 
 
 - Base and candidate revision, changed surfaces and documentation
 - Behaviour checks, host/browser versions and failure cases
-- Evidence gaps and independent review where applicable
+- Skipped tests, remaining gaps and independent review of the final revision
+- For package changes, the separate ZIP and recovery results
 
 ## Risk and recovery
 
@@ -15,3 +16,5 @@ What changes for a dashboard user? Which decision or reported problem does this 
 - Distribution impact and any remaining approvals
 
 Use synthetic examples. Keep household evidence and credentials out of the patch.
+
+If this concerns a security or privacy issue, use the private route in SECURITY.md first. For public-facing changes, check the rendered guide, links, credits and working files with the checks in CONTRIBUTING.md.

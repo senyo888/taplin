@@ -1,7 +1,14 @@
 name: Foundation
 on:
+  push:
   pull_request:
   workflow_dispatch:
+    inputs:
+      version:
+        description: Local rehearsal label for branch runs
+        type: string
+        required: false
+        default: '1.0.0'
 
 permissions:
   contents: read
@@ -10,11 +17,42 @@ jobs:
   verify:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
+    defaults:
+      run:
+        shell: bash
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - name: Check the tracked project contracts
         run: python3 -I -B scripts/check.py
-      - name: Check the index checker
-        run: python3 -I -B tests/test_check.py
+      - name: Check public documentation and working files
+        run: python3 -IB scripts/check_public.py
+      - name: Build and verify the standalone module
+        run: |
+          python3 -IB scripts/build.py
+          python3 -IB scripts/check_package.py
+          node --input-type=module --check < dist/taplin.js
+      - name: Run Python tests and identify catalogue-dependent skips
+        run: python3 -IB -m unittest discover -s tests -v
+      - name: Parse the browser suites and exercise dashboard behaviour
+        run: |
+          find tests -type f -name '*.cjs' -print0 | while IFS= read -r -d '' file; do
+            node --check "$file" || exit 1
+          done
+          node --test tests/ci.test.mjs
+      - name: Check reproducible Marketplace launcher (no artwork or ZIP)
+        env:
+          REHEARSAL_VERSION: ${{ inputs.version || '1.0.0' }}
+        run: |
+          version="$REHEARSAL_VERSION"
+          if [[ "$GITHUB_REF" == refs/tags/* ]]; then
+            version="${GITHUB_REF#refs/tags/}"
+          fi
+          scratch="$(mktemp -d)"
+          trap 'rm -rf -- "$scratch"' EXIT
+          python3 -IB scripts/release.py check-source --emit-js -- "$version" > "$scratch/first.js"
+          python3 -IB scripts/release.py check-source --emit-js -- "$version" > "$scratch/second.js"
+          test -s "$scratch/first.js"
+          cmp "$scratch/first.js" "$scratch/second.js"
+          node --input-type=module --check < "$scratch/first.js"
