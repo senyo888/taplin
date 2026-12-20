@@ -8,6 +8,14 @@ Taplin is an independent community project for Home Assistant.
 
 > **Coming with Taplin 1.0.0** · Marketplace will offer stable releases only. The preview has ended. [Take the tour](docs/tour.md) or [try Taplin offline](docs/development.md#build-and-inspect).
 
+## Meet the launch companions
+
+| <img src="docs/assets/bubble.png" width="128" alt="Blue house spirit with a golden star"><br>Bubble | <img src="docs/assets/sprout.png" width="128" alt="Mint-green seedling with two leaves"><br>Sprout | <img src="docs/assets/ember.png" width="128" alt="Orange fox in a teal scarf"><br>Ember |
+| :---: | :---: | :---: |
+| A quiet house spirit with a speech-bubble tail. | A curious seedling who waves one leaf at a time. | A little fox with a big cheer for every small win. |
+
+In **Pet and movement**, tap a name to preview a pet. Choose **Meet your pet** for the story, then **Use pet** to save a different pet for this account and view in this browser. To keep the current default, choose **Adopt pet**. [Optional ChatGPT shares and Codex Pets files](docs/pets.md#optional-pet-links)
+
 ## A family favourite
 
 My daughter loves Sprout. My partner wanted a pet of her own, so she made one with OpenAI’s Hatch Pets and imported it onto her Home Assistant dashboard.
@@ -58,14 +66,6 @@ Use **Pet and movement** to choose **Stay**, **Wander** or **Play**. Caught your
 This example uses simulated replies. Taplin opens **text** Assist. Your administrator can [choose which assistants to offer](docs/setup.md#available-assistants) in either layout. Check the name before sending. An assistant may control devices or use an external provider.
 
 Opening chat sends no prompt. **Send** or Enter submits your message. With a saved assistant, tap the pet to pause and return to the same view in this tab within five minutes. **Use until close** ends the chat when you put the bubble away. **×** clears the current chat in Taplin. Home Assistant and providers may keep history. [Chat controls](docs/usage.md#chat) · [Privacy](docs/privacy.md)
-
-## Meet the launch companions
-
-| <img src="docs/assets/bubble.png" width="128" alt="Blue house spirit with a golden star"><br>Bubble | <img src="docs/assets/sprout.png" width="128" alt="Mint-green seedling with two leaves"><br>Sprout | <img src="docs/assets/ember.png" width="128" alt="Orange fox in a teal scarf"><br>Ember |
-| :---: | :---: | :---: |
-| A quiet house spirit with a speech-bubble tail. | A curious seedling who waves one leaf at a time. | A little fox with a big cheer for every small win. |
-
-In **Pet and movement**, tap a name to preview a pet. Choose **Meet your pet** for the story, then **Use pet** to save a different pet for this account and view in this browser. To keep the current default, choose **Adopt pet**. [Optional ChatGPT shares and Codex Pets files](docs/pets.md#optional-pet-links)
 
 ## Invite a friend
 
