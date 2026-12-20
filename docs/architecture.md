@@ -160,7 +160,7 @@ First test whether a positioned surface inside a supported card remains usable u
 | `src/ui/` | Editor, translated labels and optional conversation view |
 | `tests/` and `fixtures/` | Independent examples, fake host and transport, lifecycle regression cases |
 | `build/taplin.js` | Standalone module built from the [runtime sources](development.md#build-and-inspect). |
-| `dist/taplin.js` | Managed [branch installation](distribution.md#branch-installation) with adjacent artwork. |
+| `dist/` | [Artwork inputs](distribution.md#branch-installation) for the release ZIP. The managed launcher ships only inside the ZIP. |
 
 These are planned divisions of responsibility. The [offline build](development.md) uses no package dependencies. Pin future dependencies, commit the lockfile and document supported versions. Never load third-party scripts at runtime.
 

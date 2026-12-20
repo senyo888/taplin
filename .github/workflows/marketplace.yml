@@ -2,18 +2,41 @@ name: Marketplace compatibility
 on:
   push:
   pull_request:
+  release:
+    types: [published]
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
-  hacs:
-    name: HACS dashboard validation
+  distribution:
+    name: Marketplace channel
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Reject branch installers
+        run: python3 -IB scripts/check_public.py
+      - name: Check published release metadata
+        id: channel
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api --paginate --slurp \
+            "repos/$GITHUB_REPOSITORY/releases?per_page=100" > "$RUNNER_TEMP/releases.json"
+          channel="$(python3 -IB scripts/check_marketplace.py < "$RUNNER_TEMP/releases.json")"
+          echo "channel=$channel" >> "$GITHUB_OUTPUT"
+          if [[ "$channel" == unreleased ]]; then
+            echo 'No published installer. Full HACS validation is pending the first stable release.' >> "$GITHUB_STEP_SUMMARY"
+            test "$GITHUB_EVENT_NAME" != release
+          fi
       # The pinned wrapper uses the validator image maintained by HACS.
       - name: Validate the dashboard repository
+        if: steps.channel.outputs.channel == 'stable' || github.event_name == 'workflow_dispatch'
         uses: hacs/action@1ebf01c408f29afcb6406bd431bc98fd8cbb15aa
         with:
           category: plugin

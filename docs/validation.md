@@ -25,6 +25,12 @@ On an authorised iPhone or iPad trial, leave the configured dashboard open, swip
 
 ## Public Marketplace installation
 
+**Preview withdrawal.** Under [D89](decisions.md), keep the installer off branches. In an offline Core 2026.12.2 rehearsal the resolver refused new installs with and without beta updates enabled. A simulated stable release selected the ZIP and extracted all 19 verified files. Repeat the signed-in trial after publication before announcing availability.
+
+**Existing previews.** The same rehearsal refreshed a copy of RC3. The new commit appeared as a pending update even though the launcher was absent. The attempted update failed the installed resource check and Core restored all 19 files. The module URL stayed unchanged. [Skip commit ID updates](migration.md#managed-updates-and-rollback). Check this behaviour again on newer installers.
+
+### Earlier branch trial
+
 The 20 December 2026 trial used a disposable macOS Core 2026.12.2 instance with storage-managed dashboards, synthetic accounts and a simulated assistant list. Home Assistant’s built-in Marketplace connected to GitHub through its device flow. The installer read the public repository. Browser requests for external illustrations were blocked. No Assist requests or device commands were sent.
 
 1. **Install from the public link.** Start with no dashboard resources or web folder. Add the [custom repository](installation.md#custom-marketplace-repository). Marketplace detected Dashboard and offered `583c774`. Confirm that it adds one module and no dashboard. Compare all 19 files with the RC2 package, including the decoded gzip copy of the launcher.

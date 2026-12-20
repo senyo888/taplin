@@ -4,6 +4,8 @@ Evidence through 20 December 2026. The [installer manifest](../hacs.json) requir
 
 ## Preview test coverage
 
+The public branch preview has ended. These results describe earlier test installations. Verify the actual release ZIP separately when it becomes available.
+
 The [public repository trial](validation.md#public-marketplace-installation) used disposable Core 2026.12.2 with frontend 20261125.5, WebKit and Chromium. The installer downloaded the branch preview. The repair was then tested from a local package. Neither trial used a published release.
 
 | Surface | Observed | Still open |

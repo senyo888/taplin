@@ -19,8 +19,11 @@ def validate(version: str, previous: str | None, ref: str) -> None:
     key = release_key(version)
     if previous is not None and key <= release_key(previous):
         raise ValueError("An upgrade must have a higher version than the previous build")
-    if ref.startswith("refs/tags/") and ref != "refs/tags/" + version:
-        raise ValueError("Release version differs from the tag")
+    if ref.startswith("refs/tags/"):
+        if ref != "refs/tags/" + version:
+            raise ValueError("Release version differs from the tag")
+        if key[3] != 2:
+            raise ValueError("Only stable releases may be tagged")
 
 
 def launcher(version: str) -> bytes:

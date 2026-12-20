@@ -5,7 +5,8 @@ const {execFileSync} = require('node:child_process');
 const sprout = require('node:fs').readFileSync('dist/sprout-1afe0cd9d765.webp');
 const {matrix,moduleBytes} = require('./offline.cjs');
 const branch = process.argv.includes('--branch');
-const bytes = branch ? require('node:fs').readFileSync('dist/taplin.js') : execFileSync('python3',['-IB','-c',
+// Exercise the existing branch-registration format without shipping a branch installer.
+const bytes = branch ? execFileSync('python3',['-IB','scripts/check_dist.py','--emit-js']) : execFileSync('python3',['-IB','-c',
   'import runpy,sys;sys.stdout.buffer.write(runpy.run_path("scripts/marketplace_zip.py")["candidate"]()[1]["taplin.js"])']);
 const version = bytes.toString().match(/const marketplaceVersion = '(.+)'/)[1];
 const origin = 'http://127.0.0.1';

@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- The Marketplace branch preview includes the launcher and all 18 artwork files. The [installation guide](docs/installation.md#custom-marketplace-repository) covers GitHub connection, first-use delivery and recovery.
+- Retired the Marketplace branch preview. New installs and reinstalls will resume with the first stable release. [Keep an existing preview installed](docs/migration.md#backup-and-recovery-for-both-builds) if you still use it.
 - A card can now resume after **Save → Done** when Home Assistant moves it out of the editor without another state update. A stale session leaves the card paused.
 
 ## Preview changes

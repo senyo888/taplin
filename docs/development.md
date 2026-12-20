@@ -47,7 +47,7 @@ The optional kit tests skip without the sheets. The builder requires all 18 imag
 
 ### Branch distribution
 
-The checked-in `dist/` contains the managed launcher and exactly 18 pinned images. The [distribution check](../scripts/check_dist.py) rebuilds the launcher, verifies the artwork, and compares every file with the approved candidate. An extra file, even a preview, fails the check. CI also runs the real branch launcher through the public source checks. The [branch policy](distribution.md#branch-installation) describes changing this set.
+The checked-in `dist/` contains exactly 18 pinned images. The [distribution check](../scripts/check_dist.py) verifies those inputs and checks the rebuilt launcher against its approved digest. Keep the launcher out of Git. An extra file in `dist/` fails the check. The [distribution policy](distribution.md#branch-installation) explains why.
 
 ### Updating an earlier preview
 
