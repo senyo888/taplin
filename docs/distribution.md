@@ -1,6 +1,6 @@
 # Distribution and release gates
 
-**Branch preview.** [D86](decisions.md) covers distribution from the default branch. A versioned release remains a separate step.
+**Stable releases only.** [D89](decisions.md) supersedes the branch preview. Marketplace installation opens with the first approved release.
 
 ## One Marketplace plugin
 
@@ -13,7 +13,7 @@ The [built-in Marketplace](https://www.home-assistant.io/integrations/marketplac
 | Repository | `senyo888/taplin`, default branch `main`. Check name collisions and rights again before public use. |
 | Manifest | Root [hacs.json](../hacs.json) names Taplin and `taplin.js`. The minimum is Core 2026.12.2. The [Linux trial](installer-trial.md) covers acceptance on that version and refusal by an older installer. Keep integration-only metadata out. |
 | Artifact | The private candidate is one [verified taplin.zip](marketplace-zip.md) containing a managed launcher, 11 sheets and seven previews. Record the toolchain, source revision, manifest, archive digest and member hashes. The manual loader alone cannot reproduce this install. |
-| Discovery | [D86](decisions.md) enables a complete branch installation from `dist/`. Verify the public files against the approved RC package. |
+| Discovery | Keep branch installers out of Git. Offer only a complete `taplin.zip` on a stable GitHub release. |
 | Install | Expect Marketplace to serve `/local/community/taplin/taplin.js` with versioning. Verify the actual installed path. Check YAML-managed resources separately. Avoid duplicate entries. Test existing HACS resources for migration only. |
 | Multi-file builds | The split ZIP installed on Core 2026.12.2 without a standalone asset. Verify the full contents before distribution. Keep the embedded module as a comparison fixture pending a format decision. |
 
@@ -31,11 +31,11 @@ The [5.2i delivery comparison](delivery.md) and [5.2j Linux trial](installer-tri
 
 ## Branch installation
 
-The branch package ships the version pinned in [check_dist.py](../scripts/check_dist.py), 11 sheets and seven thumbnails together. Check the [installation evidence](validation.md#public-marketplace-installation) for the exact version tested from GitHub. The single-file experiment above remains outside Git. Do not add the manual build, preview, test data or ZIP to `dist/`. Branch files can reach users before a release is published. A branch update can change the installed files even when no tag exists.
+Marketplace can use a launcher in the root or `dist/` even when no release exists. Keep both locations free of JavaScript installers. The 11 sheets and seven thumbnails in `dist/` are inputs to the [release builder](marketplace-zip.md#versioned-rehearsal). Keep all beta and RC packages private. The [earlier branch trial](validation.md#public-marketplace-installation) remains useful for supporting existing installations.
 
 Core 2026.12.2 uses the seven-character commit abbreviation as its cache key on the default branch. Taplin recognises that format only on the normal local resource URL. It checks the current registration and compares the freshly served launcher to the running module before setup and saving. The short ID alone cannot prove which bytes are running. Release URLs still require the exact embedded version.
 
-For a new build, review the inputs, advance the candidate version and verify the [release set](marketplace-zip.md#versioned-rehearsal) privately. Populate a clean `dist/` with the exact verified ZIP members. Update the version and reviewed launcher SHA-256 in [check_dist.py](../scripts/check_dist.py). Run the [local checks](development.md#build-and-inspect) and the hosted compatibility checks. Compare the installed and served files again after promotion. Retain the complete previous package for recovery.
+For a new build, verify the [release set](marketplace-zip.md#versioned-rehearsal) privately. Record the reviewed candidate version and rebuilt launcher SHA-256 in [check_dist.py](../scripts/check_dist.py). Run the [local checks](development.md#build-and-inspect). Retain the complete previous package for recovery.
 
 ## Offline package check
 
@@ -77,7 +77,7 @@ The [owner decisions](decisions.md) cover the MIT licence for the original softw
 
 **After an approved release is available.** Use the [same tag and launcher version](marketplace-zip.md#version-selection-rehearsal). On a clean supported client, find the custom repository as a Dashboard. Confirm the offered version and selected asset. Verify that the single registered module, launcher stamp, file digests and installation checks agree. Check a new card, a saved floating rule and an excluded resident.
 
-**When a published predecessor exists.** Check the update offer on a second client running that version. Test any opt-in prerelease separately. Record missing combinations as unverified. An older release must never be presented as a newer one. Check both clients after an explicit rollback, an upgrade and removal. Retain the prior verified archive, registration and settings backup. An in-memory feed cannot establish publication visibility, discovery, download permissions or update timing.
+**When a published predecessor exists.** Check the update offer on a second client running that version. Verify that opting into prereleases reveals no extra Taplin builds. Record missing combinations as unverified. An older release must never be presented as a newer one. Check both clients after an explicit rollback, an upgrade and removal. Retain the prior verified archive, registration and settings backup. An in-memory feed cannot establish publication visibility, discovery, download permissions or update timing.
 
 ## Promotion sequence
 
@@ -86,7 +86,7 @@ Under [D83](decisions.md), beta work on `senyo888-patch-1` may advance only as f
 1. **Private engineering.** Run the foundation checks. Add a reproducible locked build, behavioural and accessibility suites, artifact inspection, dependency notices and failure testing. Use synthetic fixtures. Conduct authorised manual test installations in isolation before claiming runtime support.
 2. **Prepare public materials.** Resolve licence, artwork provenance, disclosure route, supported range, screenshots of the actual build, installation and removal, upgrade notes, docs and support capacity. Audit *all history* and release assets for personal data and secrets. Stop on any exposure. A private Git history can become public later.
 3. **Visibility decision.** Obtain explicit permission before changing visibility. Recheck owner, name, description, public topics, issues, default branch, archive state, real README images and support links. Both clients require publicly readable sources. Avoid advertising install links before a functioning package exists.
-4. **Unfiltered validation.** The [compatibility workflow](../.github/workflows/marketplace.yml) runs the [HACS action](https://github.com/hacs/action) for a dashboard plugin on pushes and pull requests. It uses a read-only token, disables comments and skips no checks. The wrapper is pinned. Its container follows the upstream image, so record the actual image digest with each result. A source-only branch can fail this check until it contains a complete dashboard build or the installer recognises a matching release asset. Verify the current Home Assistant Marketplace separately with the exact package. Keep [Foundation](../.github/workflows/foundation.yml) and installer results separate.
+4. **Check distribution.** The [compatibility workflow](../.github/workflows/marketplace.yml) checks the branch and published release metadata. Before the first release, expect no installable branch and no successful HACS claim. Manual runs invoke the full [HACS action](https://github.com/hacs/action) even before launch. It can reject a source-only tree. On publication and subsequent pushes and pull requests, require all HACS checks and record the validator image digest. Verify the actual Marketplace separately.
 5. **Release decision.** After review and explicit release authority, use a versioned tag and full non-prerelease GitHub release with the verified artifact, checksums, compatibility, tested installation and any applicable upgrade path, known limitations and reversal instructions. A tag alone is insufficient. Verify the downloadable asset against the tested hash. Keep later releases tied to one source version.
 6. **Custom installation.** Test discovery by URL, fresh install, update when a prior build exists, removal and recovery on the targeted Marketplace client. Verify resource registration, browser reload, YAML instructions and served bytes. Document missing upgrade evidence honestly on the first release. Use a category-qualified My Home Assistant link only after testing.
 7. **Catalogue submission.** On separate approval, the repository owner or a major contributor should follow the current personal-fork procedure. Add `senyo888/taplin` in alphabetical order in the `plugin` list on a new branch from upstream `master`, subject to recheck. Complete the template with release and passing unfiltered action links. Do not request reviewers. Track submission, acceptance, subsequent scan and observed availability independently.

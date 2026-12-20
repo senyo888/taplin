@@ -34,7 +34,8 @@ async def test():
     versions = ['0.9.9', '1.0.0-beta.1', '1.0.0-beta.2', '1.0.0-beta.10',
                 '1.0.0-rc.1', '1.0.0-rc.2', '1.0.0', '1.0.1']
     for old, new in zip(versions, versions[1:]):
-        release['validate'](new, old, 'refs/tags/' + new)
+        # Prereleases exercise ordering in a private rehearsal only.
+        release['validate'](new, old, 'refs/heads/develop' if '-' in new else 'refs/tags/' + new)
         assert is_valid_ref(old) and is_valid_ref(new)
         assert is_newer_version(new, old) and not is_newer_version(old, new)
     stable = ('1.0.1', False)

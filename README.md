@@ -6,7 +6,7 @@
 
 Taplin is an independent community project for Home Assistant.
 
-> **Release candidate** · [Try the preview in Home Assistant Marketplace](docs/installation.md#custom-marketplace-repository) using **Add from link**. There’s no stable release or default listing yet. [Take the tour](docs/tour.md) or [try Taplin offline](docs/development.md#build-and-inspect).
+> **Coming with Taplin 1.0.0** · Marketplace will offer stable releases only. The preview has ended. [Take the tour](docs/tour.md) or [try Taplin offline](docs/development.md#build-and-inspect).
 
 ## A family favourite
 
@@ -32,7 +32,7 @@ You’ll need **Home Assistant 2026.12.2 or later** and an administrator to set 
 
 **To chat, Taplin needs a text assistant configured in Home Assistant.** Both cards and floating pets can use built-in Assist or an AI assistant allowed for your account. Built-in Assist works without a ChatGPT account.
 
-Home Assistant loads the Taplin module across dashboards. Only the views you configure show a pet. For an isolated trial, use a separate test instance. [Install from a GitHub link](docs/installation.md#custom-marketplace-repository), then choose where your pet lives.
+Once 1.0.0 is available, [install Taplin through Marketplace](docs/installation.md#custom-marketplace-repository) and choose where your pet lives. Home Assistant loads the module across dashboards. Only the views you configure show a pet.
 
 - **Floating** · [Add Taplin to the sidebar](docs/installation.md#add-taplin-to-the-sidebar) from the card editor. Once the manager is ready, cancel the unused card. In the sidebar choose **Taplin → Start setup** to assign a pet to a person and dashboard.
 - **In a card** · [Save a card](docs/installation.md#add-your-first-card) for a pet in a lakeside scene. The light at the bottom left opens settings.
@@ -61,9 +61,9 @@ Opening chat sends no prompt. **Send** or Enter submits your message. With a sav
 
 ## Meet the launch companions
 
-- **Bubble** is a quiet blue house spirit with a tail shaped like a speech bubble.
-- **Sprout** is a curious seedling who waves one leaf at a time.
-- **Ember** is an orange fox in a teal scarf who celebrates even the smallest win.
+| <img src="docs/assets/bubble.png" width="128" alt="Blue house spirit with a golden star"><br>Bubble | <img src="docs/assets/sprout.png" width="128" alt="Mint-green seedling with two leaves"><br>Sprout | <img src="docs/assets/ember.png" width="128" alt="Orange fox in a teal scarf"><br>Ember |
+| :---: | :---: | :---: |
+| A quiet house spirit with a speech-bubble tail. | A curious seedling who waves one leaf at a time. | A little fox with a big cheer for every small win. |
 
 In **Pet and movement**, tap a name to preview a pet. Choose **Meet your pet** for the story, then **Use pet** to save a different pet for this account and view in this browser. To keep the current default, choose **Adopt pet**. [Optional ChatGPT shares and Codex Pets files](docs/pets.md#optional-pet-links)
 
@@ -101,4 +101,4 @@ Your choice stays with your account in this browser or app at this Home Assistan
 
 [Changes](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [MIT software licence](LICENSE) · [Artwork and credits](docs/brand.md)
 
-Bubble, Sprout and Ember by Senyo via [Codex Pets](THIRD_PARTY_NOTICES.md), used under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The header and examples crop, scale and arrange frames. See the [full credits](THIRD_PARTY_NOTICES.md). Taplin is an independent community project with no affiliation to Home Assistant, HACS or OpenAI.
+Bubble, Sprout and Ember by Senyo via [Codex Pets](THIRD_PARTY_NOTICES.md), used under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The portraits use the original Codex Pets previews. The header and examples crop, scale and arrange frames. See the [full credits](THIRD_PARTY_NOTICES.md). Taplin is an independent community project with no affiliation to Home Assistant, HACS or OpenAI.

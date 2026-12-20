@@ -91,7 +91,10 @@ def public_issues(files):
     expected = runpy.run_path(str(ROOT / "scripts/check_dist.py"))["pins"]()
     distribution = {name for name in files if name.startswith("dist/")}
     if ("hacs.json" in files or distribution) and distribution != expected.keys():
-        yield "Expected exactly the reviewed dashboard files in dist/"
+        yield "Expected only the reviewed artwork in dist/"
+    # Marketplace can install a branch directly from either the root or dist/.
+    if {"taplin.js", "taplin.umd.js", "taplin-bundle.js"}.intersection(files):
+        yield "Keep Marketplace launchers in approved release assets only"
 
     # Taplin uses inline Markdown links and simple ATX headings.
     anchors = {}

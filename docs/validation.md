@@ -25,6 +25,12 @@ On an authorised iPhone or iPad trial, leave the configured dashboard open, swip
 
 ## Public Marketplace installation
 
+**Preview withdrawal.** Under [D89](decisions.md), keep the installer off branches. In an offline Core 2026.12.2 rehearsal the resolver refused new installs with and without beta updates enabled. A simulated stable release selected the ZIP and extracted all 19 verified files. Repeat the signed-in trial after publication before announcing availability.
+
+**Existing previews.** The same rehearsal refreshed a copy of RC3. The new commit appeared as a pending update even though the launcher was absent. The attempted update failed the installed resource check and Core restored all 19 files. The module URL stayed unchanged. [Skip commit ID updates](migration.md#managed-updates-and-rollback). Check this behaviour again on newer installers.
+
+### Earlier branch trial
+
 The 20 December 2026 trial used a disposable macOS Core 2026.12.2 instance with storage-managed dashboards, synthetic accounts and a simulated assistant list. Home Assistant’s built-in Marketplace connected to GitHub through its device flow. The installer read the public repository. Browser requests for external illustrations were blocked. No Assist requests or device commands were sent.
 
 1. **Install from the public link.** Start with no dashboard resources or web folder. Add the [custom repository](installation.md#custom-marketplace-repository). Marketplace detected Dashboard and offered `583c774`. Confirm that it adds one module and no dashboard. Compare all 19 files with the RC2 package, including the decoded gzip copy of the launcher.
@@ -34,7 +40,7 @@ The 20 December 2026 trial used a disposable macOS Core 2026.12.2 instance with 
 5. **Save a separate Masonry card.** In both engines RC2 stayed paused after **Save → Done** when Home Assistant detached and reinserted the same card without a fresh session update. A reload restored it. Check all five installation results on a fresh client.
 6. **Remove and recover.** On the disposable instance, uninstall the module while intentionally retaining the test dashboards. Confirm the files and registration disappear, the launcher returns 404 and the original dashboard, assignment settings, card and manager documents are unchanged. Reinstall from Marketplace and compare every file and the single registration again. Both engines recovered the resident pet, paw and saved card.
 
-For the repair, load the locally verified RC3 ZIP contents with a versioned registration on that disposable instance. Repeat Save and Done without reload or simulated state updates. Both engines showed a single pet and settings light, passed all five checks and survived reload and another edit. Repeat the resident and exclusion checks, restore the RC2 files and registration, and compare the four documents. The [regression test](../tests/card-assistants.cjs) failed before the repair and passed afterwards. Repeat the signed-in test after promotion. Real update offers require a published predecessor.
+For the repair, load the locally verified RC3 ZIP contents with a versioned registration on that disposable instance. Repeat Save and Done without reload or simulated state updates. Both engines showed a single pet and settings light, passed all five checks and survived reload and another edit. Repeat the resident and exclusion checks, restore the RC2 files and registration, and compare the four documents. The [regression test](../tests/card-assistants.cjs) failed before the repair and passed afterwards. The signed-in repeat installed the promoted RC3 branch at [babd73b](https://github.com/senyo888/taplin/commit/babd73bced157c32a56d9d03566a7e26df8d98a4) from Marketplace on a fresh disposable instance. The same first-boot web folder issue required one restart. All 19 files matched. WebKit and Chromium each passed Save and Done without a reload and all five installation checks. Both saved cards and the assigned floating pet returned after uninstall and reinstall. Five dashboard documents were unchanged and the excluded resident still had no overlay. Tagged release delivery remains untested. Real update offers require a published predecessor.
 
 ## Foundation
 

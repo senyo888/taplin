@@ -33,10 +33,8 @@ jobs:
           python3 -IB scripts/build.py
           python3 -IB scripts/check_package.py
           node --input-type=module --check < build/taplin.js
-      - name: Verify all Marketplace files against the rebuilt candidate
-        run: |
-          python3 -IB scripts/check_dist.py
-          node --input-type=module --check < dist/taplin.js
+      - name: Verify artwork and parse the rebuilt candidate launcher
+        run: python3 -IB scripts/check_dist.py --emit-js | node --input-type=module --check
       - name: Run Python tests
         run: python3 -IB -m unittest discover -s tests -v
       - name: Parse the browser suites and exercise dashboard behaviour

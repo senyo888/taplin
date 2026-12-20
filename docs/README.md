@@ -2,9 +2,9 @@
 
 ![Taplin — Home Assistant AI companion, with Sprout, Bubble and Ember](assets/taplin-hero.png)
 
-[Installation preview](installation.md) · [Feature tour](tour.md) · [Visual setup and card editor](setup.md) · [First visit](usage.md#first-visit) · [Use your pet](usage.md) · [Check compatibility](compatibility.md) · [Fix a problem](troubleshooting.md)
+[Installation guide](installation.md) · [Feature tour](tour.md) · [Visual setup and card editor](setup.md) · [First visit](usage.md#first-visit) · [Use your pet](usage.md) · [Check compatibility](compatibility.md) · [Fix a problem](troubleshooting.md)
 
-**Release candidate.** [Install the preview from a GitHub link](installation.md#custom-marketplace-repository) or check [which build was tested](compatibility.md#preview-test-coverage). [Get help](../SUPPORT.md) or [report a concern privately](../SECURITY.md).
+**Before launch** · Marketplace installation will open with the first stable release. [Try Taplin offline](development.md#build-and-inspect) or check [which build was tested](compatibility.md#preview-test-coverage). [Get help](../SUPPORT.md) or [report a concern privately](../SECURITY.md).
 
 [Add Taplin to the sidebar](installation.md#add-taplin-to-the-sidebar) to [set up a floating pet](setup.md#float-over-your-existing-cards) without saving a card. For a pet inside a scene, [add a standalone card](installation.md#add-your-first-card).
 
