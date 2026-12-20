@@ -114,8 +114,8 @@ A read-only browser projection helps test layout compatibility. It cannot establ
 
 | Slice | Evidence and remaining decisions |
 | --- | --- |
-| 5.27 · Public preview | [Signed-in installation and recovery](validation.md#public-marketplace-installation) on disposable Core. Repeat with the card repair after promotion. |
-| 5.28 · Repository safeguards | [Branch protections](publication.md#promotion-checks), draft review coverage, support and [private intake](publication.md#private-reporting). Confirm notification delivery and the live PR checks. |
+| 5.27 · Public preview | [Signed-in installation and recovery](validation.md#public-marketplace-installation) passed on disposable Core, including the promoted RC3 card repair. |
+| 5.28 · Repository safeguards | [Accepted and blocked PRs](publication.md#promotion-checks) verified. [Tag protection](publication.md#tag-protection) active. Confirm [private intake and notification delivery](publication.md#private-reporting) and supported versions before launch. |
 | 5.29 · Launch materials | Align the [guide](installation.md), [compatibility record](compatibility.md), changelog, release draft, credits and companion site. Keep preview and release claims distinct. |
 | 5.30 · Release decision | Reconcile the exact proposed source, installer, independent reviews, device results, observation interruptions, known limits and recovery. Record the revision covered by each check. |
 | 5.31 · Publish and verify | Only after explicit approval, build the full version from `main`, publish the verified release and test the signed-in download. Default catalogue submission is separate. |

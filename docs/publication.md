@@ -88,7 +88,20 @@ Both protected branches block force pushes and deletion. Neither ruleset has a b
 
 Use ordinary pull requests. These workflows do not cover a merge queue. Before advancing a new beta, incorporate the current `main` and `develop` ancestry through the approved branch workflow. Preserve the reviewed files, compare trees and repeat validation. Rebuild and verify the RC from the new `develop` commit. Refresh an approval if either branch moves.
 
-**Recovery.** If a required check stops reporting, first inspect the PR event, job name, source app and head commit. Prefer restoring the check and rerunning it. If the rules themselves prevent recovery, an authorised administrator can inspect **Settings → Rules → Rulesets**, retain the previous configuration and seek approval for the smallest temporary change. Restore and verify the applied rules before resuming promotion. No destructive push test was performed. Verify an accepted and a blocked PR on the next authorised promotion. Check tag protection separately.
+**Recovery.** If a required check stops reporting, first inspect the PR event, job name, source app and head commit. Prefer restoring the check and rerunning it. If the rules themselves prevent recovery, an authorised administrator can inspect **Settings → Rules → Rulesets**, retain the previous configuration and seek approval for the smallest temporary change. Restore and verify the applied rules before resuming promotion. No destructive push test was performed.
+
+**Enforcement checks.** On 20 December 2026, [PR 9](https://github.com/senyo888/taplin/pull/9) and [PR 10](https://github.com/senyo888/taplin/pull/10) passed the protected promotion path. Two negative tests used a single temporary documentation file. GitHub reported each PR as blocked after it left draft, with no merge conflict.
+
+- [PR 11 into develop](https://github.com/senyo888/taplin/pull/11) failed Foundation’s required `verify` job on a deliberately broken relative link.
+- [PR 12 into main](https://github.com/senyo888/taplin/pull/12) passed Foundation and HACS with the link repaired. The Release candidate workflow’s `verify-promotion` job rejected the source branch because it was outside `develop`.
+
+Both test PRs closed without merging. The test branch was removed. When repeating the trial, record the exact head, required job and non-draft merge status together. A draft alone cannot establish enforcement.
+
+## Tag protection
+
+GitHub reported two active [repository rulesets](https://github.com/senyo888/taplin/rules) for **all tags** on 20 December 2026. Only the repository owner can create tags. A separate rule blocks updates and deletion with no bypass, including for the owner. The check read the saved rules without creating a test tag.
+
+Before tagging, confirm release approval, the exact `main` commit and the matching package version. The creation rule checks who can create a tag. The maintainer must still verify the target commit. After tagging, resolve the tag to the approved commit. If anything differs, stop publication and preserve the evidence. Prefer a corrected release under a new approved version. Any ruleset change requires separate approval and a fresh check of both rules.
 
 ## Private reporting
 

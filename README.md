@@ -61,9 +61,9 @@ Opening chat sends no prompt. **Send** or Enter submits your message. With a sav
 
 ## Meet the launch companions
 
-- **Bubble** is a quiet blue house spirit with a tail shaped like a speech bubble.
-- **Sprout** is a curious seedling who waves one leaf at a time.
-- **Ember** is an orange fox in a teal scarf who celebrates even the smallest win.
+| <img src="docs/assets/bubble.png" width="128" alt="Blue house spirit with a golden star"><br>Bubble | <img src="docs/assets/sprout.png" width="128" alt="Mint-green seedling with two leaves"><br>Sprout | <img src="docs/assets/ember.png" width="128" alt="Orange fox in a teal scarf"><br>Ember |
+| :---: | :---: | :---: |
+| A quiet house spirit with a speech-bubble tail. | A curious seedling who waves one leaf at a time. | A little fox with a big cheer for every small win. |
 
 In **Pet and movement**, tap a name to preview a pet. Choose **Meet your pet** for the story, then **Use pet** to save a different pet for this account and view in this browser. To keep the current default, choose **Adopt pet**. [Optional ChatGPT shares and Codex Pets files](docs/pets.md#optional-pet-links)
 
@@ -101,4 +101,4 @@ Your choice stays with your account in this browser or app at this Home Assistan
 
 [Changes](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [MIT software licence](LICENSE) · [Artwork and credits](docs/brand.md)
 
-Bubble, Sprout and Ember by Senyo via [Codex Pets](THIRD_PARTY_NOTICES.md), used under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The header and examples crop, scale and arrange frames. See the [full credits](THIRD_PARTY_NOTICES.md). Taplin is an independent community project with no affiliation to Home Assistant, HACS or OpenAI.
+Bubble, Sprout and Ember by Senyo via [Codex Pets](THIRD_PARTY_NOTICES.md), used under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The portraits use the original Codex Pets previews. The header and examples crop, scale and arrange frames. See the [full credits](THIRD_PARTY_NOTICES.md). Taplin is an independent community project with no affiliation to Home Assistant, HACS or OpenAI.
