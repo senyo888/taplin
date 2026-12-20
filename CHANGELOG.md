@@ -4,6 +4,7 @@
 
 ### Taplin 1.0.0 highlights
 
+- Search for **Taplin** in Home Assistant’s [icon picker](docs/sidebar.md#dashboard-icons) to use the speech paw or house on your cards and dashboards.
 - Give Bubble, Sprout or Ember a [card or a floating home](docs/installation.md). Play with your pet without setting up chat, or connect a [Home Assistant text assistant](docs/installation.md#what-you-need-for-chat).
 - Push, pull or flick a floating pet. Try pointer tracking or, on a compatible iPhone or iPad over HTTPS, [Follow tilt](docs/usage.md#look-this-way).
 - [Invite a friend](docs/tour.md#invite-a-friend) from Codex Pets, bring your own pair of files or answer Pocket Santa’s knock. Ending a visit brings back your regular pet.

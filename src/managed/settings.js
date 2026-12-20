@@ -138,7 +138,7 @@ async function saveSettings(read,send,base,text,validate) {
   let owner = base.owner;
   if (!owner) {
     const created = await send({ type:'lovelace/dashboards/create',url_path:settingsPath,
-      title:settingsTitle,show_in_sidebar:false,require_admin:false });
+      title:settingsTitle,icon:'taplin:home',show_in_sidebar:false,require_admin:false });
     owner = settingsOwner([created]);
     settingsRequire(owner);
   }

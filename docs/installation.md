@@ -60,7 +60,7 @@ Choose this route for a floating pet. The [card](#add-your-first-card) is option
 3. Wait for **Taplin is ready**. Choose **Cancel** in the card editor, then **Done**. This discards the unsaved card. Home Assistant has already saved the manager.
 4. Open **Taplin** in Home Assistant’s sidebar. Choose **Start setup** to [assign a floating pet](setup.md#float-over-your-existing-cards), or **Manage Taplins** to review assignments.
 
-You only need to add the manager once. Residents use their pets on the views you choose. [Resume setup or remove the sidebar entry](sidebar.md).
+You only need to add the manager once. Residents use their pets on the views you choose. [Find both dashboard icons](sidebar.md#dashboard-icons) or [resume setup or remove the sidebar entry](sidebar.md).
 
 ## Add your first card
 

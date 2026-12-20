@@ -12,7 +12,7 @@ read = CUSTOM["read"]
 
 def compose(module: bytes, *, split: bool, marketplace: bool = False) -> bytes:
     """Use checked extension points against the verified manual and embedded sources."""
-    if split and sha256(module).hexdigest() != "4ce10716aa0e271c1ce8acf194ae7c11784c83413b468d576a891a95e3085782":
+    if split and sha256(module).hexdigest() != "5eccb46f60bfeb4fd2436875d3801519fe24ea6d596ca9e7e2e3a724ca534753":
         raise ValueError("Re-review the managed adapter before changing the manual base")
     source = module.decode()
 
@@ -141,8 +141,6 @@ def compose(module: bytes, *, split: bool, marketplace: bool = False) -> bytes:
     if marketplace:
         change("explain('Sidebar paw · ' + (preview.sidebar ? 'On' : 'Off'));",
                "explain('The sidebar manager is separate. Restoring assignments leaves it unchanged.');")
-        change("function configureManagedOverlays() {",
-               "function configureManagedOverlays() {\n  try { registerSpeechPaw(); } catch { /* Host registry unavailable. */ }")
     if "lovelace/resources/update" in source or "configureOverlays();" in source:
         raise ValueError("Unexpected manual writer or launcher")
     if marketplace:

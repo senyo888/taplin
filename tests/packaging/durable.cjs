@@ -102,12 +102,13 @@ async function exercise(browser,files,embedded){
       state.writes.push(type);
       if(type==='lovelace/dashboards/create'){
         assert.equal(state.row,undefined);
-        assert.deepEqual(req,{type,url_path:record.url_path,title:record.title,show_in_sidebar:false,require_admin:false});
-        state.row=structuredClone(record);
+        assert.deepEqual(req,{type,url_path:record.url_path,title:record.title,icon:'taplin:home',
+          show_in_sidebar:false,require_admin:false});
+        state.row={...record,icon:req.icon};
         if(state.conflict)state.doc={views:[{title:'Other'}]};
         return state.row;
       }
-      assert.deepEqual(state.row,record);
+      assert.deepEqual(state.row,state.row.icon ? {...record,icon:'taplin:home'} : record);
       state.doc=req.config;
       if(state.lost)return {code:'timeout'};
       return {};
@@ -163,7 +164,10 @@ async function exercise(browser,files,embedded){
           window.receivedRevision=result.revision;
           window.watchedRevisions?.push(result.revision);
         }
-        if(req.type==='lovelace/resources')window.checkedRevision=window.receivedRevision;
+        if(req.type==='lovelace/resources'){
+          window.checkedRevision=window.receivedRevision;
+          window.resourceReads=(window.resourceReads||0)+1;
+        }
         if(req.type==='lovelace/dashboards/list'&&f)return [...f.dashboards,...result];
         return result;
       };
@@ -184,6 +188,9 @@ async function exercise(browser,files,embedded){
     // Back leaves the parent settings panel open. A delayed registration
     // read must not initiate another settings lookup after cancellation.
     await go('/setup/test');
+    // The background launcher also reads the registration before and after
+    // its initial policy lookup. Let it finish before isolating the guide.
+    await page.waitForFunction(()=>window.resourceReads>=2);
     await paw();
     await tap('Quick start');
     await page.evaluate(()=>{
@@ -282,7 +289,13 @@ async function exercise(browser,files,embedded){
     await button('Undo').waitFor();
     assert.equal(state.doc.taplin.rules,first);
     assert.deepEqual(state.writes,['lovelace/dashboards/create','lovelace/config/save']);
+    assert.equal(state.row.icon,'taplin:home');
+    // Previous releases omitted the settings icon. Loading one must neither
+    // disable the assignment nor silently update its dashboard metadata.
+    delete state.row.icon;
     await visit(resident,'Ember','110','stay');
+    assert.deepEqual(state.row,record);
+    assert.deepEqual(state.writes,['lovelace/dashboards/create','lovelace/config/save']);
     log('created, verified defaults and assistant filter');
     await wizard();
     const download=page.waitForEvent('download');
