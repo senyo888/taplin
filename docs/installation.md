@@ -1,13 +1,14 @@
 # Install Taplin
 
-**Release candidate.** The custom Dashboard repository includes the preview files on its default branch. There is no stable release or default listing yet. Branch updates can change the preview. Use a test dashboard or [try Taplin offline](development.md#build-and-inspect). GitHub’s source ZIP is not an installer.
+**Release candidate.** The custom Dashboard repository includes the preview files on its default branch. There is no stable release or default listing yet. Branch updates can change the preview. Use a separate test instance or [try Taplin offline](development.md#build-and-inspect). GitHub’s source ZIP is not an installer.
 
-![Planned custom installation. Add senyo888/taplin as Dashboard, install once, reload and open Taplin in Add card to set up the sidebar.](assets/custom-route.svg)
+![Add senyo888/taplin in Marketplace, install once, reload and open Taplin in Add card to set up the sidebar.](assets/custom-route.svg)
 
 ## What you need
 
 - Home Assistant **2026.12.2 or later**. If you’re on an earlier version, [update Home Assistant first](https://www.home-assistant.io/blog/2026/12/11/critical-security-update-in-home-assistant-2026-12-2/).
 - An administrator account in Home Assistant and a storage-managed dashboard you can edit.
+- A GitHub connection for Marketplace. You can set it up when adding the repository.
 - An editable Sections or Masonry tab to open the card picker. You can close it without adding a card. The floating pet can live on a different tab, including a supported Panel view. Use one Taplin per view.
 
 Taplin includes Bubble, Sprout and Ember. The steps below require no YAML, separate pet downloads or ChatGPT sign-in. [Check the tested environment](compatibility.md).
@@ -31,13 +32,20 @@ Already installed Taplin? [Connect your pet](#connect-the-pet-to-your-assistant)
 
 ## Custom Marketplace repository
 
-For the branch preview, go to **Settings → Marketplace → Add from link**. Connect GitHub through Home Assistant if prompted. The [Marketplace custom repository flow](https://www.home-assistant.io/integrations/marketplace/#custom-repositories) requires a public project. Enter the following under **GitHub link**.
+**Before installing**, remember that Home Assistant loads dashboard resources across dashboards. Choosing one view for a pet only limits where the pet appears. Use a separate instance for an isolated trial. Already using a manual Taplin module? [Check the migration limits](migration.md#changing-installation-method) before adding a managed copy.
+
+Open **Settings → Marketplace**. On first use, read the community software notice and continue if you agree. Choose **Add from link** and paste this address under **GitHub link**.
 
 ```text
 https://github.com/senyo888/taplin
 ```
 
-Select **Add**. If Home Assistant asks for the type, choose **Dashboard** and add it again. Open **Taplin**, review the version and choose **Install**. Check for a repair if this is the first dashboard resource on this server. Reload Home Assistant in the browser or app. Installation makes Taplin available in **Add card**. Your dashboards and sidebar stay as they are. This preview does not add a Taplin menu entry automatically.
+1. Select **Add**. If **Connect GitHub** appears, choose **Continue**. Follow Home Assistant’s link to GitHub, enter the temporary code there and approve the connection. Return to Home Assistant and close the success dialog. If the code expires, request a fresh code. Keep the code private.
+2. Open **Taplin** from the **Browse** list. Marketplace recognised it as **Dashboard** in the [tested installation](compatibility.md#preview-test-coverage). If asked for the type, choose **Dashboard**.
+3. Review the offered version. A branch preview shows a short commit ID. Choose **Install**, review the warning, then confirm **Install**. When prompted, choose **Reload**.
+4. Open the dashboard editor and look for **Taplin** in **Add card**. Installation leaves your dashboards and sidebar unchanged. Follow one of the two routes below.
+
+**First custom card on this server?** If Taplin is missing after a reload, [check the installed module](troubleshooting.md#installation). A newly created web folder can require one Home Assistant restart even if no repair appears.
 
 Marketplace is built into Home Assistant. If you used HACS before updating, [check the migrated resources](migration.md#managed-updates-and-rollback) and keep a single Taplin module. You do not need to install HACS.
 
@@ -58,7 +66,7 @@ Use this route for a pet inside a card. You can skip the sidebar controls. Choos
 
 1. Select **Edit dashboard → Add card → By card**. Find and open **Taplin**.
 2. Pick Bubble, Sprout or Ember. Leave **Wander** and **Auto** selected to start.
-3. Choose **Save** and leave edit mode. Your pet appears in a lakeside scene. For a transparent card, tap the lower-left light and turn off **Lake background**. Reduced motion keeps it still.
+3. Choose **Save**, then **Done**. Your pet appears in a lakeside scene. [If the card stays paused](troubleshooting.md#installation), reload this dashboard once. For a transparent card, tap the lower-left light and turn off **Lake background**. Reduced motion keeps it still.
 
 ![Sprout on a Taplin card with the optional lake scene. Tap the light at the bottom left for settings.](assets/taplin-card.png)
 
@@ -70,13 +78,15 @@ On the Taplin welcome page select the paw, or on a card select the light. Choose
 
 ![A fresh card passes all five installation checks. Floating setup says None saved.](assets/taplin-check.png)
 
-The example uses **1.0.0** as a rehearsal label. Compare the version on your screen with the version you installed. **None saved** means Taplin found no saved floating rules in this installation. A new card can show **Configured** if another view already has rules. If the version check fails, [repair the installation](troubleshooting.md#installation) before changing any pet settings.
+Look for a passing **Launcher and version** check. For a branch preview, Marketplace shows a commit ID such as `583c774` and Taplin shows a build version such as `1.0.0-rc.2`. Those labels normally differ. For a versioned release the labels should agree. The screenshot uses **1.0.0** as a rehearsal label.
+
+**None saved** means Taplin found no saved floating rules in this installation. A new card can show **Configured** if another view already has rules. If the version check fails, [repair the installation](troubleshooting.md#installation) before changing any pet settings.
 
 | Check | What it confirms |
 | --- | --- |
 | Bubble, Sprout and Ember | All three resident sheets match. |
 | Visitors and previews | The seven friends, Pocket Santa and all seven previews match. |
-| Launcher and version | A release registration matches the displayed version. A branch install uses the first seven characters of its commit ID in the registration and shows the build version in Taplin. The running launcher and freshly served file agree before and after the artwork checks. |
+| Launcher and version | Taplin checks the registration and verifies that the running launcher and freshly served file agree before and after the artwork checks. |
 | Floating setup | Taplin checks shared floating settings across views. Check individual assignments in [Manage Taplins](setup.md#manage-taplins). |
 | Text assistant listed | Taplin found a compatible assistant for the administrator. Verify resident choices separately. If this is the only failed check, you can still play with your pet. [Set up chat](#what-you-need-for-chat) and choose **Check again**. |
 
