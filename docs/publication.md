@@ -1,6 +1,6 @@
 # Preparing the public repository
 
-**Source preview.** This checklist covers the first custom Dashboard repository. No installer release is available. Use the [distribution sequence](distribution.md#promotion-sequence) for decisions about visibility, releases and a later catalogue listing.
+**Branch preview.** This checklist covers the first custom Dashboard repository. No stable release is available. Use the [distribution sequence](distribution.md#promotion-sequence) for decisions about visibility, releases and a later catalogue listing.
 
 ## Repository details for review
 
@@ -13,7 +13,7 @@
 | Help | [Support](../SUPPORT.md), [troubleshooting](troubleshooting.md) and [private security reporting](../SECURITY.md) |
 | Licence and illustrations | [MIT software licence](../LICENSE), [credits](../THIRD_PARTY_NOTICES.md) and [artwork inventory](brand.md#artwork-in-the-repository) |
 
-The proposed description and topics are copy for review. Confirm the actual repository settings separately. Keep the source-preview notice until people can install the advertised release. Leave untested store buttons and status badges out.
+The proposed description and topics are copy for review. Confirm the actual repository settings separately. Keep the release candidate notice until people can install the advertised stable release. Leave untested store buttons and status badges out.
 
 ## Review the candidate offline
 
@@ -62,7 +62,7 @@ Under [D83](decisions.md), work on beta in `senyo888-patch-1`. A beta may advanc
    ```
 
 2. [The script](../scripts/promotion.py) rebuilds the package and compares the exact release set. It prints a proposed record containing the version, base commit, candidate commit and launcher SHA-256. Check those values and the full ZIP digest against the independent test evidence. After explicit approval, an authorised maintainer sets the non-secret repository Actions variable `TAPLIN_APPROVED_RC` to that one record. Never put credentials in it.
-3. Run the checks on the current PR. The promotion job compares source repository, branch, commits, merge parents and resulting file tree, then rebuilds the RC launcher and checks its digest. It cannot inspect the separate artwork bundle. Recheck the stored approval and live base and head before merging. A changed base or candidate needs a fresh comparison. Clear the variable after promotion or withdrawal. Clearing it does not revoke an earlier green result.
+3. Run the checks on the current PR. The promotion job compares source repository, branch, commits, merge parents and resulting file tree, then rebuilds the RC launcher and checks its digest. It checks the tracked distribution against the approved version, launcher and artwork pins. Verify the separate ZIP independently. Recheck the stored approval and live base and head before merging. A changed base or candidate needs a fresh comparison. Clear the variable after promotion or withdrawal. Clearing it does not revoke an earlier green result.
 4. **Confirm independently before merging.** A PR can edit its own workflow and checker. Run this check from a clean, independently trusted revision of the entire project, including the release builder and its dependencies. The candidate commit only needs to exist in the local Git object database. Keep the trusted revision checked out while inspecting that object. Use the approved record retained privately from step 2. Obtain fresh PR and test merge metadata directly from GitHub with authorised read access. Set `private` to the private evidence directory and `number` to the PR number. Save the approved record as `approved.txt` there.
 
    ```sh

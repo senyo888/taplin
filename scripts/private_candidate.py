@@ -142,7 +142,7 @@ def contents(root: Path) -> dict[str, bytes]:
     root = root.resolve()
     digest = package["verify"](root)["sha256"]
     folder = f"taplin-{digest[:12]}"
-    module = read(root, "dist/taplin.js")
+    module = read(root, "build/taplin.js")
     if sha256(module).hexdigest() != digest:
         raise ValueError("Module changed during verification")
     verify_profiles(module)

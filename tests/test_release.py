@@ -146,7 +146,7 @@ class PrivateSets(unittest.TestCase):
     def test_source_check_never_substitutes_for_missing_artwork(self):
         # Use actual sources but withhold every optional image, including on
         # machines where a complete catalogue has already been prepared.
-        inputs = [*kit["package"]["INPUTS"], "hacs.json", "dist/taplin.js", "dist/preview.html"]
+        inputs = [*kit["package"]["INPUTS"], "hacs.json", "build/taplin.js", "build/preview.html"]
         inputs.extend(f"src/managed/{name}.js" for name in
                       ("artwork", "editor", "installation", "launcher", "recovery", "settings", "sidebar"))
         inputs.extend(f"scripts/{name}.py" for name in

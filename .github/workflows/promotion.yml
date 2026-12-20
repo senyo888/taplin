@@ -21,4 +21,6 @@ jobs:
       - name: Compare the merge and RC launcher with the approved rehearsal
         env:
           TAPLIN_APPROVED_RC: ${{ vars.TAPLIN_APPROVED_RC }}
-        run: python3 -IB scripts/promotion.py check
+        run: |
+          python3 -IB scripts/promotion.py check
+          python3 -IB scripts/check_dist.py --expect-version "${TAPLIN_APPROVED_RC%%:*}"

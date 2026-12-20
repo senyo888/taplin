@@ -23,7 +23,7 @@ playwright-report/
 test-results/
 .tmp/
 *.tsbuildinfo
-# Package output stays reproducible until a distribution decision changes this.
-/dist/
+# Keep manual builds separate from the reviewed Marketplace files in dist/.
+/build/
 # The published Ember sheet is sufficient to build and test the preview.
 /scripts/draw-ember.cjs
