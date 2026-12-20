@@ -1,3 +1,3 @@
 # Branch protection test
 
-This temporary fixture deliberately references a [missing document](guard-check-missing-530.md) to exercise the required documentation check. Close without merging.
+This temporary fixture links to the [project overview](../README.md). It exercises the release promotion check from a non-release branch. Close without merging.
