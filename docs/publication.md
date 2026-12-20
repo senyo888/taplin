@@ -13,7 +13,7 @@
 | Help | [Support](../SUPPORT.md), [troubleshooting](troubleshooting.md) and [private security reporting](../SECURITY.md) |
 | Licence and illustrations | [MIT software licence](../LICENSE), [credits](../THIRD_PARTY_NOTICES.md) and [artwork inventory](brand.md#artwork-in-the-repository) |
 
-Recheck the description, topics and support links when the installation route changes. Keep the release candidate notice until people can install the advertised stable release. Leave untested store buttons and status badges out.
+Recheck the description, topics and support links when the installation route changes. Keep the notice that Marketplace installation is pending until people can install the advertised stable release. Leave untested store buttons and status badges out.
 
 ## Review the candidate offline
 
@@ -105,9 +105,13 @@ Before tagging, confirm release approval, the exact `main` commit and the matchi
 
 ## Private reporting
 
-[GitHub private vulnerability reporting](../SECURITY.md) is enabled for the public source preview. Confirm that an ordinary signed-in contributor can open the private form and a maintainer receives notifications. The setting alone cannot verify either outcome. Keep the invitation route available to existing testers. No fallback address has been verified. If a private route is unavailable, withhold sensitive details and keep them out of public issues.
+[GitHub private vulnerability reporting](../SECURITY.md) is enabled for the public repository. Verify the route before launch without using a real vulnerability or household details.
 
-Before announcing an installer, verify private intake end to end. For a fallback contact, designate a monitored address. With authorisation, send a harmless reference number from an external account and verify private receipt and reply before listing it. Keep personal addresses and test records private. [GitHub reporting setup](https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/configure-vulnerability-reporting/configure-for-a-repository)
+1. Ask an authorised tester outside the repository team to open the private form. Use a harmless, unique test reference. Have the sender confirm GitHub accepted it for this repository.
+2. Match that reference in the maintainer’s private advisory queue and separately in the notification inbox. A missing report leaves submission unresolved. If the report is present but the alert is missing, check the repository’s security alerts and the maintainer’s notification routing.
+3. Acknowledge the test privately, confirm the sender received the reply and close the test without publishing it. Record only the outcome and time privately. Confirm who monitors new reports and which versions receive fixes.
+
+No fallback address has been verified. Before listing one, designate a monitor and, with authorisation, verify private receipt and reply from an external account. Keep personal addresses and test records private. [GitHub reporting setup](https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/configure-vulnerability-reporting/configure-for-a-repository)
 
 ## What still needs verification
 

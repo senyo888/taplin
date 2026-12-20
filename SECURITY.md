@@ -4,7 +4,7 @@
 
 ## Where to report
 
-Sign in to GitHub and open [Report a vulnerability](https://github.com/senyo888/taplin/security/advisories/new) under **Security → Advisories**. Check that the report is private and addressed to the Taplin maintainers before sharing a minimal example.
+Sign in to GitHub and open [Report a vulnerability](https://github.com/senyo888/taplin/security/advisories/new) under **Security → Advisories**. Check that the report is private and addressed to `senyo888/taplin` before sharing a minimal example. Keep GitHub’s confirmation and use the same private thread for follow-up.
 
 If the form is unavailable and you received a private test kit, contact the maintainer privately through the channel that supplied it. There is no verified fallback email address.
 
@@ -18,6 +18,10 @@ Omit home addresses and URLs, account or device identifiers, tokens, chat text, 
 
 ## Version coverage and response
 
-There is no public release or supported release series yet. The maintainer should acknowledge reports privately, assess affected versions, reproduce with synthetic data, test a repair and its failure cases, and agree on disclosure and recovery guidance with the reporter.
+The Taplin maintainer monitors GitHub’s private vulnerability reports. You can report a concern about any version, including a preview or an older installation.
+
+**Security fixes target the latest stable Taplin release**, starting with 1.0.0. No stable release has been published yet. Older versions and previews have no guaranteed backports.
+
+The maintainer will acknowledge reports privately, assess affected versions, test a repair with synthetic data and coordinate disclosure and recovery guidance with the reporter. Response and repair times depend on the issue.
 
 [Data handling](docs/privacy.md) · [Ordinary support](SUPPORT.md)

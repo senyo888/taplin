@@ -2,8 +2,16 @@
 
 ## Unreleased
 
-- Retired the Marketplace branch preview. New installs and reinstalls will resume with the first stable release. [Keep an existing preview installed](docs/migration.md#backup-and-recovery-for-both-builds) if you still use it.
-- A card can now resume after **Save → Done** when Home Assistant moves it out of the editor without another state update. A stale session leaves the card paused.
+### Taplin 1.0.0 highlights
+
+- Give Bubble, Sprout or Ember a [card or a floating home](docs/installation.md). Play with your pet without setting up chat, or connect a [Home Assistant text assistant](docs/installation.md#what-you-need-for-chat).
+- Push, pull or flick a floating pet. Try pointer tracking or, on a compatible iPhone or iPad over HTTPS, [Follow tilt](docs/usage.md#look-this-way).
+- [Invite a friend](docs/tour.md#invite-a-friend) from Codex Pets, bring your own pair of files or answer Pocket Santa’s knock. Ending a visit brings back your regular pet.
+
+### Installation and recovery
+
+- The Marketplace branch preview has ended. New installs and reinstalls will open with the first stable release for Home Assistant 2026.12.2 or later. [Keep an existing preview installed](docs/migration.md#backup-and-recovery-for-both-builds) and skip updates labelled with a commit ID.
+- Fixed a card that could stay paused after **Save → Done**. It now resumes once Home Assistant confirms the current session.
 
 ## Preview changes
 

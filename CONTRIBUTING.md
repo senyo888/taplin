@@ -1,6 +1,8 @@
 # Contributing to Taplin
 
-Taplin is available as a release candidate. Please agree the scope with the maintainer before contributing. Original software uses [MIT](LICENSE). [Pet artwork and profiles](THIRD_PARTY_NOTICES.md) have separate credits. Agree on rights before submitting other material.
+The source is public. The Marketplace preview has ended. To test changes, [build and run Taplin offline](docs/development.md#build-and-inspect).
+
+Please agree the scope with the maintainer before contributing. Original software uses [MIT](LICENSE). [Pet artwork and profiles](THIRD_PARTY_NOTICES.md) have separate credits. Agree on rights before submitting other material.
 
 ## Work locally
 
