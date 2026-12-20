@@ -2,7 +2,7 @@
 
 ## Current maintenance brief
 
-[D86 and D87](decisions.md) cover public branch installation and hosted protections. Keep manual builds in `build/` and the complete verified branch package in `dist/`. The [signed-in installation trial](validation.md#public-marketplace-installation) distinguishes public RC2 from the locally tested RC3 card repair. Repeat the installer test on the promoted repair. Follow the [promotion sequence](publication.md#promotion-checks) before advancing a candidate. A [release decision](distribution.md#promotion-sequence) remains separate.
+[D86–D88](decisions.md) cover public branch installation and hosted protections. Keep manual builds in `build/` and the complete verified branch package in `dist/`. The [signed-in installation trial](validation.md#public-marketplace-installation) passed on public RC3. Check [tag protection](publication.md#tag-protection) and confirm [private report delivery](publication.md#private-reporting) before launch. Follow the [promotion sequence](publication.md#promotion-checks) before advancing a candidate. A [release decision](distribution.md#promotion-sequence) remains separate.
 
 For 5.24a, follow [D83 and D84](decisions.md), the [promotion checks](publication.md#promotion-checks), [reporting checks](publication.md#private-reporting) and [artwork register](brand.md). Verify the actual branch rules and intake before relying on them. A local run cannot establish hosted enforcement.
 

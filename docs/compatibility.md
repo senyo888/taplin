@@ -8,8 +8,8 @@ The [public repository trial](validation.md#public-marketplace-installation) use
 
 | Surface | Observed | Still open |
 | --- | --- | --- |
-| Public RC2 · `583c774` | Signed-in **Add from link**, Dashboard detection, 19 files, sidebar, resident assignment, uninstall and reinstall. A new web folder needed one Core restart. A newly saved card could stay paused until reload. | [Card repair](troubleshooting.md#installation) on the public branch, real update offer and default listing |
-| Local RC3 · card repair | Both engines showed one pet immediately after Save and Done. Five installation checks passed. The pet returned after reload and another edit. The original RC2 installation and settings were restored. | Public delivery of the repaired source, physical devices, real assistants and sustained use on this build |
+| [Public RC3](validation.md#public-marketplace-installation) · `babd73b` | Signed-in custom installation, 19 files and five checks passed. WebKit and Chromium showed one pet immediately after Save and Done. Reinstall preserved two cards and the floating assignment. The [first web folder](troubleshooting.md#installation) needed one Core restart. | Physical devices, real assistants, sustained use on this build and tagged release delivery |
+| Earlier RC2 · `583c774` | Public installation, sidebar and assignment passed. A newly saved card could stay paused until reload. The local RC3 trial restored the RC2 installation and settings. | Use RC3 for the card repair. Real update offers require a published predecessor. |
 | [Sidebar manager](validation.md#sidebar-manager) | Disposable Core 2026.12.2, Marketplace preview, native card editor, interrupted setup, admin and resident checks, restart, removal and re-addition | Physical Companion, customised kiosk menus, other Core versions and concurrent edits |
 
 ## Previous installer and browser trials
