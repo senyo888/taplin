@@ -6,7 +6,7 @@
 
 Taplin is an independent community project for Home Assistant.
 
-> **Release candidate** · [Try the preview in Home Assistant Marketplace](docs/installation.md#custom-marketplace-repository) using **Add from link**. There’s no stable release or default listing yet. [Take the tour](docs/tour.md) or [try Taplin offline](docs/development.md#build-and-inspect).
+> **Coming with Taplin 1.0.0** · Marketplace will offer stable releases only. The preview has ended. [Take the tour](docs/tour.md) or [try Taplin offline](docs/development.md#build-and-inspect).
 
 ## A family favourite
 
@@ -32,7 +32,7 @@ You’ll need **Home Assistant 2026.12.2 or later** and an administrator to set 
 
 **To chat, Taplin needs a text assistant configured in Home Assistant.** Both cards and floating pets can use built-in Assist or an AI assistant allowed for your account. Built-in Assist works without a ChatGPT account.
 
-Home Assistant loads the Taplin module across dashboards. Only the views you configure show a pet. For an isolated trial, use a separate test instance. [Install from a GitHub link](docs/installation.md#custom-marketplace-repository), then choose where your pet lives.
+Once 1.0.0 is available, [install Taplin through Marketplace](docs/installation.md#custom-marketplace-repository) and choose where your pet lives. Home Assistant loads the module across dashboards. Only the views you configure show a pet.
 
 - **Floating** · [Add Taplin to the sidebar](docs/installation.md#add-taplin-to-the-sidebar) from the card editor. Once the manager is ready, cancel the unused card. In the sidebar choose **Taplin → Start setup** to assign a pet to a person and dashboard.
 - **In a card** · [Save a card](docs/installation.md#add-your-first-card) for a pet in a lakeside scene. The light at the bottom left opens settings.

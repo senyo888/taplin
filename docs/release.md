@@ -1,6 +1,6 @@
 # Taplin 1.0.0 · A pet is for dashboards, not just for Christmas
 
-**Draft only.** The [custom Marketplace repository](installation.md#custom-marketplace-repository) offers a preview. Version 1.0.0 has not been released.
+**Draft only.** Version 1.0.0 is unpublished. The [custom Marketplace repository](installation.md#custom-marketplace-repository) is reserved for stable releases.
 
 ## Short description
 
@@ -38,7 +38,7 @@ Follow the [promotion sequence](distribution.md#promotion-sequence) before using
 | --- | --- |
 | First route | Marketplace custom repository, Dashboard category. Default catalogue submission comes later. |
 | Intended deliverable | A Marketplace dashboard plugin with three residents, seven year-round visitors and Pocket Santa as a special guest. The [verified ZIP](marketplace-zip.md) is a private preview. |
-| Known limits | Requires Core 2026.12.2 or later. [Private Linux trials](installer-trial.md) covered local release fixtures. The [public branch trial](validation.md#public-marketplace-installation) covered RC2. Repeat it on the promoted repair. A tagged download and real update offer remain unverified. Media permissions, tilt and keyboard behaviour vary. |
+| Known limits | Requires Core 2026.12.2 or later. [Private Linux trials](installer-trial.md) covered local release fixtures. The [public branch trial](validation.md#public-marketplace-installation) covered RC2 and RC3 before the preview ended. A tagged download and real update offer remain unverified. Media permissions, tilt and keyboard behaviour vary. |
 | First installation | [Add the custom Dashboard repository](installation.md#custom-marketplace-repository), install Taplin, [add the manager](sidebar.md), verify the five checks and test a standalone card separately. Confirm removal and recovery separately. |
 | Credits | [MIT software](../LICENSE) · [Pet artwork and profiles](../THIRD_PARTY_NOTICES.md) under CC BY 4.0 · [Brand assets](brand.md) |
 

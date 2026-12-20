@@ -1,6 +1,6 @@
 # Preparing the public repository
 
-**Branch preview.** This checklist covers the first custom Dashboard repository. No stable release is available. Use the [distribution sequence](distribution.md#promotion-sequence) for decisions about visibility, releases and a later catalogue listing.
+**Stable releases only.** [D89](decisions.md) closes the branch preview. Keep the public repository available for review. Follow the [distribution sequence](distribution.md#promotion-sequence) for the first release and any later catalogue listing.
 
 ## Public repository details
 

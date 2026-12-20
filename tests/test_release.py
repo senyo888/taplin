@@ -62,6 +62,10 @@ class Versions(unittest.TestCase):
         validate = release["validate"]
         validate("1.0.0", "1.0.0-rc.1", "refs/tags/1.0.0")
         validate("1.0.0", None, "refs/heads/develop")
+        for version in ["1.0.0-beta.2", "1.0.0-rc.3"]:
+            validate(version, None, "refs/heads/develop")
+            with self.subTest(version=version), self.assertRaises(ValueError):
+                validate(version, None, "refs/tags/" + version)
         for ref in ["refs/tags/1.0.1", "refs/tags/v1.0.0", "refs/tags/1.0.0/next"]:
             with self.subTest(ref=ref), self.assertRaises(ValueError):
                 validate("1.0.0", None, ref)
