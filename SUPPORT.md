@@ -1,6 +1,6 @@
 # Get help with Taplin
 
-Taplin is available as a release candidate. For questions about setup, start with the symptom below. For an ordinary bug, [search existing issues](https://github.com/senyo888/taplin/issues) before opening a report.
+**Waiting to install?** The Marketplace preview has ended. New installations and reinstalls open with the first stable release. If you already have the preview, keep it installed, [back it up](docs/migration.md#backup-and-recovery-for-both-builds) and skip updates labelled with a commit ID.
 
 **A chat, pet or account appeared where it shouldn’t?** Stop there and [report the concern privately](SECURITY.md). Keep the details out of public issues, comments and screenshots.
 
@@ -18,12 +18,12 @@ Taplin is available as a release candidate. For questions about setup, start wit
 
 ## Report a reproducible problem
 
-Use the [behaviour report](.github/ISSUE_TEMPLATE/bug_report.md) for an ordinary bug. A short example with a built-in pet on a test tab is usually enough.
+[Search existing issues](https://github.com/senyo888/taplin/issues) before opening a [behaviour report](https://github.com/senyo888/taplin/issues/new?template=bug_report.md). A short example with a built-in pet on a test tab is usually enough.
 
 > On a phone in portrait, I added Sprout to a Sections card. After saving and leaving edit mode I expected the settings light at the bottom left. The pet appeared but the light was missing.
 
 Include version numbers, browser or app, installation route, layout, and whether you used an administrator or resident account. Distinguish a physical device from a simulation. Say whether you saw the pet, the light or the paw and when the problem began.
 
-Leave out real names, addresses, account IDs, dashboard exports, backups, credentials, messages, imported files, raw logs and screenshots of your home. For an idea, describe [what you want to do](.github/ISSUE_TEMPLATE/feature_request.md) with a fictional example.
+Leave out real names, addresses, account IDs, dashboard exports, backups, credentials, messages, imported files, raw logs and screenshots of your home. For an idea, describe [what you want to do](https://github.com/senyo888/taplin/issues/new?template=feature_request.md) with a fictional example.
 
 [Installation](docs/installation.md) · [Tour](docs/tour.md) · [Compatibility](docs/compatibility.md) · [Privacy](docs/privacy.md)

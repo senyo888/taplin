@@ -19,10 +19,14 @@ At dashboard size, use the grey **speech-bubble paw** from the same artwork. Lea
 | Where | Origin and treatment |
 | --- | --- |
 | Logo, compact paw and settings light | Taplin project artwork. The compact dashboard control omits the house. Keep the mark distinct from third-party logos. |
-| [Installation diagram](assets/custom-route.svg) and [settings map](assets/settings-map.svg) | Illustrated instructions. The dotted rings mark where to tap. The Marketplace route is a plan until verified on a public install. |
+| [Installation diagram](assets/custom-route.svg) and [settings map](assets/settings-map.svg) | Illustrated instructions. The dotted rings mark where to tap. The [Marketplace trial](validation.md#public-marketplace-installation) verified the setup steps on the former branch preview. |
 | [Card](installation.md#add-your-first-card), [picker](tour.md#try-a-different-pet), [visiting friend](tour.md#invite-a-friend), [assistant selector](installation.md#start-a-chat-or-let-your-pet-roam) and [chat](tour.md#try-a-conversation) | Synthetic dashboard captures. The [lake scene](../src/scenery.js) is drawn by Taplin. Screenshots show scaled frames from the credited pet sheets. The welcome page, installation check and manager also use test data. |
 | [Ember fixture](pets.md#provenance) | Published sheet and a shortened sample manifest. Retain the [published source credit](../THIRD_PARTY_NOTICES.md). |
 | Residents, visitors and [Pocket Santa](tour.md#answer-a-knock) | The managed package carries 11 sheets and seven previews. The [notices](../THIRD_PARTY_NOTICES.md) identify the revisions, creators, licence, profile changes and display crops. The seasonal door is original to Taplin. |
+
+## Release artwork
+
+The [1.0.0 header](release.md#candidate-review) shows Bubble, Sprout and Ember welcoming Pocket Santa. Its still shows the same gift reveal for people who prefer reduced motion. Both use original poses by Senyo via Codex Pets, cropped, scaled and arranged in a fictional winter dashboard scene. The animation sequences those poses. Keep [all four source credits](../THIRD_PARTY_NOTICES.md) and the [CC BY 4.0 licence](https://creativecommons.org/licenses/by/4.0/) with the release notes.
 
 ## Distribution scope
 

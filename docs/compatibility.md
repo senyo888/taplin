@@ -6,7 +6,7 @@ Evidence through 20 December 2026. The [installer manifest](../hacs.json) requir
 
 The public branch preview has ended. These results describe earlier test installations. Verify the actual release ZIP separately when it becomes available.
 
-The [public repository trial](validation.md#public-marketplace-installation) used disposable Core 2026.12.2 with frontend 20261125.5, WebKit and Chromium. The installer downloaded the branch preview. The repair was then tested from a local package. Neither trial used a published release.
+The [signed-in Marketplace trials](validation.md#public-marketplace-installation) used disposable Core 2026.12.2 with frontend 20261125.5, WebKit and Chromium. We reproduced the card issue on RC2, tested a local repair, then installed RC3 from the public branch and verified the fix. Release ZIP delivery still needs a separate check.
 
 | Surface | Observed | Still open |
 | --- | --- | --- |
