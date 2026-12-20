@@ -6,8 +6,8 @@ import runpy
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = "1.0.0-rc.3"
-LAUNCHER = "fa7ec9aef052e32d5fd1fbdf758aee68fb3a9e5302acd7f63e75927a03a46df4"
+VERSION = "1.0.0-rc.4"
+LAUNCHER = "9ab95491ce7b7583af26edf63a9875b3ea5620e57415104a90e21d8348a662ad"
 
 
 def pins():

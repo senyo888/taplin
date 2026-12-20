@@ -10,6 +10,21 @@ If you opened an existing card for editing, **Save** any changes you want to kee
 
 A customised sidebar can hide an entry. Check the native sidebar or open the path `/taplin-manager/start` as an administrator. A separate kiosk menu may need its own shortcut.
 
+## Dashboard icons
+
+Open a dashboard that loads Taplin, then search for **Taplin** in Home Assistant’s icon picker. Choose a named result. You can use either icon on your own cards and dashboards.
+
+| Dashboard in Settings → Dashboards | Default icon | Purpose |
+| --- | --- | --- |
+| **Taplin** | `taplin:speech-paw` | The optional administrator sidebar entry for setup and management. |
+| **Taplin settings** | `taplin:home` | Stores [floating assignments](settings-recovery.md). It stays out of the sidebar. Keep this dashboard even if you remove the manager. |
+
+An older **Taplin settings** entry can have a blank icon. You can leave it blank or edit just its icon in **Settings → Dashboards** and choose `taplin:home`. Leave its address, visibility and contents unchanged.
+
+Keep the speech paw on the **Taplin** manager. Taplin checks this icon along with the rest of the manager before offering to change or remove it.
+
+The icons load with Taplin. If the picker opened first and the names are missing, reload on a dashboard and open the picker again.
+
 ## Resume setup
 
 Return to the same card editor. Choose **Manage sidebar entry**, or **Add Taplin to sidebar** if the entry has yet to appear. Both check the existing dashboard before offering a change.

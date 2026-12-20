@@ -35,6 +35,8 @@ function configureManagedOverlays() {
   if (new URL(import.meta.url).origin !== location.origin || !/^https?:$/.test(location.protocol) ||
       window !== window.top || customElements.get('taplin-view') !== TaplinView ||
       !(customElements.get('tapling-view')?.prototype instanceof TaplinView)) return;
+  // Register before HA opens its first picker, even for a card-only install.
+  try { registerTaplinIcons(); } catch { /* Host registry unavailable. */ }
   let timer, pending, binding, running, retryAt = 0;
   // A timed-out callWS may still be held by its connection. Allow one
   // replacement read, then wait for a slot or a different connection.
@@ -85,9 +87,6 @@ function configureManagedOverlays() {
     const route = location.pathname;
     const aliases = policy && viewAliases(route,policy.group,policy.residents,policy.admins);
     const resolved = running?.resolvedRoute;
-    if (policy?.sidebar && !binding?.sidebar) {
-      try { registerSpeechPaw(); } catch { /* Keep native icons available. */ }
-    }
     if (running && policy && binding.ownerId === item.owner && Boolean(binding.aliases) === Boolean(aliases) &&
         managedAssignment(binding.policy,session,resolved) === managedAssignment(policy,session,resolved)) {
       // Even when the current rule is unchanged a later reorder must
@@ -101,7 +100,7 @@ function configureManagedOverlays() {
     }
     running?.stop();
     running = undefined;
-    binding = {...session,ownerId:item.owner,policy,aliases,sidebar:policy?.sidebar,expires:session.started+40000};
+    binding = {...session,ownerId:item.owner,policy,aliases,expires:session.started+40000};
     if (!item.revision) {
       floatingStatus = 'No saved floating setup found. An administrator can restore a backup in Set up Taplin.';
       return;

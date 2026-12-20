@@ -4,6 +4,8 @@
 
 At dashboard size, use the grey **speech-bubble paw** from the same artwork. Leave the house off the floating view and overlay control so the tail stays legible. Keep the coloured status light beside the paw. Leave the background transparent, including on hover. Keep the keyboard focus outline visible. The card keeps just its bottom-left light. Use the full-colour house beside the titles in settings, the picker and pet profiles. See [D36](decisions.md) and [view controls](lab.md#view-controls).
 
+Home Assistant colours both [dashboard icons](sidebar.md#dashboard-icons) to match the theme. The compact icon uses the speech paw alone. The house uses the same four toes, pad and tail as a transparent cutout.
+
 | Asset | Use |
 | --- | --- |
 | [Master SVG](assets/taplin.svg) | Scale the original square artwork with its transparent margin. Keep all four toes, the longer tail and the blue house. |
