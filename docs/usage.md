@@ -89,6 +89,8 @@ Open the paw or the card light, then **Pet and movement → More pets → Codex 
 
 Visits have no timer. They stay in this app or browser for this Home Assistant address and account until replaced, removed or cleared by browser storage management. Another device or browser needs its own invitation. A custom view needs the [local catalogue](lab.md#local-pet-catalogue) enabled for visiting friends.
 
+The bundled friends come from a [specific Codex Pets revision](../THIRD_PARTY_NOTICES.md). A newer download can look different. To try it, choose **Local files** and select both files from the same download. Previewing the pair leaves your saved visitor in place.
+
 **Coming home.** If the app uses a different address while you're away, you may see your regular pet. Once the app reconnects to the original Home Assistant address, open the same tab with the same account. Your saved guest returns automatically. You don't need to invite them again. If you use the same address everywhere, your guest can travel with you.
 
 **If a guest is missing** — Check the Home Assistant address, account and tab first. If you see **Checking saved pet…**, let the picker finish. If only the guest artwork is unreadable, Taplin can show your regular pet. Reopen that view to try again. Use **Manage visit → End visit** only if you want the guest to leave. Keep your app data intact.

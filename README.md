@@ -71,7 +71,7 @@ Opening chat sends no prompt. **Send** or Enter submits your message. With a sav
 
 Meet seven visiting friends from [Codex Pets](https://github.com/senyo888/codex-pets) right in the picker. Taplin keeps your usual pet saved while a friend takes its place.
 
-From the paw or settings light, open **Pet and movement → More pets → Codex Pets**. Try **Say hello** and choose **Invite to stay**.
+From the paw or settings light, open **Pet and movement → More pets → Codex Pets**. Try **Say hello** and choose **Invite to stay**. If you already have a visitor, **Replace friend** ends their visit on every view hosting them.
 
 One visitor can stay per account, browser and Home Assistant address. **Manage visit** lets you take your guest to another view, return to your regular pet here or end the visit everywhere in this browser. [See the illustrated walkthrough](docs/tour.md#invite-a-friend) · [How visits are saved](docs/usage.md#invite-a-friend)
 
@@ -79,7 +79,7 @@ One visitor can stay per account, browser and Home Assistant address. **Manage v
 
 From 1 December to 5 January, look for a **Knock knock** speech bubble. Tap your pet for a clue, then choose **Open paw → Open the door**. Or go straight to **Pet and movement → Special guest** to meet Pocket Santa. Choose **See the gift** for a surprise.
 
-**Invite Pocket Santa** uses the same visitor slot. He can stay past January. To send him home at any time, select **Manage visit → End visit** and confirm. [Answer the door](docs/tour.md#answer-a-knock)
+Choose **Invite Pocket Santa**, or **Replace friend** if someone is already visiting. He can stay past January. To send him home at any time, select **Manage visit → End visit** and confirm. [Answer the door](docs/tour.md#answer-a-knock)
 
 ### Custom pets
 
@@ -94,6 +94,8 @@ You can also pick a ready-made pet from [Codex Pets](https://github.com/senyo888
 3. Preview your pet. Choose **Adopt pet on this browser** to keep it on this view, or **Invite friend** to preview a visit. Confirm with **Invite to stay**. If someone is already visiting, **Replace friend** ends the previous visit on every view hosting that guest.
 
 Your choice stays with your account in this browser or app at this Home Assistant address. Keep both files if you want to bring the same pet to another device.
+
+**Could your pet knock on someone’s door?** [Submit it to Codex Pets](https://github.com/senyo888/codex-pets/issues/new?template=add-your-pet.yml) and include an optional [Special Guest request](https://senyo888.github.io/codex-pets/taplin/#special-guest). If you’ve already submitted your pet, comment on the original issue. Submissions are public. Taplin chooses guests separately from catalogue listings.
 
 ## Help and support
 

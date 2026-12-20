@@ -3,7 +3,7 @@ name: Feature idea
 about: Suggest an improvement to the dashboard experience
 ---
 
-> **Security or privacy concern?** Follow the private reporting instructions in the repository’s `SECURITY.md`. Keep the details out of this issue.
+> **Security or privacy concern?** Stop here and [report it privately](https://github.com/senyo888/taplin/security/advisories/new). If the form is unavailable, follow [Taplin’s security policy](https://github.com/senyo888/taplin/blob/main/SECURITY.md). Keep the details out of this public issue.
 >
 > Use a fictional example. Omit real names, home URLs, account IDs, chat text, screenshots, logs, exports, pet files and credentials.
 

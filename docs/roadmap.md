@@ -115,7 +115,9 @@ A read-only browser projection helps test layout compatibility. It cannot establ
 | Slice | Evidence and remaining decisions |
 | --- | --- |
 | 5.27 · Public preview | [Signed-in installation and recovery](validation.md#public-marketplace-installation) passed on disposable Core, including the promoted RC3 card repair. |
-| 5.28 · Repository safeguards | [Accepted and blocked PRs](publication.md#promotion-checks) verified. [Tag protection](publication.md#tag-protection) active. Confirm [private intake and notification delivery](publication.md#private-reporting) and supported versions before launch. |
-| 5.29 · Launch materials | Align the [guide](installation.md), [compatibility record](compatibility.md), changelog, release draft, credits and companion site. Keep preview and release claims distinct. |
+| 5.28 · Repository safeguards | [Accepted and blocked PRs](publication.md#promotion-checks) verified. [Tag protection](publication.md#tag-protection) active. |
+| 5.28a · Private reporting | The maintainer monitors reports and supports the [latest stable release](../SECURITY.md#version-coverage-and-response) from 1.0.0. Verify [submission, notification and private reply](publication.md#private-reporting) before launch. |
+| 5.29 · Launch materials | Prepare the [guide](installation.md), [compatibility record](compatibility.md), [changelog](../CHANGELOG.md), [release draft](release.md) and [credits](brand.md#release-artwork). |
+| 5.29a · Launch wording | Align Taplin and Codex Pets across the repository, site and wiki. Keep the preview closure visible until a signed-in installation of the stable release passes. |
 | 5.30 · Release decision | Reconcile the exact proposed source, installer, independent reviews, device results, observation interruptions, known limits and recovery. Record the revision covered by each check. |
 | 5.31 · Publish and verify | Only after explicit approval, build the full version from `main`, publish the verified release and test the signed-in download. Default catalogue submission is separate. |
