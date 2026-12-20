@@ -9,7 +9,7 @@ checks = runpy.run_path(str(ROOT / "scripts/check_package.py"))
 
 def panel_candidate():
     checks["verify"](ROOT)
-    return checks["read_regular"](ROOT, "dist/taplin.js")
+    return checks["read_regular"](ROOT, "build/taplin.js")
 
 
 if __name__ == "__main__":

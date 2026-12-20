@@ -1,6 +1,6 @@
 # Distribution and release gates
 
-**Source preview.** [D85](decisions.md) covers repository visibility and RC1 promotion. Public installation and a versioned release remain separate steps.
+**Branch preview.** [D86](decisions.md) covers distribution from the default branch. A versioned release remains a separate step.
 
 ## One Marketplace plugin
 
@@ -13,7 +13,7 @@ The [built-in Marketplace](https://www.home-assistant.io/integrations/marketplac
 | Repository | `senyo888/taplin`, default branch `main`. Check name collisions and rights again before public use. |
 | Manifest | Root [hacs.json](../hacs.json) names Taplin and `taplin.js`. The minimum is Core 2026.12.2. The [Linux trial](installer-trial.md) covers acceptance on that version and refusal by an older installer. Keep integration-only metadata out. |
 | Artifact | The private candidate is one [verified taplin.zip](marketplace-zip.md) containing a managed launcher, 11 sheets and seven previews. Record the toolchain, source revision, manifest, archive digest and member hashes. The manual loader alone cannot reproduce this install. |
-| Discovery | Before release-based discovery, verify the supported branch or distribution-folder route with real built bytes. Resolve the current ignored `dist/` policy explicitly if a branch artifact is needed. Never add an empty module to satisfy validation. |
+| Discovery | [D86](decisions.md) enables a complete branch installation from `dist/`. Verify the public files against the approved RC package. |
 | Install | Expect Marketplace to serve `/local/community/taplin/taplin.js` with versioning. Verify the actual installed path. Check YAML-managed resources separately. Avoid duplicate entries. Test existing HACS resources for migration only. |
 | Multi-file builds | The split ZIP installed on Core 2026.12.2 without a standalone asset. Verify the full contents before distribution. Keep the embedded module as a comparison fixture pending a format decision. |
 
@@ -29,7 +29,13 @@ The [5.2e offline comparison](packaging.md) measured the current full catalogue,
 
 The [5.2i delivery comparison](delivery.md) and [5.2j Linux trial](installer-trial.md) favour a single ZIP for Marketplace. Give changed bytes a new version. Verify every file and compressed copy on disk and over HTTP. Check the actual registration separately. A valid archive with missing artwork can install successfully and a warm browser can hide the omission. Include a fresh profile and a returning profile after upgrades and repairs. Verify release-backed discovery after publication and before announcing availability.
 
-The repository projection stays outside Git. No default branch artifact, public release, store validation or catalogue entry is implied. Decide the delivery route before publishing. Once the release is available, compare the discovered files against the candidate digests. Verify rule retention across installation, updates, recovery and removal independently from a successful card check.
+## Branch installation
+
+The default branch ships the verified 1.0.0-rc.2 launcher, 11 sheets and seven thumbnails together. The single-file experiment above remains outside Git. Do not add the manual build, preview, test data or ZIP to `dist/`. Branch files can reach users before a release is published. A branch update can change the installed files even when no tag exists.
+
+Core 2026.12.2 uses the seven-character commit abbreviation as its cache key on the default branch. Taplin recognises that format only on the normal local resource URL. It checks the current registration and compares the freshly served launcher to the running module before setup and saving. The short ID alone cannot prove which bytes are running. Release URLs still require the exact embedded version.
+
+For a new build, review the inputs, advance the candidate version and verify the [release set](marketplace-zip.md#versioned-rehearsal) privately. Populate a clean `dist/` with the exact verified ZIP members. Update the version and reviewed launcher SHA-256 in [check_dist.py](../scripts/check_dist.py). Run the [local checks](development.md#build-and-inspect) and the hosted compatibility checks. Compare the installed and served files again after promotion. Retain the complete previous package for recovery.
 
 ## Offline package check
 

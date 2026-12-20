@@ -6,7 +6,7 @@ import re
 from tempfile import TemporaryDirectory
 
 root = Path(__file__).resolve().parents[1]
-out = root / "dist"
+out = root / "build"
 notices = b"\n".join((root / name).read_bytes() for name in ("LICENSE", "THIRD_PARTY_NOTICES.md"))
 if b"*/" in notices:
     raise ValueError("Unsafe module notice")

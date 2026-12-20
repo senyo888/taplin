@@ -1,6 +1,6 @@
 # Install Taplin
 
-**Source preview.** You can [try Taplin offline](development.md#build-and-inspect) now. The Marketplace installer has yet to be released. The steps below describe the planned installation from a custom Dashboard repository. GitHub’s source ZIP cannot be used as the installer.
+**Release candidate.** The custom Dashboard repository includes the preview files on its default branch. There is no stable release or default listing yet. Branch updates can change the preview. Use a test dashboard or [try Taplin offline](development.md#build-and-inspect). GitHub’s source ZIP is not an installer.
 
 ![Planned custom installation. Add senyo888/taplin as Dashboard, install once, reload and open Taplin in Add card to set up the sidebar.](assets/custom-route.svg)
 
@@ -31,7 +31,7 @@ Already installed Taplin? [Connect your pet](#connect-the-pet-to-your-assistant)
 
 ## Custom Marketplace repository
 
-Once the trial opens, go to **Settings → Marketplace → Add from link**. Connect GitHub through Home Assistant if prompted. The [Marketplace custom repository flow](https://www.home-assistant.io/integrations/marketplace/#custom-repositories) requires a public project. Enter the following under **GitHub link**.
+For the branch preview, go to **Settings → Marketplace → Add from link**. Connect GitHub through Home Assistant if prompted. The [Marketplace custom repository flow](https://www.home-assistant.io/integrations/marketplace/#custom-repositories) requires a public project. Enter the following under **GitHub link**.
 
 ```text
 https://github.com/senyo888/taplin
@@ -76,7 +76,7 @@ The example uses **1.0.0** as a rehearsal label. Compare the version on your scr
 | --- | --- |
 | Bubble, Sprout and Ember | All three resident sheets match. |
 | Visitors and previews | The seven friends, Pocket Santa and all seven previews match. |
-| Launcher and version | The displayed version matches the registration. The running launcher and freshly served file agree before and after the artwork checks. |
+| Launcher and version | A release registration matches the displayed version. A branch install uses the first seven characters of its commit ID in the registration and shows the build version in Taplin. The running launcher and freshly served file agree before and after the artwork checks. |
 | Floating setup | Taplin checks shared floating settings across views. Check individual assignments in [Manage Taplins](setup.md#manage-taplins). |
 | Text assistant listed | Taplin found a compatible assistant for the administrator. Verify resident choices separately. If this is the only failed check, you can still play with your pet. [Set up chat](#what-you-need-for-chat) and choose **Check again**. |
 

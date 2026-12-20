@@ -23,15 +23,15 @@ class PackageTests(unittest.TestCase):
         directory = TemporaryDirectory(dir=scratch)
         self.addCleanup(directory.cleanup)
         self.project = Path(directory.name)
-        for name in (*check["INPUTS"], "hacs.json", "dist/taplin.js", "dist/preview.html"):
+        for name in (*check["INPUTS"], "hacs.json", "build/taplin.js", "build/preview.html"):
             destination = self.project / name
             destination.parent.mkdir(exist_ok=True, parents=True)
             destination.write_bytes(check["read_regular"](ROOT, name))
-        self.module = self.project / "dist/taplin.js"
-        self.preview = self.project / "dist/preview.html"
+        self.module = self.project / "build/taplin.js"
+        self.preview = self.project / "build/preview.html"
 
     def test_exact_module_and_unrelated_files(self):
-        extra = self.project / "dist/other.js"
+        extra = self.project / "build/other.js"
         extra.write_bytes(b"unrelated")
         data = self.module.read_bytes()
         result = verify(self.project)
@@ -63,8 +63,8 @@ class PackageTests(unittest.TestCase):
                     self.assertEqual(target.read_bytes(), b"unrelated")
                     self.assertEqual(other.read_bytes(), b"original")
 
-    def test_build_rejects_linked_dist(self):
-        folder = self.project / "dist"
+    def test_build_rejects_linked_output_directory(self):
+        folder = self.project / "build"
         retained = self.project / "retained"
         folder.rename(retained)
         folder.symlink_to(retained, target_is_directory=True)

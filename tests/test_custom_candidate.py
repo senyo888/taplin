@@ -61,7 +61,7 @@ class CustomTests(unittest.TestCase):
         temp = TemporaryDirectory()
         self.addCleanup(temp.cleanup)
         self.root = Path(temp.name).resolve()
-        for name in (*kit["package"]["INPUTS"], "hacs.json", "dist/taplin.js", "dist/preview.html",
+        for name in (*kit["package"]["INPUTS"], "hacs.json", "build/taplin.js", "build/preview.html",
                      "scripts/start-here.html", "scripts/packaged-art.js", *sheets):
             dest = self.root / name
             dest.parent.mkdir(exist_ok=True, parents=True)
@@ -83,7 +83,7 @@ class CustomTests(unittest.TestCase):
             self.assertEqual(b64decode(encoded, validate=True), (ROOT / sheet).read_bytes())
             self.assertEqual([sha256(encoded[i:i+131072].encode()).hexdigest()
                               for i in range(0, len(encoded), 131072)], hashes)
-        self.assertEqual((self.root / "dist/taplin.js").read_bytes(), (ROOT / "dist/taplin.js").read_bytes())
+        self.assertEqual((self.root / "build/taplin.js").read_bytes(), (ROOT / "build/taplin.js").read_bytes())
 
     def test_reject_manifest_drift_or_sheet_corruption(self):
         manifest = self.root / "hacs.json"

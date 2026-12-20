@@ -25,7 +25,7 @@ class CandidateTests(unittest.TestCase):
         self.addCleanup(temp.cleanup)
         self.root = Path(temp.name)
         for name in (*kit["package"]["INPUTS"], "scripts/start-here.html", "hacs.json",
-                     "dist/taplin.js", "dist/preview.html", *sheets):
+                     "build/taplin.js", "build/preview.html", *sheets):
             dest = self.root / name
             dest.parent.mkdir(exist_ok=True, parents=True)
             dest.write_bytes(kit["read"](ROOT, name))
@@ -37,7 +37,7 @@ class CandidateTests(unittest.TestCase):
         data = self.build()
         (self.root / "dist/unrelated.txt").write_bytes(b"unrelated")
         self.assertEqual(data, self.build())
-        prefix = "www/taplin-" + sha256((self.root / "dist/taplin.js").read_bytes()).hexdigest()[:12] + "/"
+        prefix = "www/taplin-" + sha256((self.root / "build/taplin.js").read_bytes()).hexdigest()[:12] + "/"
         with ZipFile(BytesIO(data)) as z:
             self.assertCountEqual(z.namelist(), ["README.md", "START-HERE.html", "LICENSE", "CREDITS.md", "dashboard.yaml", "SHA256SUMS",
                                                   prefix + "taplin.js", *(prefix + Path(p).name for p in sheets)])
@@ -121,7 +121,7 @@ class CandidateTests(unittest.TestCase):
         self.assertEqual(kit["save"](self.root, data).read_bytes(), data)
 
     def test_profile_drift(self):
-        module = (self.root / "dist/taplin.js").read_bytes()
+        module = (self.root / "build/taplin.js").read_bytes()
         with self.assertRaises(ValueError):
             kit["verify_profiles"](module.replace(b"quiet companion", b"different companion"))
 

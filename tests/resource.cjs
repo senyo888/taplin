@@ -6,7 +6,7 @@ const path = require('node:path');
 const { chromium, matrix, moduleBytes, offlinePage, captures } = require('./offline.cjs');
 
 async function probe(browser) {
-  const source = fs.readFileSync(path.resolve(__dirname, '../dist/preview.html'), 'utf8');
+  const source = fs.readFileSync(path.resolve(__dirname, '../build/preview.html'), 'utf8');
   const scratch = path.resolve(__dirname, '../.tmp');
   fs.mkdirSync(scratch, { recursive: true, mode: 0o700 });
   const dir = fs.mkdtempSync(path.join(scratch, 'resource-'));

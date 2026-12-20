@@ -193,7 +193,7 @@ async function faults(browser) {
   const other = await page.context().newPage();
   const url = page.url();
   await other.route('**/*', route => route.request().url() === url ?
-    route.fulfill({ contentType: 'text/html', path: 'dist/preview.html' }) : route.abort());
+    route.fulfill({ contentType: 'text/html', path: 'build/preview.html' }) : route.abort());
   await other.goto(url);
   await mount(other);
   const second = controls(other);

@@ -155,7 +155,7 @@ async function contract(browser) {
   // The source template should direct people to the built preview instead of
   // displaying an inert dashboard. No external page may be requested.
   const source = pathToFileURL(path.resolve(__dirname, '../fixtures/dashboard.html')).href;
-  const preview = pathToFileURL(path.resolve(__dirname, '../dist/preview.html')).href;
+  const preview = pathToFileURL(path.resolve(__dirname, '../build/preview.html')).href;
   const p = await browser.newPage({ offline: true, serviceWorkers: 'block' });
   const requested = [];
   p.setDefaultTimeout(3200);

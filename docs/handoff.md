@@ -2,7 +2,7 @@
 
 ## Current maintenance brief
 
-[D85](decisions.md) authorises the public source preview and Marketplace validation. Verify RC1 on `develop` before promotion to `main`. The private review instructions below describe earlier stages. Keep the [release decision](distribution.md#promotion-sequence) separate.
+[D86](decisions.md) covers the public branch installation and validation. Keep manual builds in `build/` and the complete verified branch package in `dist/`. Check the [promotion sequence](publication.md#promotion-checks) before advancing a candidate. A [release decision](distribution.md#promotion-sequence) remains separate.
 
 For 5.24a, follow [D83 and D84](decisions.md), the [promotion checks](publication.md#promotion-checks), [reporting checks](publication.md#private-reporting) and [artwork register](brand.md). Verify the actual branch rules and intake before relying on them. A local run cannot establish hosted enforcement.
 

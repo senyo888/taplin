@@ -4,11 +4,12 @@ const assert = require('node:assert/strict');
 const {execFileSync} = require('node:child_process');
 const sprout = require('node:fs').readFileSync('dist/sprout-1afe0cd9d765.webp');
 const {matrix,moduleBytes} = require('./offline.cjs');
-const bytes = execFileSync('python3',['-IB','-c',
+const branch = process.argv.includes('--branch');
+const bytes = branch ? require('node:fs').readFileSync('dist/taplin.js') : execFileSync('python3',['-IB','-c',
   'import runpy,sys;sys.stdout.buffer.write(runpy.run_path("scripts/marketplace_zip.py")["candidate"]()[1]["taplin.js"])']);
 const version = bytes.toString().match(/const marketplaceVersion = '(.+)'/)[1];
 const origin = 'http://127.0.0.1';
-const url = '/local/community/taplin/taplin.js?v=123-' + version;
+const url = '/local/community/taplin/taplin.js?v=123-' + (branch ? '9a1d07c' : version);
 const create = 'lovelace/dashboards/create', save = 'lovelace/config/save';
 const publish = 'lovelace/dashboards/update', remove = 'lovelace/dashboards/delete';
 
@@ -253,6 +254,15 @@ async function exercise(browser,width,height,colorScheme,reduced) {
       await review();await createNow();await tool.waitFor({state:'detached'});
       await check([create]);
     } else {
+      if(branch){
+        await load();await review();await see('Add Taplin to the sidebar?');
+        await page.evaluate(()=>{test.wait='get_panels';});
+        await createNow();await page.waitForFunction(()=>test.release);
+        stale=true;
+        await page.evaluate(()=>{test.wait='';test.release();});
+        await see('Could not verify setup');await check([]);
+        stale=false;
+      }
       for(const reason of ['foreign','public','duplicate','changed','corrupt','recovery']){
         await load();
         stale=reason==='corrupt';
