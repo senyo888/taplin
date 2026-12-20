@@ -159,7 +159,8 @@ First test whether a positioned surface inside a supported card remains usable u
 | `src/assist/` | Separate native and optional text adapters, run identity, errors and cancellation |
 | `src/ui/` | Editor, translated labels and optional conversation view |
 | `tests/` and `fixtures/` | Independent examples, fake host and transport, lifecycle regression cases |
-| `dist/taplin.js` | Standalone module built from the [runtime sources](development.md#build-and-inspect). |
+| `build/taplin.js` | Standalone module built from the [runtime sources](development.md#build-and-inspect). |
+| `dist/taplin.js` | Managed [branch installation](distribution.md#branch-installation) with adjacent artwork. |
 
 These are planned divisions of responsibility. The [offline build](development.md) uses no package dependencies. Pin future dependencies, commit the lockfile and document supported versions. Never load third-party scripts at runtime.
 

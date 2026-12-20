@@ -74,6 +74,10 @@ async function inspectManager(read, signal, current, afterDelete) {
 // Do not let a registration switch during a dashboard read pass a write gate.
 async function managerState(read, signal, current, afterDelete) {
   const state = await inspectManager(read,signal,current,afterDelete);
+  if (marketplaceBranch()) {
+    const issue = await marketplaceBytes(new URL(import.meta.url),signal);
+    settingsRequire(!issue && current());
+  }
   const item = registeredModule(await read('lovelace/resources'),false);
   settingsRequire(item && current() && item.id === state.resource &&
     new URL(item.url,location.origin).href === import.meta.url);

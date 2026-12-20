@@ -1,7 +1,14 @@
-// Only the Marketplace ZIP includes this check. Compare the registration,
+// For both branch and release installations compare the registration,
 // executing build and freshly served bytes without importing a second module.
 // After an interrupted install, a cached module can be running under
 // another build's address. URL equality with the registry alone is insufficient.
+// Core uses the first seven hex digits of the installed commit for a
+// default-branch installation. That cache key is not a release version.
+// Check the served launcher against the running one before editing or saving.
+function marketplaceBranch() {
+  return /^\?v=[0-9]+-[0-9a-f]{7}$/.test(new URL(import.meta.url).search);
+}
+
 function marketplaceSetupIssue() {
   const url = new URL(import.meta.url);
   if (url.origin !== location.origin || url.pathname !== '/local/community/taplin/taplin.js' ||
@@ -9,7 +16,7 @@ function marketplaceSetupIssue() {
     return 'Reload Home Assistant. Check that there is only one Taplin resource from Marketplace.';
   }
   const version = /^\?v=[0-9]+-(.+)$/.exec(url.search)?.[1];
-  if (version !== marketplaceVersion) {
+  if (version !== marketplaceVersion && !marketplaceBranch()) {
     return 'The registered version differs from this window. Reload, then reinstall Taplin in Marketplace if needed.';
   }
 }

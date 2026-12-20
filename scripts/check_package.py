@@ -60,13 +60,13 @@ def verify(root: Path) -> dict[str, object]:
             or manifest.get("homeassistant") != MINIMUM_CORE
             or manifest.get("filename") != MODULE or manifest.get("content_in_root", False) is not False
             or manifest.get("zip_release", False) is not False):
-        raise ValueError("Expected one Taplin module under dist/")
+        raise ValueError("Expected the Taplin Dashboard manifest")
     inputs = {name: read_regular(root, name) for name in INPUTS}
     identity = sha256()
     for name, data in sorted({**inputs, "hacs.json": raw}.items()):
         identity.update(name.encode("utf-8") + b"\0" + sha256(data).digest())
-    module = read_regular(root, f"dist/{MODULE}")
-    preview = read_regular(root, f"dist/{PREVIEW}")
+    module = read_regular(root, f"build/{MODULE}")
+    preview = read_regular(root, f"build/{PREVIEW}")
     for name, expected in NOTICES.items():
         if sha256(inputs[name]).hexdigest() != expected:
             raise ValueError(f"Review changed notice before packaging {name}")
@@ -101,10 +101,10 @@ def verify(root: Path) -> dict[str, object]:
             dest.write_bytes(data)
         subprocess.run([sys.executable, "-I", "-B", "scripts/build.py"],
                        cwd=clean, check=True, capture_output=True, timeout=30)
-        if {p.name for p in (clean / "dist").iterdir()} != {MODULE, PREVIEW}:
+        if {p.name for p in (clean / "build").iterdir()} != {MODULE, PREVIEW}:
             raise ValueError("Unexpected clean build outputs")
         for name, data in ((MODULE, module), (PREVIEW, preview)):
-            if read_regular(clean, f"dist/{name}") != data:
+            if read_regular(clean, f"build/{name}") != data:
                 raise ValueError(f"{name} differs from a clean build")
     return {"filename": MODULE, "bytes": len(module), "sha256": sha256(module).hexdigest(),
             "preview_sha256": sha256(preview).hexdigest(), "inputs_sha256": identity.hexdigest()}

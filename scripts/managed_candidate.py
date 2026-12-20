@@ -103,12 +103,24 @@ def compose(module: bytes, *, split: bool, marketplace: bool = False) -> bytes:
         root = "  const root = view?.getRootNode()?.host;"
         change(root, root + "\n  if (admin !== true && (dashboard?.config?.taplin_sidebar ||\n"
                "      (root?.localName === 'hui-root' && root.lovelace?.config?.taplin_sidebar))) return false;")
-        # Version checks are local. Keep the existing live registration
-        # checks around every write, including recovery and Undo.
-        entry = "  function start(overview = false) {"
-        change(entry, entry + "\n    const issue = marketplaceSetupIssue();\n    if (issue) return stop(issue);")
-        send = "    const send = message => {"
-        change(send, send + "\n      settingsRequire(!marketplaceSetupIssue());")
+        # A branch URL identifies a commit, so compare actual bytes as well.
+        entry = "  function start(overview = false) {\n    load(async active => {"
+        change(entry, entry + """
+      const issue = marketplaceSetupIssue() || (marketplaceBranch() &&
+        await marketplaceBytes(new URL(import.meta.url),active));
+      active.throwIfAborted();
+      if (issue) return stop(issue);""")
+        # A dashboard read can span a branch update at the same resource URL.
+        # Recheck the bytes and registration just before each actual write.
+        change("    const send = message => {", """    const send = async message => {
+      settingsRequire(!marketplaceSetupIssue());
+      if (marketplaceBranch()) {
+        const issue = await marketplaceBytes(new URL(import.meta.url),active);
+        active.throwIfAborted();
+        if (issue) throw new Error(issue);
+        const item = registeredModule(await readActive('lovelace/resources'),false);
+        settingsRequire(item && item.id === expected.id && item.url === expected.resource);
+      }""")
         # Check every packaged file only on the administrator's explicit request.
         change("function quickStart(parent,", fragment("installation") + "\nfunction quickStart(parent,")
         section("  find('#disclosure').textContent = catalogue", "  next.hidden = hidden;\n  let job;",
@@ -133,13 +145,15 @@ def compose(module: bytes, *, split: bool, marketplace: bool = False) -> bytes:
                "function configureManagedOverlays() {\n  try { registerSpeechPaw(); } catch { /* Host registry unavailable. */ }")
     if "lovelace/resources/update" in source or "configureOverlays();" in source:
         raise ValueError("Unexpected manual writer or launcher")
+    if marketplace:
+        source = source.rstrip("\n") + "\n"
     return source.encode()
 
 
 def build(directory=None):
     # Both deliveries have the same settings implementation and licence notices.
     full = CUSTOM["candidate"](ROOT)["dist/taplin.js"]
-    split = read(ROOT, "dist/taplin.js")
+    split = read(ROOT, "build/taplin.js")
     files = {"taplin.js": compose(split, split=True), "embedded.js": compose(full, split=False)}
     if directory:
         directory.mkdir(mode=0o700, exist_ok=False)

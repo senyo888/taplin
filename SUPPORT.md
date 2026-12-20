@@ -1,6 +1,6 @@
 # Get help with Taplin
 
-Taplin is available as a source preview. For questions about setup, start with the symptom below. For an ordinary bug, [search existing issues](https://github.com/senyo888/taplin/issues) before opening a report.
+Taplin is available as a release candidate. For questions about setup, start with the symptom below. For an ordinary bug, [search existing issues](https://github.com/senyo888/taplin/issues) before opening a report.
 
 **A chat, pet or account appeared where it shouldn’t?** Stop there and [report the concern privately](SECURITY.md). Keep the details out of public issues, comments and screenshots.
 

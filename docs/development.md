@@ -6,15 +6,16 @@ Use Python 3.11+ with its standard library. The reference build used Python 3.14
 
 ```sh
 python3 -I -B scripts/build.py
-node --input-type=module --check < dist/taplin.js
+node --input-type=module --check < build/taplin.js
 python3 -I -B scripts/check_package.py
+python3 -I -B scripts/check_dist.py
 python3 -I -B tests/test_package.py
 python3 -I -B tests/test_prepare_pets.py
 ```
 
 The [package check](distribution.md#offline-package-check) reads the current outputs and runs the trusted local builder again in a temporary directory under `.tmp/`. It prints the module size and three SHA-256 digests. A mismatch leaves your original files intact for comparison. The package tests modify disposable copies only.
 
-Open `dist/preview.html` as a local file. [Try the controls](configuration.md). The build prints SHA-256 digests and overwrites only the two generated files under ignored `dist/`. The module opens with the [MIT licence](../LICENSE) and [pet credits](../THIRD_PARTY_NOTICES.md) in a comment. The builder checks the [master SVG](assets/taplin.svg) against its reviewed SHA-256 and checks the paw structure before embedding it in [the two icons](../src/brand.js). A change to the master requires review of the markup, both digest pins and how the compact paw renders. No image request is needed. See [the builder](../scripts/build.py) for the exact source order. A linked output or build directory stops the build before either file changes. The preview inlines this module verbatim. A separate script combines the same icons and conversation helper with [the synthetic view](../fixtures/dashboard.html), [demo assistant](../fixtures/assist.js) and [fake host](../fixtures/host.js). The build embeds the original [Ember sample and artwork](pets.md#provenance) only in the standalone preview. The module contains 11 pinned manifests, including the [renamed Bubble package](pets.md#launch-companions). Optional dashboard artwork is prepared separately. Its content security policy blocks external resources. External download links leave the demo in a new tab when activated. Keep the preview local. Use the module only in an authorised [isolated trial](lab.md).
+Open `build/preview.html` as a local file. [Try the controls](configuration.md). The build prints SHA-256 digests and overwrites only the two generated files under ignored `build/`. The module opens with the [MIT licence](../LICENSE) and [pet credits](../THIRD_PARTY_NOTICES.md) in a comment. The builder checks the [master SVG](assets/taplin.svg) against its reviewed SHA-256 and checks the paw structure before embedding it in [the two icons](../src/brand.js). A change to the master requires review of the markup, both digest pins and how the compact paw renders. No image request is needed. See [the builder](../scripts/build.py) for the exact source order. A linked output or build directory stops the build before either file changes. The preview inlines this module verbatim. A separate script combines the same icons and conversation helper with [the synthetic view](../fixtures/dashboard.html), [demo assistant](../fixtures/assist.js) and [fake host](../fixtures/host.js). The build embeds the original [Ember sample and artwork](pets.md#provenance) only in the standalone preview. The module contains 11 pinned manifests, including the [renamed Bubble package](pets.md#launch-companions). The tracked dashboard artwork lives in `dist/`. Its content security policy blocks external resources. External download links leave the demo in a new tab when activated. Keep the preview local. Use the module only in an authorised [isolated trial](lab.md).
 
 ### Custom repository rehearsal
 
@@ -29,7 +30,7 @@ node tests/custom-install.cjs
 node tests/resident-soak.cjs --custom
 ```
 
-The [builder](../scripts/custom_candidate.py) writes a private directory under ignored `local/`. The directory name includes the module and manifest hashes so a change in the required Core version preserves the earlier candidate. Its `hacs.json` and `dist/taplin.js` model the earlier single-file layout. The reported module digest identifies the one-file candidate. The working tree’s `dist/taplin.js` is still the manual build. Check the output path carefully.
+The [builder](../scripts/custom_candidate.py) writes a private directory under ignored `local/`. The directory name includes the module and manifest hashes so a change in the required Core version preserves the earlier candidate. Its `hacs.json` and `build/taplin.js` model the earlier single-file layout. The reported module digest identifies the one-file candidate. The working tree’s `build/taplin.js` is still the manual build. Check the output path carefully.
 
 The [browser test](../tests/custom-install.cjs) runs offline using the Playwright library described below. It simulates versioned resource paths, a configuration change and Undo, removal, restoration and corrupted artwork. It does not run Marketplace. See [distribution limits](distribution.md#custom-repository-candidate).
 
@@ -44,9 +45,13 @@ python3 -I -B scripts/private_candidate.py
 
 The optional kit tests skip without the sheets. The builder requires all 18 images. It prints the archive hash and the ignored local path. Repeat to verify reproducibility. See [kit contents](distribution.md#private-trial-kit) and [manual test instructions](manual-trial.md). Nothing is uploaded or registered.
 
+### Branch distribution
+
+The checked-in `dist/` contains the managed launcher and exactly 18 pinned images. The [distribution check](../scripts/check_dist.py) rebuilds the launcher, verifies the artwork, and compares every file with the approved candidate. An extra file, even a preview, fails the check. CI also runs the real branch launcher through the public source checks. The [branch policy](distribution.md#branch-installation) describes changing this set.
+
 ### Updating an earlier preview
 
-Rebuild from the renamed checkout and open its `dist/preview.html` in a fresh tab. Update local scripts and bookmarks to the new checkout path. If you maintain a separate test harness, point it at `dist/taplin.js` and use `<taplin-launcher>` with `customElements.whenDefined('taplin-launcher')`. Load only that module. Existing custom elements and configuration still work through the [Taplin compatibility aliases](migration.md#upgrading-from-tapling). The two-file pet format is unchanged.
+Rebuild from the renamed checkout and open its `build/preview.html` in a fresh tab. Update local scripts and bookmarks to the new checkout path. If you maintain a separate test harness, point it at `build/taplin.js` and use `<taplin-launcher>` with `customElements.whenDefined('taplin-launcher')`. Load only that module. Existing custom elements and configuration still work through the [Taplin compatibility aliases](migration.md#upgrading-from-tapling). The two-file pet format is unchanged.
 
 ## Test offline
 
@@ -82,7 +87,7 @@ node tests/upgrade.cjs
 node tests/providers.cjs
 ```
 
-For the following four checks, first prepare the [local catalogue](lab.md#local-pet-catalogue) in `dist/`.
+The following four checks use the [local catalogue](lab.md#local-pet-catalogue) included in `dist/`.
 
 ```sh
 node tests/panel.cjs --companions

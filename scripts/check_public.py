@@ -88,6 +88,11 @@ def inspect_image(data, png):
 
 
 def public_issues(files):
+    expected = runpy.run_path(str(ROOT / "scripts/check_dist.py"))["pins"]()
+    distribution = {name for name in files if name.startswith("dist/")}
+    if ("hacs.json" in files or distribution) and distribution != expected.keys():
+        yield "Expected exactly the reviewed dashboard files in dist/"
+
     # Taplin uses inline Markdown links and simple ATX headings.
     anchors = {}
     for name, data in files.items():
@@ -100,7 +105,10 @@ def public_issues(files):
         if PRIVATE.search("/" + name):
             yield f"{where}: possible private filename"
         suffix = PurePosixPath(name).suffix.lower()
-        if {"dist", "test-results", "playwright-report", ".tmp"}.intersection(PurePosixPath(name).parts):
+        if name in expected:
+            if sha256(data).hexdigest() != expected[name]:
+                yield f"{where}: changed distribution file"
+        elif {"dist", "build", "test-results", "playwright-report", ".tmp"}.intersection(PurePosixPath(name).parts):
             yield f"{where}: generated output"
         if suffix in {".zip", ".sqlite", ".db", ".tar", ".gz", ".bak", ".mov", ".mp4"}:
             yield f"{where}: archive, recording or private data"

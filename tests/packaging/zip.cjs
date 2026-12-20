@@ -142,6 +142,9 @@ async function exercise(browser,state,{A,B}) {
         }
         if(req.type==='lovelace/config'&&req.url_path==='taplin-settings'&&req.force){
           if(window.finished)unexpected.push('settings read after Back');
+          if(window.beforeSwitch && --window.beforeSwitch===0){
+            await new Promise(resolve=>{window.resumeSave=resolve;});
+          }
           if(window.holdPolicy)await new Promise(resolve=>{window.releasePolicy=resolve;});
           window.readSettingsDone=true;
           return settings.doc;
@@ -206,7 +209,7 @@ async function exercise(browser,state,{A,B}) {
     }
     await clean(); // Unexpected calls include every attempted write.
   }
-  async function saveAndUndo(){
+  async function saveAndUndo(staleBranch=false){
     // Only this synthetic admin in this page can write the in-memory copy.
     await page.evaluate(()=>{window.testWrites=[];});
     await page.locator('select[name=dashboard]').selectOption('rooms');
@@ -215,6 +218,21 @@ async function exercise(browser,state,{A,B}) {
     await page.getByRole('dialog',{name:'Set up Taplin'}).locator('input[value=ember]').check();
     await tap('Review');
     assert.deepEqual(await page.evaluate(()=>testWrites),[]);
+    if(staleBranch){
+      // The first policy read belongs to the review. Hold the second
+      // inside saveSettings, after a save-entry check would have passed.
+      await page.evaluate(()=>{window.beforeSwitch=2;});
+      try {
+        await tap('Apply');
+        await page.waitForFunction(()=>!!window.resumeSave);
+        state.corrupt='taplin.js';
+        await page.evaluate(()=>window.resumeSave());
+        await page.getByText('Setup paused',{exact:true}).waitFor();
+        assert.deepEqual(await page.evaluate(()=>testWrites),[]);
+        await clean();
+      } finally {state.corrupt=null;}
+      return;
+    }
     await tap('Apply');await tap('Undo');
     await page.getByText('Previous setup restored').waitFor();
     const writes=await page.evaluate(()=>testWrites);
@@ -250,6 +268,17 @@ async function exercise(browser,state,{A,B}) {
   }
   try {
     const image=pattern=>Object.keys(B.files).find(n=>pattern.test(n));
+    // Core registers a default branch by its abbreviated commit, not the
+    // version embedded in the release file. Only that exact format qualifies.
+    for (const tag of ['abcdef','abcdef12','a3ff290&extra=1']) {
+      Object.assign(state,B,{url:prefix+'taplin.js?v=123-'+tag});
+      await fresh();await setupGate(true);
+    }
+    Object.assign(state,B,{url:prefix+'taplin.js?v=123-a3ff290'});
+    await fresh();await setupGate(false);await saveAndUndo();
+    await open();await check();
+    await fresh();await setupGate(false);await saveAndUndo(true);
+    console.log('PASS',name,'branch install, all checks, Undo and stale branch write refusal');
     Object.assign(state,A);
     await fresh();
     await setupGate(false);

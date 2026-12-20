@@ -26,7 +26,7 @@ def validate(version: str, previous: str | None, ref: str) -> None:
 def launcher(version: str) -> bytes:
     """Verify the source path even on a checkout without the external catalogue."""
     base = kit["package"]["verify"](ROOT)
-    manual = kit["read"](ROOT, "dist/taplin.js")
+    manual = kit["read"](ROOT, "build/taplin.js")
     if digest(manual) != base["sha256"]:
         raise ValueError("Manual base changed during verification")
     kit["verify_profiles"](manual)
@@ -59,7 +59,7 @@ def verify(folder: Path, expected: dict[str, bytes]) -> None:
     folder = folder.absolute()
     if folder.resolve() != folder or not folder.is_dir() or set(folder.iterdir()) != {
             folder / name for name in expected}:
-        raise ValueError("Expected a regular directory containing exactly the three release files")
+        raise ValueError("Expected a regular directory containing exactly the expected files")
     for name, data in expected.items():
         path = folder / name
         before = path.lstat()

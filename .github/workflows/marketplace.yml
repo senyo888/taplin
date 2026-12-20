@@ -1,0 +1,20 @@
+name: Marketplace compatibility
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  hacs:
+    name: HACS dashboard validation
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      # The pinned wrapper uses the validator image maintained by HACS.
+      - name: Validate the dashboard repository
+        uses: hacs/action@1ebf01c408f29afcb6406bd431bc98fd8cbb15aa
+        with:
+          category: plugin
+          comment: "false"
