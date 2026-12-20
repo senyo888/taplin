@@ -1,6 +1,6 @@
 # Install Taplin
 
-**Private preview.** Taplin will launch as a custom Dashboard repository in Home Assistant Marketplace. The repository is still private. We’ll verify these Marketplace steps before opening the trial.
+**Source preview.** You can [try Taplin offline](development.md#build-and-inspect) now. The Marketplace installer has yet to be released. The steps below describe the planned installation from a custom Dashboard repository. GitHub’s source ZIP cannot be used as the installer.
 
 ![Planned custom installation. Add senyo888/taplin as Dashboard, install once, reload and open Taplin in Add card to set up the sidebar.](assets/custom-route.svg)
 

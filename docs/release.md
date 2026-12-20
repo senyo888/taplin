@@ -1,6 +1,6 @@
 # Taplin · first custom repository release draft
 
-**Private editorial draft** · No version, release date or store availability has been announced. Recheck installation wording against the tested Marketplace client before publication.
+**Draft release notes** · No version, release date or store availability has been announced. Recheck installation wording against the tested Marketplace client before publication.
 
 ## Short description
 

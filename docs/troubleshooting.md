@@ -8,7 +8,7 @@ If settings open, try [Quick start](usage.md#first-visit) on a dedicated tab or 
 
 **The launcher or version check fails, or setup pauses because the version differs.** Wait for Marketplace to finish, reload Home Assistant and run the check again. If the mismatch persists, [reinstall the same verified version](migration.md#managed-updates-and-rollback) and reload. Keep the existing pet data and a single resource. Check the pet and paw on each assigned view. A working card in an old window can conceal an interrupted update. If the check passes on a fresh client but fails after a rollback on the original browser, try a hard reload that bypasses cached files. Keep site data, including saved pets. If the client cannot bypass the cache, pause the rollout and report the mismatch.
 
-**Marketplace cannot find Taplin.** The repository is private. A normal catalogue search will not find a listing. Wait for an announced custom trial. Never supply a GitHub token or change your server’s access settings to follow this guide.
+**Marketplace cannot find Taplin.** The source is public, but there’s no installer release or default catalogue listing yet. You can [try the offline demo](development.md#build-and-inspect). Never supply a GitHub token or change your server’s access settings to follow this guide.
 
 **The card is missing after installation.** Exit editing, reload the client and check the dashboard resources as an administrator. Look for one Taplin JavaScript module. If it is missing, check the installer’s result. If two are present, record both addresses privately, check which installer owns each and follow [recovery](migration.md#changing-installation-method) before editing. Avoid registering another copy.
 

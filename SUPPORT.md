@@ -1,6 +1,6 @@
 # Get help with Taplin
 
-Taplin is in private preview. Start with the symptom below. If you need help during the preview, use the private channel where the maintainer gave you access. There’s no public help desk yet.
+Taplin is available as a source preview. For questions about setup, start with the symptom below. For an ordinary bug, [search existing issues](https://github.com/senyo888/taplin/issues) before opening a report.
 
 **A chat, pet or account appeared where it shouldn’t?** Stop there and [report the concern privately](SECURITY.md). Keep the details out of public issues, comments and screenshots.
 
@@ -18,7 +18,7 @@ Taplin is in private preview. Start with the symptom below. If you need help dur
 
 ## Report a reproducible problem
 
-Use the [behaviour report](.github/ISSUE_TEMPLATE/bug_report.md) for an ordinary bug. When public issues open, search existing reports first. A short example with a built-in pet on a test tab is usually enough.
+Use the [behaviour report](.github/ISSUE_TEMPLATE/bug_report.md) for an ordinary bug. A short example with a built-in pet on a test tab is usually enough.
 
 > On a phone in portrait, I added Sprout to a Sections card. After saving and leaving edit mode I expected the settings light at the bottom left. The pet appeared but the light was missing.
 

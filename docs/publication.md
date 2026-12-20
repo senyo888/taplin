@@ -1,6 +1,6 @@
 # Preparing the public repository
 
-**Private preview.** This is the offline review checklist for the first custom Dashboard repository. No version is announced. Use the [distribution sequence](distribution.md#promotion-sequence) for decisions about visibility, releases and a later catalogue listing.
+**Source preview.** This checklist covers the first custom Dashboard repository. No installer release is available. Use the [distribution sequence](distribution.md#promotion-sequence) for decisions about visibility, releases and a later catalogue listing.
 
 ## Repository details for review
 
@@ -13,7 +13,7 @@
 | Help | [Support](../SUPPORT.md), [troubleshooting](troubleshooting.md) and [private security reporting](../SECURITY.md) |
 | Licence and illustrations | [MIT software licence](../LICENSE), [credits](../THIRD_PARTY_NOTICES.md) and [artwork inventory](brand.md#artwork-in-the-repository) |
 
-The proposed description and topics are copy for review. Confirm the actual repository settings separately. Keep the private-preview notice until people can install the advertised release. Leave untested store buttons and status badges out.
+The proposed description and topics are copy for review. Confirm the actual repository settings separately. Keep the source-preview notice until people can install the advertised release. Leave untested store buttons and status badges out.
 
 ## Review the candidate offline
 
@@ -82,12 +82,12 @@ Use ordinary pull requests. These workflows do not cover a merge queue. Before r
 
 ## Private reporting
 
-Keep the [preview route](../SECURITY.md) available to invitees. Before changing visibility, designate a monitored private contact that a new reporter can reach. A dedicated project alias is one option. With authorisation, send a harmless reference number from an external account and verify private receipt and reply. List only the verified route in the security policy. Keep personal addresses and test records private.
+Use [GitHub private vulnerability reporting](../SECURITY.md) for the source preview. At public opening, enable it for this repository and verify its status. Check maintainer notifications and confirm that an ordinary signed-in contributor can open the private form without submitting a report. Keep the invitation route available to existing testers. No fallback address has been verified. If a private route is unavailable, withhold sensitive details and keep them out of public issues.
 
-At an approved public opening, [enable private vulnerability reporting](https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/configure-vulnerability-reporting/configure-for-a-repository), check maintainer notifications and confirm that an ordinary signed-in contributor can open the private form without submitting a report. Link the form from the security policy and keep the verified contact as fallback. Check both before announcing installation. If neither works, withhold sensitive details and pause the announcement.
+Before announcing an installer, verify private intake end to end. For a fallback contact, designate a monitored address. With authorisation, send a harmless reference number from an external account and verify private receipt and reply before listing it. Keep personal addresses and test records private. [GitHub reporting setup](https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/configure-vulnerability-reporting/configure-for-a-repository)
 
 ## What still needs verification
 
-- **Before visibility changes**, compare the selected files with the actual release branch. Verify remote history and refs, past attachments and release assets, issues, comments, automation logs, repository settings and access. Local refs alone cannot establish what will become visible. When visibility changes, correct repository status in the [README](../README.md), [documentation index](README.md), [installation guide](installation.md) and [troubleshooting](troubleshooting.md#installation). Keep installation availability conditional until verified. Confirm support ownership, a working private reporting route, brand permissions and the intended client range.
+- **Before visibility changes**, compare the selected files with the actual release branch. Verify remote history and refs, past attachments and release assets, issues, comments, automation logs, repository settings and access. Local refs alone cannot establish what will become visible. When visibility changes, correct repository status in the [README](../README.md), [documentation index](README.md), [installation guide](installation.md) and [troubleshooting](troubleshooting.md#installation). Keep installation availability conditional until verified. Confirm support ownership, the planned reporting route, brand permissions and the intended client range. Verify the [private reporting setup](#private-reporting) as the repository opens.
 - **Before a release**, obtain the separate decisions in [the promotion sequence](distribution.md#promotion-sequence). Recheck current installer requirements, unfiltered hosted validation and the branch artifact policy. A green Foundation job covers only local source checks. Keep the current [migration and recovery guide](migration.md) with the verified package.
 - **Before announcing installation**, test the public custom repository from a clean signed-in client after approved publication. Check discovery, installed bytes, registration, confirmed sidebar creation and removal, optional card, floating permissions, removal and recovery. Check any real update offer once there is a published predecessor. Then update the preview notices together in the README, installation, contribution, support, security and release pages. Default catalogue submission is a later decision.

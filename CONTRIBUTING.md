@@ -1,6 +1,6 @@
 # Contributing to Taplin
 
-The project is in private development. Please agree the scope with the maintainer before contributing. Original software uses [MIT](LICENSE). [Pet artwork and profiles](THIRD_PARTY_NOTICES.md) have separate credits. Agree on rights before submitting other material.
+Taplin is available as a source preview. Please agree the scope with the maintainer before contributing. Original software uses [MIT](LICENSE). [Pet artwork and profiles](THIRD_PARTY_NOTICES.md) have separate credits. Agree on rights before submitting other material.
 
 ## Work locally
 

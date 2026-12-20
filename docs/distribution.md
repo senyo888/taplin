@@ -1,6 +1,6 @@
 # Distribution and release gates
 
-**Planning reference checked 12 December 2026.** Keep the repository private until explicitly cleared. Private development cannot prove installation through either public store path.
+**Source preview.** [D85](decisions.md) covers repository visibility and RC1 promotion. Public installation and a versioned release remain separate steps.
 
 ## One Marketplace plugin
 

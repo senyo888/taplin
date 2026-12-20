@@ -4,9 +4,9 @@
 
 ## Where to report
 
-**Private preview.** Reply privately to the maintainer through the channel that supplied your invitation or test kit. Start with a request for a private conversation. Confirm you are talking to the maintainer before sharing a minimal example.
+Sign in to GitHub and open [Report a vulnerability](https://github.com/senyo888/taplin/security/advisories/new) under **Security → Advisories**. Check that the report is private and addressed to the Taplin maintainers before sharing a minimal example.
 
-If you have no invitation, look under **Security → Advisories → Report a vulnerability**. Use the form only if it is available. There is no verified public contact address during the preview.
+If the form is unavailable and you received a private test kit, contact the maintainer privately through the channel that supplied it. There is no verified fallback email address.
 
 If you cannot reach a private route, withhold the details. Keep them out of public issues, pull requests, discussions and support posts. Never attach a report to an ordinary bug or feature request.
 

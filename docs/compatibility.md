@@ -2,7 +2,7 @@
 
 Private trial evidence through 18 December 2026. The [installer manifest](../hacs.json) requires Core **2026.12.2 or later** following the [critical security update](https://www.home-assistant.io/blog/2026/12/11/critical-security-update-in-home-assistant-2026-12-2/). The minimum is a prerequisite. Only the combinations listed below have evidence.
 
-## Current private preview
+## Preview test coverage
 
 The [combined checks](validation.md#managed-session-and-recovery) cover the packaged launcher in isolated browsers, including a read-only projection on existing Home Assistant views. The settings dashboard and new resource were supplied to the browser in memory. The host still ran the earlier build. A disposable Linux host exercised package delivery and recovery. Physical clients, a persistent live installation and public Marketplace discovery remain open.
 

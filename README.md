@@ -6,6 +6,8 @@
 
 Taplin is an independent community project for Home Assistant.
 
+> **Source preview** · [Try Taplin in a simulated home](docs/development.md#build-and-inspect) or [take the tour](docs/tour.md). There’s no installer release yet. The first planned installation route is a custom **Dashboard** repository in Home Assistant Marketplace.
+
 ## A family favourite
 
 My daughter loves Sprout. My partner wanted a pet of her own, so she made one with OpenAI’s Hatch Pets and imported it onto her Home Assistant dashboard.
@@ -22,9 +24,7 @@ Push or pull a floating pet across the dashboard with your finger or mouse point
 
 On a supported **iPhone or iPad**, open your dashboard over HTTPS and turn on [Follow tilt](docs/usage.md#look-this-way). Tilt the screen gently and your Taplin looks in that direction. Reduced motion pauses both tilt and pointer tracking.
 
-[Take the tour](docs/tour.md) · [Installation guide](docs/installation.md) · [Choose a pet](#meet-the-launch-companions) · [Invite a friend](#invite-a-friend) · [Get help](SUPPORT.md)
-
-**Private preview** · The first installation route will be a custom **Dashboard** repository in Home Assistant Marketplace. There’s no public download yet. With a source checkout you can [try a simulated home offline](docs/development.md#build-and-inspect).
+[Installation guide](docs/installation.md) · [Choose a pet](#meet-the-launch-companions) · [Invite a friend](#invite-a-friend) · [Get help](SUPPORT.md)
 
 ## Put a pet on your dashboard
 
@@ -32,7 +32,7 @@ You’ll need **Home Assistant 2026.12.2 or later** and an administrator to set 
 
 **To chat, Taplin needs a text assistant configured in Home Assistant.** Both cards and floating pets can use built-in Assist or an AI assistant allowed for your account. Built-in Assist works without a ChatGPT account.
 
-After [installing Taplin from Marketplace](docs/installation.md#custom-marketplace-repository), choose how you’d like your pet to appear.
+The [installation guide](docs/installation.md#custom-marketplace-repository) covers two ways to use Taplin once the installer is available.
 
 - **Floating** · [Add Taplin to the sidebar](docs/installation.md#add-taplin-to-the-sidebar) from the card editor. Once the manager is ready, cancel the unused card. In the sidebar choose **Taplin → Start setup** to assign a pet to a person and dashboard.
 - **In a card** · [Save a card](docs/installation.md#add-your-first-card) for a pet in a lakeside scene. The light at the bottom left opens settings.

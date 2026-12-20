@@ -2,6 +2,8 @@
 
 ## Current maintenance brief
 
+[D85](decisions.md) authorises the public source preview and Marketplace validation. Verify RC1 on `develop` before promotion to `main`. The private review instructions below describe earlier stages. Keep the [release decision](distribution.md#promotion-sequence) separate.
+
 For 5.24a, follow [D83 and D84](decisions.md), the [promotion checks](publication.md#promotion-checks), [reporting checks](publication.md#private-reporting) and [artwork register](brand.md). Verify the actual branch rules and intake before relying on them. A local run cannot establish hosted enforcement.
 
 For 5.19, review [CI and independent review](publication.md#ci-and-independent-review) alongside the [managed session and recovery checks](validation.md#managed-session-and-recovery). Keep the repository private. The [D81 trial](decisions.md) stays on beta with a draft targeting `develop`. Check both hosted events and record any skipped review separately. Separate offline preparation from hosted checks, external review, physical testing and the release decision.
@@ -30,7 +32,7 @@ For guest or storage changes, run the [visitor recovery suite](validation.md#vis
 
 **Historical starting point · 12 December 2026 · Foundation only**
 
-For the current private beta see the [first installation guide](installation.md), [manual test kit](manual-trial.md), [validation](validation.md#single-file-lab-trial) and [distribution](distribution.md). The first work order below records the original scope.
+For the source preview see the [first installation guide](installation.md), [manual test kit](manual-trial.md), [validation](validation.md#single-file-lab-trial) and [distribution](distribution.md). The first work order below records the original scope.
 
 The first engineering question is simple. Can a person tap a small, movable companion on a Home Assistant dashboard, type a question to their chosen Assist assistant and return to exactly where they were?
 
