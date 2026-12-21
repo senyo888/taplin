@@ -115,7 +115,7 @@ The design must work across dashboards without relying on a particular sidebar, 
 
 ## Unresolved before promotion
 
-Confirm the supported host range, implementation toolchain, long-term storage, support and private disclosure channels, release cadence and public transition. D84 records the default companion and artwork scope. A GitHub namespace identifies the repository custodian. The owner approves promotion.
+Confirm the supported host range, implementation toolchain, long-term storage, release cadence and public transition. D84 records the default companion and artwork scope. D91 and D93 cover security support and private reporting. A GitHub namespace identifies the repository custodian. The owner approves promotion.
 
 ## Further owner decisions
 
@@ -179,6 +179,8 @@ Confirm the supported host range, implementation toolchain, long-term storage, s
 
 **D90 · Taplin 1.0.0 release header.** The owner chose the refined winter animation of Bubble, Sprout and Ember welcoming Pocket Santa. Use the matching gift reveal still for people who prefer reduced motion. Keep the title as text and check both versions in the [release draft](release.md#candidate-review). Publication remains a separate decision.
 
-**D91 · Security support.** The owner will monitor [private reports](../SECURITY.md) and support the latest stable release, starting with 1.0.0. Accept reports about older builds without promising backports or a response deadline. This gives reporters one supported upgrade target. Verify [private delivery and acknowledgement](publication.md#private-reporting) separately before launch.
+**D91 · Security support.** The owner will monitor [private reports](../SECURITY.md) and support the latest stable release, starting with 1.0.0. Accept reports about older builds without promising backports or a response deadline. D93 supersedes the original requirement to test external delivery and acknowledgement before launch.
 
 **D92 · Dashboard icons.** For 1.0.0 the owner approved two searchable icons in Home Assistant’s picker. Use `taplin:speech-paw` for the sidebar manager and `taplin:home` for newly created settings dashboards. Keep the old paw identifier working without listing it twice. Preserve existing dashboards and their visibility. [Icon guide](sidebar.md#dashboard-icons)
+
+**D93 · Private reporting checks.** The owner made external delivery testing optional for all releases so maintainers can complete the checks independently. Before release, verify the [reporting configuration](publication.md#private-reporting), queue access, notification settings and published support policy. Keep monitoring the private queue and acknowledging genuine reports under D91. Record external delivery as unverified until a test or actual report confirms it.
