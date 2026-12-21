@@ -2,9 +2,9 @@
 
 ## Current maintenance brief
 
-[D89](decisions.md) retires the branch preview. Keep only the 18 pinned images in `dist/` and all generated modules outside Git. Marketplace installation requires an approved stable release. The [signed-in installation trial](validation.md#public-marketplace-installation) passed on public RC3. Check [tag protection](publication.md#tag-protection) and confirm [private report delivery](publication.md#private-reporting) before launch. Follow the [promotion sequence](publication.md#promotion-checks) before advancing a candidate. A [release decision](distribution.md#promotion-sequence) remains separate.
+[D89](decisions.md) retires the branch preview. Keep only the 18 pinned images in `dist/` and all generated modules outside Git. Marketplace installation requires an approved stable release. The [signed-in installation trial](validation.md#public-marketplace-installation) passed on public RC3. Check [tag protection](publication.md#tag-protection) and [private reporting settings](publication.md#private-reporting) before launch. Follow the [promotion sequence](publication.md#promotion-checks) before advancing a candidate. A [release decision](distribution.md#promotion-sequence) remains separate.
 
-For 5.24a, follow [D83 and D84](decisions.md), the [promotion checks](publication.md#promotion-checks), [reporting checks](publication.md#private-reporting) and [artwork register](brand.md). Verify the actual branch rules and intake before relying on them. A local run cannot establish hosted enforcement.
+For 5.24a, follow [D83 and D84](decisions.md), the [promotion checks](publication.md#promotion-checks), [reporting checks](publication.md#private-reporting) and [artwork register](brand.md). Verify the branch rules and reporting settings on GitHub. D93 makes an external delivery test optional.
 
 For 5.19, review [CI and independent review](publication.md#ci-and-independent-review) alongside the [managed session and recovery checks](validation.md#managed-session-and-recovery). The original [D81 trial](decisions.md) preceded the public preview. Check both hosted events and record any skipped review separately. Separate offline preparation from hosted checks, external review, physical testing and the release decision.
 
