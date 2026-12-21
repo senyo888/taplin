@@ -1,17 +1,29 @@
 # Compatibility
 
-Evidence through 20 December 2026. The [installer manifest](../hacs.json) requires Core **2026.12.2 or later** following the [critical security update](https://www.home-assistant.io/blog/2026/12/11/critical-security-update-in-home-assistant-2026-12-2/). The minimum is a prerequisite. Only the combinations listed below have evidence.
+Evidence through 21 December 2026. The [installer manifest](../hacs.json) requires Core **2026.12.2 or later** following the [critical security update](https://www.home-assistant.io/blog/2026/12/11/critical-security-update-in-home-assistant-2026-12-2/). The minimum is a prerequisite. Only the combinations listed below have evidence.
+
+## Taplin 1.0.0
+
+[Signed-in Marketplace installation and reinstall](validation.md#public-marketplace-installation) passed on disposable Core **2026.12.2** with frontend **20261125.5**. WebKit and Chromium both passed all five installation checks, card setup and floating access checks. A server starting without a web folder needed [one restart](troubleshooting.md#installation) on first install. Reload was enough on reinstall.
+
+This was the first stable release. There is no earlier stable version to upgrade from. The test used simulated chat and browser viewports. It did not verify a preview upgrade, physical devices, live Assist or every later Core version.
+
+## Installer differences
+
+Use **Marketplace → Add from link** for this custom Dashboard repository. Taplin has no default catalogue listing. The [Core installer](https://github.com/home-assistant/core/blob/2026.12.2/homeassistant/components/marketplace/repositories/plugin.py#L500-L532) recognises `taplin.zip` for the `taplin.js` named in [hacs.json](../hacs.json).
+
+The [HACS plugin resolver](https://github.com/hacs/integration/blob/main/custom_components/hacs/repositories/plugin.py) looks for that exact script as a release asset or in the root or `dist/`. The [1.0.0 validation run](https://github.com/senyo888/taplin/actions/runs/50892249019) rejected the layout on both attempts. The ZIP contains the script alongside its artwork. Publishing a loose script on a branch would reopen preview installation. See [earlier HACS migration tests](installer-trial.md#hacs-migration).
 
 ## Preview test coverage
 
-The public branch preview has ended. These results describe earlier test installations. Verify the actual release ZIP separately when it becomes available.
+The public branch preview has ended. These results describe earlier test installations.
 
-The [signed-in Marketplace trials](validation.md#public-marketplace-installation) used disposable Core 2026.12.2 with frontend 20261125.5, WebKit and Chromium. We reproduced the card issue on RC2, tested a local repair, then installed RC3 from the public branch and verified the fix. Release ZIP delivery still needs a separate check.
+The [signed-in Marketplace trials](validation.md#public-marketplace-installation) used disposable Core 2026.12.2 with frontend 20261125.5, WebKit and Chromium. We reproduced the card issue on RC2, tested a local repair, then installed RC3 from the public branch and verified the fix.
 
 | Surface | Observed | Still open |
 | --- | --- | --- |
-| [Public RC3](validation.md#public-marketplace-installation) · `babd73b` | Signed-in custom installation, 19 files and five checks passed. WebKit and Chromium showed one pet immediately after Save and Done. Reinstall preserved two cards and the floating assignment. The [first web folder](troubleshooting.md#installation) needed one Core restart. | Physical devices, real assistants, sustained use on this build and tagged release delivery |
-| Earlier RC2 · `583c774` | Public installation, sidebar and assignment passed. A newly saved card could stay paused until reload. The local RC3 trial restored the RC2 installation and settings. | Use RC3 for the card repair. Real update offers require a published predecessor. |
+| [Public RC3](validation.md#public-marketplace-installation) · `babd73b` | Signed-in custom installation, 19 files and five checks passed. WebKit and Chromium showed one pet immediately after Save and Done. Reinstall preserved two cards and the floating assignment. The [first web folder](troubleshooting.md#installation) needed one Core restart. | Physical devices, real assistants, sustained use on this build |
+| Earlier RC2 · `583c774` | Public installation, sidebar and assignment passed. A newly saved card could stay paused until reload. The local RC3 trial restored the RC2 installation and settings. | RC3 and 1.0.0 include the card repair. Real update offers require a published predecessor. |
 | [Sidebar manager](validation.md#sidebar-manager) | Disposable Core 2026.12.2, Marketplace preview, native card editor, interrupted setup, admin and resident checks, restart, removal and re-addition | Physical Companion, customised kiosk menus, other Core versions and concurrent edits |
 
 ## Previous installer and browser trials

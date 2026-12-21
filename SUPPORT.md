@@ -1,6 +1,6 @@
 # Get help with Taplin
 
-**Waiting to install?** The Marketplace preview has ended. New installations and reinstalls open with the first stable release. If you already have the preview, keep it installed, [back it up](docs/migration.md#backup-and-recovery-for-both-builds) and skip updates labelled with a commit ID.
+**Installing Taplin?** Follow the [Marketplace guide](docs/installation.md#custom-marketplace-repository) for the stable release. If you already have the preview, keep it installed, [back it up](docs/migration.md#backup-and-recovery-for-both-builds) and skip updates labelled with a commit ID.
 
 **A chat, pet or account appeared where it shouldn’t?** Stop there and [report the concern privately](SECURITY.md). Keep the details out of public issues, comments and screenshots.
 

@@ -121,7 +121,7 @@ The lakeside scene is drawn locally with static SVG and CSS. Turning it off save
 
 ## Visual setup
 
-Quick start stores no visit flag. Only an administrator can start **Check installation**. It reads resources and pipelines. The [Marketplace preview](marketplace-zip.md) also reads the dashboard list and Taplin settings if present. It fetches the launcher and 18 packaged images from the same origin without credentials or browser caching, about 28 MB in total. It leaves imported pets alone. The manual and embedded trials check only the three resident sheets when enabled.
+Quick start stores no visit flag. Only an administrator can start **Check installation**. It reads resources and pipelines. The [Marketplace package](marketplace-zip.md) also reads the dashboard list and Taplin settings if present. It fetches the launcher and 18 packaged images from the same origin without credentials or browser caching, about 28 MB in total. It leaves imported pets alone. The manual and embedded trials check only the three resident sheets when enabled.
 
 The check displays no account or assistant names. Back cancels file requests, stops further settings reads and discards late replies. Existing Home Assistant and server logging still applies. The separate offline guide checks selected files on this device and writes an address or dashboard example to the clipboard only on a copy action.
 
@@ -131,7 +131,7 @@ An administrator opens setup explicitly. Home Assistant returns resource and das
 
 **Manage Taplins** reads the configured dashboards when an administrator opens or refreshes the list. Individual rules require the account list to resolve per-view labels. Restricted assistant lists require pipeline names. Search stays in the open dialog. A static portrait can request local catalogue artwork for each distinct starting pet. The overview stores no roster, search history or device preferences. A session change dismisses the list. Copy checks the same audience on both tabs and derives a new destination label. The manager checks the signed-in administrator’s local guest record for the saved name and hosting views. It reads no guest image or other account’s visit. The guest stays out of shared assignments, copies and exports. Assistant consent, defaults chosen in chat, adoption and chat contents stay separate.
 
-In the manual build, Apply, Remove and Undo update the shared Taplin registration. The managed preview uses [separate settings](settings-recovery.md). Route paths, pet defaults, movement, size and pseudonymous rule labels are visible to clients that can read the resource. The same [display and consent boundaries](lab.md#resident-access) apply. The editor and setup preview request the chosen pinned artwork locally. Opening the wizard does not run Assist. Do not rely on frontend display rules as permission enforcement.
+In the manual build, Apply, Remove and Undo update the shared Taplin registration. The managed installation uses [separate settings](settings-recovery.md). Route paths, pet defaults, movement, size and pseudonymous rule labels are visible to clients that can read the resource. The same [display and consent boundaries](lab.md#resident-access) apply. The editor and setup preview request the chosen pinned artwork locally. Opening the wizard does not run Assist. Do not rely on frontend display rules as permission enforcement.
 
 ## Visiting friend
 

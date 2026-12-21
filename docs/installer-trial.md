@@ -1,6 +1,6 @@
 # 5.2j · Marketplace on disposable Linux
 
-**17 December 2026 · Private installation trial.** The built-in Marketplace on Home Assistant Core 2026.12.2 installed the split ZIP on its own. Reinstalling the same verified version repaired an interrupted registration. **Keep the project private.** This trial starts after discovery. [Add from link](https://www.home-assistant.io/integrations/marketplace/#custom-repositories) requires a public repository and a GitHub connection.
+**17 December 2026 · Private installation trial.** The built-in Marketplace on Home Assistant Core 2026.12.2 installed the split ZIP on its own. Reinstalling the same verified version repaired an interrupted registration. This historical trial started after discovery. The [1.0.0 test](validation.md#public-marketplace-installation) covered the complete signed-in flow. [Add from link](https://www.home-assistant.io/integrations/marketplace/#custom-repositories) requires a public repository and a GitHub connection.
 
 ## Compatibility boundary
 
@@ -36,4 +36,4 @@ The private evidence records the HACS release archive and both manifest hashes. 
 
 The guest ran a minimal Core environment. Some unrelated integrations including camera and voice failed setup. Browser checks used host WebKit and Chromium over an isolated loopback relay, with service calls blocked and recorder and service discovery stubbed. HACS used its download and removal handlers, storage and file server with local initialization. No physical device, live Assist, signed-in discovery, external downloads by the guest, end-to-end HACS onboarding, YAML resources or Supervisor backup restore were tested. Local fixtures and logs remain private.
 
-**Next proposal:** build and verify a single Marketplace ZIP with an exact file list, expected hashes and a check that the registered version matches the served launcher. Repeat with two builds that both pass the short-dashboard test before considering publication.
+The [ZIP verification guide](marketplace-zip.md) covers the subsequent package checks and release build.

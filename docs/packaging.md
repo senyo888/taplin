@@ -1,6 +1,6 @@
 # 5.2e · How should Taplin deliver pets?
 
-**Offline comparison, 16 December 2026.** The four candidates use the same artwork and launcher sources. No installer, host, release or product behaviour changed. The [custom Marketplace plan](distribution.md#custom-repository-candidate) remains in effect pending a distribution decision.
+**Offline comparison, 16 December 2026.** The four candidates use the same artwork and launcher sources. No installer, host, release or product behaviour changed. The [published release](release.md#candidate-review) uses the split ZIP.
 
 The figures below use the earlier 20-image catalogue. The current kit has 18 images. Rebuild it before making size comparisons.
 

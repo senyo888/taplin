@@ -1,6 +1,6 @@
 # Keeping floating pets through an update
 
-**Private candidate.** The [installer rehearsal](marketplace.md) showed how an update could erase floating rules while the card still passed five checks. The 5.2g candidate gives the installer sole ownership of the module address. An administrator saves the floating setup separately. Compatible builds can read it on a new device after the address changes. The [5.2h host trial](#disposable-core-trial) exercised this design on one isolated version of Home Assistant.
+**Marketplace installations.** The [installer rehearsal](marketplace.md) showed how an update could erase floating rules while the card still passed five checks. Marketplace controls the module address. An administrator saves the floating setup separately. Compatible builds can read it on a new device after the address changes. The [5.2h host trial](#disposable-core-trial) exercised this design on one isolated version of Home Assistant.
 
 ## Where settings live
 
@@ -13,7 +13,7 @@
 | Saved pets, visiting friend, positions, movement, size, tilt and personal assistant choice | Stay on the original browser under the existing account and view rules. A new device starts with the permitted defaults. A saved choice cannot grant a view or enlarge the assistant list. |
 | Card configuration and the surrounding dashboard | Remain in their original dashboard. Use normal Home Assistant backup procedures for these. |
 
-This is a trial design. A dedicated document can serve multiple devices without a separate integration. Storing rules only in a browser would lose that property. Putting them on a card in an administrator-only dashboard would require residents to read that dashboard. Never put secrets in this document. Hidden means absent from navigation. Signed-in clients may see its paths, defaults and coded account and assistant labels. Home Assistant controls permissions.
+A dedicated document serves multiple devices without a separate integration. Storing rules only in a browser would lose that property. Putting them on a card in an administrator-only dashboard would require residents to read that dashboard. Never put secrets in this document. Hidden means absent from navigation. Signed-in clients may see its paths, defaults and coded account and assistant labels. Home Assistant controls permissions.
 
 ## Administrator rehearsal
 

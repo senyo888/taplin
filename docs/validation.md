@@ -25,7 +25,19 @@ On an authorised iPhone or iPad trial, leave the configured dashboard open, swip
 
 ## Public Marketplace installation
 
-**Preview withdrawal.** Under [D89](decisions.md), keep the installer off branches. In an offline Core 2026.12.2 rehearsal the resolver refused new installs with and without beta updates enabled. A simulated stable release selected the ZIP and extracted all 19 verified files. Repeat the signed-in trial after publication before announcing availability.
+### Taplin 1.0.0 on 21 December 2026
+
+On a clean, disposable macOS Core 2026.12.2 instance with frontend 20261125.5, an administrator connected GitHub and added the public repository through **Settings → Marketplace → Add from link**. Browse offered **Dashboard** version **1.0.0**. Marketplace installed [the tagged release](release.md#candidate-review) without creating a dashboard.
+
+1. Verified one module at `/local/community/taplin/taplin.js` with the 1.0.0 version suffix. All 19 files matched the ZIP on disk. The web folder was absent when Core started. The module returned 404 after Reload with no Repairs prompt. After [one restart](troubleshooting.md#installation), all 19 HTTP responses matched too.
+2. In WebKit and Chromium, created and reopened the sidebar manager, checked administrator access, verified one floating Ember and paw for an allowed resident and neither for an excluded resident. Saved a card, left editing, reloaded and passed all five installation checks. A simulated assistant and an unsent draft covered consent, rotation and clearing.
+3. Uninstall removed the registration and files while preserving five dashboard configurations. Reinstall offered 1.0.0 again. Reload restored both layouts, the access boundaries and one registration. Rechecked all 19 files on disk and over HTTP. No further restart was needed.
+
+The Marketplace listing read the older README at the tag. The browser test blocked external README images, so it did not establish their appearance in the listing. The [compatibility record](compatibility.md#taplin-100) separates release coverage from earlier device trials.
+
+### Retired branch preview
+
+**Preview withdrawal.** Under [D89](decisions.md), keep the installer off branches. In an offline Core 2026.12.2 rehearsal the resolver refused new installs with and without beta updates enabled. A simulated stable release selected the ZIP and extracted all 19 verified files.
 
 **Existing previews.** The same rehearsal refreshed a copy of RC3. The new commit appeared as a pending update even though the launcher was absent. The attempted update failed the installed resource check and Core restored all 19 files. The module URL stayed unchanged. [Skip commit ID updates](migration.md#managed-updates-and-rollback). Check this behaviour again on newer installers.
 
@@ -40,7 +52,7 @@ The 20 December 2026 trial used a disposable macOS Core 2026.12.2 instance with 
 5. **Save a separate Masonry card.** In both engines RC2 stayed paused after **Save → Done** when Home Assistant detached and reinserted the same card without a fresh session update. A reload restored it. Check all five installation results on a fresh client.
 6. **Remove and recover.** On the disposable instance, uninstall the module while intentionally retaining the test dashboards. Confirm the files and registration disappear, the launcher returns 404 and the original dashboard, assignment settings, card and manager documents are unchanged. Reinstall from Marketplace and compare every file and the single registration again. Both engines recovered the resident pet, paw and saved card.
 
-For the repair, load the locally verified RC3 ZIP contents with a versioned registration on that disposable instance. Repeat Save and Done without reload or simulated state updates. Both engines showed a single pet and settings light, passed all five checks and survived reload and another edit. Repeat the resident and exclusion checks, restore the RC2 files and registration, and compare the four documents. The [regression test](../tests/card-assistants.cjs) failed before the repair and passed afterwards. The signed-in repeat installed the promoted RC3 branch at [babd73b](https://github.com/senyo888/taplin/commit/babd73bced157c32a56d9d03566a7e26df8d98a4) from Marketplace on a fresh disposable instance. The same first-boot web folder issue required one restart. All 19 files matched. WebKit and Chromium each passed Save and Done without a reload and all five installation checks. Both saved cards and the assigned floating pet returned after uninstall and reinstall. Five dashboard documents were unchanged and the excluded resident still had no overlay. Tagged release delivery remains untested. Real update offers require a published predecessor.
+For the repair, load the locally verified RC3 ZIP contents with a versioned registration on that disposable instance. Repeat Save and Done without reload or simulated state updates. Both engines showed a single pet and settings light, passed all five checks and survived reload and another edit. Repeat the resident and exclusion checks, restore the RC2 files and registration, and compare the four documents. The [regression test](../tests/card-assistants.cjs) failed before the repair and passed afterwards. The signed-in repeat installed the promoted RC3 branch at [babd73b](https://github.com/senyo888/taplin/commit/babd73bced157c32a56d9d03566a7e26df8d98a4) from Marketplace on a fresh disposable instance. The same first-boot web folder issue required one restart. All 19 files matched. WebKit and Chromium each passed Save and Done without a reload and all five installation checks. Both saved cards and the assigned floating pet returned after uninstall and reinstall. Five dashboard documents were unchanged and the excluded resident still had no overlay. The [1.0.0 trial](#taplin-100-on-21-december-2026) subsequently verified tagged delivery. Real update offers require a published predecessor.
 
 ## Foundation
 
@@ -547,7 +559,7 @@ For the native trial use a fresh, disposable Core 2026.12.2 with frontend 202611
 4. Use **Start setup** to assign one floating pet and one AI assistant to a resident. Verify the pet, paw and exact choice in a fresh browser and exclusion for a second resident. Exercise a separate card with a different rule. Send no messages.
 5. Restart the disposable host and verify the manager and original content. Cancel removal, then confirm it, add again and remove again. Reload. Compare registration, saved settings, assignments and card configuration. Check the assigned pet and paw remain.
 
-This trial verifies the local installation and browser path. Signed-in public discovery, physical Companion apps and simultaneous dashboard edits remain unverified.
+This trial verifies the local installation and browser path. The [later signed-in trial](#public-marketplace-installation) covered public discovery. This local trial did not cover physical Companion apps or simultaneous dashboard edits.
 
 ## Managed session and recovery
 

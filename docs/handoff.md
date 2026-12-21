@@ -2,7 +2,11 @@
 
 ## Current maintenance brief
 
-[D89](decisions.md) retires the branch preview. Keep only the 18 pinned images in `dist/` and all generated modules outside Git. Marketplace installation requires an approved stable release. The [signed-in installation trial](validation.md#public-marketplace-installation) passed on public RC3. Check [tag protection](publication.md#tag-protection) and [private reporting settings](publication.md#private-reporting) before launch. Follow the [promotion sequence](publication.md#promotion-checks) before advancing a candidate. A [release decision](distribution.md#promotion-sequence) remains separate.
+[Taplin 1.0.0](release.md) is live. Start with [signed-in installation and recovery](validation.md#public-marketplace-installation) and [tested combinations](compatibility.md). Keep the 18 pinned images in `dist/` and generated modules outside Git. Under [D89 and D96](decisions.md), verify the complete ZIP against its tag. Keep [legacy HACS validation](compatibility.md#installer-differences) separate.
+
+For the next release, follow the [promotion sequence](publication.md#promotion-checks), recheck [tag protection](publication.md#tag-protection) and [private reporting](publication.md#private-reporting), and test the upgrade from 1.0.0. Release and default catalogue submission require separate decisions.
+
+### Earlier work by slice
 
 For 5.24a, follow [D83 and D84](decisions.md), the [promotion checks](publication.md#promotion-checks), [reporting checks](publication.md#private-reporting) and [artwork register](brand.md). Verify the branch rules and reporting settings on GitHub. D93 makes an external delivery test optional.
 
@@ -20,7 +24,7 @@ Run the [navigation and stability checks](validation.md#shortcut-and-stability-r
 
 For floating dashboards, keep the [D69 address regression](validation.md#equivalent-view-addresses) alongside the movement tests. Reproduce a numbered first visit before navigating elsewhere. Check both the active tab and the saved pet. A similarly named tab on another dashboard is a separate opt-in.
 
-Start with the [unreleased changes](../CHANGELOG.md), [regression checks](validation.md#regressions-to-keep) and [current roadmap](roadmap.md). Keep the test that reproduces each repaired failure. When changing a shared component, exercise the existing dashboard, dedicated view and card paths it serves. Record the tested build and distinguish browser results from physical Companion observations.
+Start with the [change log](../CHANGELOG.md), [regression checks](validation.md#regressions-to-keep) and [current roadmap](roadmap.md). Keep the test that reproduces each repaired failure. When changing a shared component, exercise the existing dashboard, dedicated view and card paths it serves. Record the tested build and distinguish browser results from physical Companion observations.
 
 An enabled dashboard must work as the first page after a complete app close. Check the pet and paw **before touching the screen or visiting Taplin**. Opening the dedicated dashboard can change the address and conceal a startup regression. Test a fresh Companion sign-in and a silent return from the background separately. Never clear a resident's settings to make this test pass.
 
@@ -44,7 +48,7 @@ There is no deployed implementation in this baseline. Prior design exploration u
 - Design for a wall tablet, phone and desktop. A tablet can be shared by several people under one signed-in account. Never infer who is present.
 - Importing a compatible two-file Codex pet is a product goal. No account linking, desktop synchronisation or bundled third-party artwork is assumed.
 - Compare the built-in Assist dialog and a small anchored bubble. Browser Mod is an optional experiment. See [open decisions](decisions.md) before committing to any of these.
-- Keep the GitHub repository private. A single frontend plugin is the proposed route to [both distribution clients](distribution.md).
+- The initial plan kept the repository private. See [distribution](distribution.md) for the subsequent public Marketplace route.
 
 ## First work order
 

@@ -21,7 +21,7 @@ Home Assistant colours both [dashboard icons](sidebar.md#dashboard-icons) to mat
 | Where | Origin and treatment |
 | --- | --- |
 | Logo, compact paw and settings light | Taplin project artwork. The compact dashboard control omits the house. Keep the mark distinct from third-party logos. |
-| [Installation diagram](assets/custom-route.svg) and [settings map](assets/settings-map.svg) | Illustrated instructions. The dotted rings mark where to tap. The [Marketplace trial](validation.md#public-marketplace-installation) verified the setup steps on the former branch preview. |
+| [Installation diagram](assets/custom-route.svg) and [settings map](assets/settings-map.svg) | Illustrated instructions. The dotted rings mark where to tap. The [Marketplace trial](validation.md#public-marketplace-installation) verified setup on 1.0.0 and the earlier branch preview. |
 | [Card](installation.md#add-your-first-card), [picker](tour.md#try-a-different-pet), [visiting friend](tour.md#invite-a-friend), [assistant selector](installation.md#start-a-chat-or-let-your-pet-roam) and [chat](tour.md#try-a-conversation) | Synthetic dashboard captures. The [lake scene](../src/scenery.js) is drawn by Taplin. Screenshots show scaled frames from the credited pet sheets. The welcome page, installation check and manager also use test data. |
 | [Ember fixture](pets.md#provenance) | Published sheet and a shortened sample manifest. Retain the [published source credit](../THIRD_PARTY_NOTICES.md). |
 | Residents, visitors and [Pocket Santa](tour.md#answer-a-knock) | The managed package carries 11 sheets and seven previews. The [notices](../THIRD_PARTY_NOTICES.md) identify the revisions, creators, licence, profile changes and display crops. The seasonal door is original to Taplin. |

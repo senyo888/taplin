@@ -186,3 +186,7 @@ Confirm the supported host range, implementation toolchain, long-term storage, r
 **D93 · Private reporting checks.** The owner made external delivery testing optional for all releases so maintainers can complete the checks independently. Before release, verify the [reporting configuration](publication.md#private-reporting), queue access, notification settings and published support policy. Keep monitoring the private queue and acknowledging genuine reports under D91. Record external delivery as unverified until a test or actual report confirms it.
 
 **D94 · Automatic GitHub reviews.** The owner approved [CodeRabbit](publication.md#coderabbit) reviews for ready pull requests and subsequent pushes to those PRs. Skip drafts. Keep reviews advisory, with approvals, repairs and merges under maintainer control. Branch protections and release decisions stay separate.
+
+**D95 · Taplin 1.0.0.** The owner approved the first [stable release](https://github.com/senyo888/taplin/releases/tag/1.0.0) from main, with numeric tag `1.0.0`, the approved notes and winter header. The [signed-in Marketplace test](validation.md#public-marketplace-installation) passed before confirmation to Codex Pets. Default catalogue submission remains separate.
+
+**D96 · Installer checks.** The owner approved automatic comparisons of the published Marketplace ZIP and checksum with a clean rebuild from its tag. Keep full [HACS validation](publication.md#marketplace-and-hacs) as a separate manual diagnostic. Retain the ZIP-only format and branch protections.
