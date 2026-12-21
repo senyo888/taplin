@@ -9,6 +9,8 @@ What changes for a dashboard user? Which decision or reported problem does this 
 - Skipped tests, remaining gaps and independent review of the final revision
 - For package changes, the separate ZIP and recovery results
 
+<!-- Once ready, check CodeRabbit on the latest commit. If a manual request is required, use Trigger review in the bot's comment. Record any skipped files. -->
+
 ## Risk and recovery
 
 - Permissions, data lifetime, third-party dependencies and artwork rights

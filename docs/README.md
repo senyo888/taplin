@@ -50,7 +50,7 @@ For engineering work read the [original handoff](handoff.md) alongside the [curr
 | What changed? | [Change log](../CHANGELOG.md) and [migration](migration.md) |
 | What would ship first? | [Release draft](release.md), [custom candidate](distribution.md#custom-repository-candidate) and [local packaging](development.md#custom-repository-rehearsal) |
 | How do we prepare the public repository? | [Public materials and checks](publication.md) |
-| Which checks run on a pull request? | [CI and independent review](publication.md#ci-and-independent-review), [Foundation](../.github/workflows/foundation.yml) and [CodeRabbit proposal](publication.md#coderabbit) |
+| Which checks run on a pull request? | [Required checks](publication.md#promotion-checks), [Foundation](../.github/workflows/foundation.yml) and [advisory CodeRabbit reviews](publication.md#coderabbit) |
 | What can we distribute? | [Distribution and releases](distribution.md) and [package metadata](../hacs.json) |
 | What work comes next? | [Roadmap](roadmap.md) and [first work order](handoff.md) |
 
