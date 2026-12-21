@@ -43,13 +43,17 @@ The [Foundation workflow](../.github/workflows/foundation.yml) checks the source
 
 ### CodeRabbit
 
-The [beta configuration](../.coderabbit.yaml) starts with automatic and incremental reviews, approvals and automated repairs disabled. Reviews are advisory. The [public schema](https://www.coderabbit.ai/integrations/schema.v2.json) describes the settings. A configuration file alone grants no access.
+The [repository configuration](../.coderabbit.yaml) requests an advisory review when a pull request into `senyo888-patch-1`, `develop` or `main` is ready for review. It skips drafts and requests incremental reviews on further pushes. CodeRabbit can still require a manual request. Automatic approvals and repairs stay disabled. The [required checks](#promotion-checks) and the maintainer’s merge decision remain separate.
 
-1. Before connecting a service, confirm permission to process private source, the app’s repository scope, retention and organisation settings. Restrict any pilot to this repository. Repository-local context can include other pull requests, issues and prior review lessons. File filters cannot limit the app’s access to the proposed diff.
-2. If approved, use one small, sanitised pull request with a known base and head. Request one review explicitly. Verify the effective settings and the revision reviewed. When a service skips a large change, report that separately from successful directory reviews. For an authorised local review, use the committed diff against the recorded base, scope it with `--dir` and record the paths the reviewer actually examined. Keep raw output private. Never send local evidence, credentials, device captures or a working directory containing household data.
-3. Record reproducible issues, repairs and retests against the same revision. Have an independent person review the final change. Keep automated suggestions separate from merge and release decisions.
+1. Keep each review small. Remove private data before pushing, including credentials, device captures and local evidence. Draft status and path filters do not restrict an installed app’s access. Repository context can include other pull requests, issues and prior review lessons.
+2. Read the bot’s PR comment and check **Checks → CodeRabbit** when available. Compare the review with the files you changed. A passing CI run can coexist with a skipped review. Record any files the bot skipped.
+3. Reproduce findings, record repairs and retest the same revision. Obtain an independent review of the final change.
 
-If the service is unsuitable, stop requesting reviews and revoke its repository access. Removing the YAML alone does not disconnect the app. Keep the [private reporting route](../SECURITY.md) available regardless of review tooling.
+For an authorised local review, use the committed diff against the recorded base, scope it with `--dir` and keep raw output private. Never give the reviewer local evidence, credentials, user files, device captures, logs or a working directory containing household data. Work offline with synthetic data by default.
+
+**If a review is missing**, read the bot’s reason on the PR. When CodeRabbit requires a manual review, select **Trigger review** in its comment or post `@coderabbitai review` as a new comment on the ready PR. Check the reviewed commit after each push. Split oversized changes into smaller reviews.
+
+Check configuration changes against the [public schema](https://www.coderabbit.ai/integrations/schema.v2.json). Before expanding access, confirm permission, repository scope, retention and organisation settings. To pause automatic reviews, set `reviews.auto_review.enabled` to `false`. To disconnect the service, revoke the app’s repository access. Keep the [private reporting route](../SECURITY.md) available regardless of review tooling.
 
 ## Promotion checks
 
