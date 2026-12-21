@@ -1,11 +1,12 @@
 # yaml-language-server: $schema=https://www.coderabbit.ai/integrations/schema.v2.json
-# Advisory, on request only. Review a sanitised pull request after approval.
+# Advisory GitHub reviews. Keep work in draft until it is ready for review.
 language: en-GB
 reviews:
   profile: chill
   auto_review:
-    enabled: false
-    auto_incremental_review: false
+    enabled: true
+    auto_incremental_review: true
+    auto_pause_after_reviewed_commits: 0
     drafts: false
     base_branches:
       - "^senyo888-patch-1$"
@@ -13,12 +14,15 @@ reviews:
       - "^main$"
   auto_approvals:
     enabled: false
+  review_progress: true
   commit_status: false
   high_level_summary: false
   auto_apply_labels: false
   auto_assign_reviewers: false
   poem: false
   finishing_touches:
+    docstrings:
+      enabled: false
     autofix:
       enabled: false
     fix_ci:
