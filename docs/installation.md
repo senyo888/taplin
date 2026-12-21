@@ -1,8 +1,8 @@
 # Install Taplin
 
-**Installation opens with the first stable release.** The branch preview has ended. For now, [try Taplin offline](development.md#build-and-inspect). GitHub’s source ZIP is not an installer.
+Install **[Taplin 1.0.0](https://github.com/senyo888/taplin/releases/tag/1.0.0)** as a custom **Dashboard** repository in Home Assistant’s built-in Marketplace. Use the repository link below. GitHub’s source archive and the legacy HACS installer cannot install this package.
 
-**Already using the preview?** Keep your copy installed and [back it up](migration.md#backup-and-recovery-for-both-builds). Skip any update labelled with a short commit ID. Wait for a stable version such as **1.0.0**. Marketplace cannot reinstall the preview.
+**Already using the preview?** Keep it installed. A direct upgrade to 1.0.0 has not been verified. [Back up your settings and review the upgrade steps](migration.md#managed-updates-and-rollback). Skip commit IDs and proceed only if Marketplace offers the stable version. Marketplace cannot reinstall the preview.
 
 ![Add senyo888/taplin in Marketplace, install once, reload and open Taplin in Add card to set up the sidebar.](assets/custom-route.svg)
 
@@ -34,7 +34,7 @@ Already installed Taplin? [Connect your pet](#connect-the-pet-to-your-assistant)
 
 ## Custom Marketplace repository
 
-**After 1.0.0 is published**, follow these steps. Home Assistant loads dashboard resources across dashboards. Choosing one view for a pet only limits where the pet appears. Use a separate instance for an isolated trial. Already using a manual Taplin module? [Check the migration limits](migration.md#changing-installation-method) before adding a managed copy.
+Home Assistant loads dashboard resources across dashboards. Choosing one view for a pet only limits where the pet appears. Use a separate instance for an isolated trial. Already using a manual Taplin module? [Check the migration limits](migration.md#changing-installation-method) before adding a managed copy.
 
 Open **Settings → Marketplace**. On first use, read the community software notice and continue if you agree. Choose **Add from link** and paste this address under **GitHub link**.
 
@@ -43,13 +43,13 @@ https://github.com/senyo888/taplin
 ```
 
 1. Select **Add**. If **Connect GitHub** appears, choose **Continue**. Follow Home Assistant’s link to GitHub, enter the temporary code there and approve the connection. Return to Home Assistant and close the success dialog. If the code expires, request a fresh code. Keep the code private.
-2. Open **Taplin** from the **Browse** list. Marketplace recognised it as **Dashboard** in the [tested installation](compatibility.md#preview-test-coverage). If asked for the type, choose **Dashboard**.
-3. Check that the offered version matches a [stable Taplin release](https://github.com/senyo888/taplin/releases). If you see a commit ID, beta or release candidate, stop. Choose **Install**, review the warning, then confirm **Install**. When prompted, choose **Reload**.
+2. Open **Taplin** from the **Browse** list. Marketplace recognised it as **Dashboard** in the [tested installation](compatibility.md#taplin-100). If asked for the type, choose **Dashboard**.
+3. Look for **1.0.0** or a [newer stable release](https://github.com/senyo888/taplin/releases/latest). If you see a commit ID, beta or release candidate, stop. Choose **Install**, review the warning, then confirm **Install**. When prompted, choose **Reload**.
 4. Open the dashboard editor and look for **Taplin** in **Add card**. Installation leaves your dashboards and sidebar unchanged. Follow one of the two routes below.
 
 **First custom card on this server?** If Taplin is missing after a reload, [check the installed module](troubleshooting.md#installation). A newly created web folder can require one Home Assistant restart even if no repair appears.
 
-Marketplace is built into Home Assistant. If you used HACS before updating, [check the migrated resources](migration.md#managed-updates-and-rollback) and keep a single Taplin module. You do not need to install HACS.
+If you used HACS before updating Home Assistant, [check the migrated resources](migration.md#managed-updates-and-rollback) and keep a single Taplin module.
 
 ## Add Taplin to the sidebar
 
@@ -80,7 +80,7 @@ On the Taplin welcome page select the paw, or on a card select the light. Choose
 
 ![A fresh card passes all five installation checks. Floating setup says None saved.](assets/taplin-check.png)
 
-Look for a passing **Launcher and version** check. The Marketplace and Taplin versions should agree for a stable release. The screenshot uses **1.0.0** as a rehearsal label. Earlier preview installations used a commit ID in Marketplace.
+Look for a passing **Launcher and version** check. The Marketplace and Taplin versions should agree for a stable release. For the first release both should show **1.0.0**. Earlier preview installations used a commit ID in Marketplace.
 
 **None saved** means Taplin found no saved floating rules in this installation. A new card can show **Configured** if another view already has rules. If the version check fails, [repair the installation](troubleshooting.md#installation) before changing any pet settings.
 

@@ -1,6 +1,6 @@
 # Roadmap
 
-This is a sequence of evidence questions. It carries no delivery dates, release numbers or permission to operate a live home.
+[Taplin 1.0.0](release.md) shipped on 21 December 2026. Start with the [installation guide](installation.md). The development stages below record how we tested the product. Follow-up work has no committed dates.
 
 | Stage | Question | Exit evidence |
 | --- | --- | --- |
@@ -34,11 +34,11 @@ The [layout trial](validation.md#dashboard-layout-coverage) confirmed the revise
 
 [5.2b · Installation and first use](manual-trial.md) adds a private offline walkthrough, verified file selection and [Quick start](usage.md#first-visit). Test new and returning clients, administrator checks, missing assets and recovery. Keep store installation and the independent device assessment separate.
 
-[5.2c · Documentation and presentation](tour.md) puts the [custom Marketplace route](installation.md#custom-marketplace-repository) first. It includes an illustrated guide, troubleshooting, a [release draft](release.md) and an offline rehearsal of a single-file Dashboard plugin. The manual kit remains the tested installation path.
+[5.2c · Documentation and presentation](tour.md) introduced an illustrated guide, troubleshooting and the single-file rehearsal. The [installation guide](installation.md) covers the published ZIP.
 
 [5.2d · First installation and single-file trial](validation.md#single-file-lab-trial) introduces Taplin as a new product. The isolated host trial covered the check-to-chat flow, initial load, memory, saved choices and recovery. The measured cost applies to desktop browsers at two viewport sizes. The [installation guide](installation.md) describes the custom Marketplace route.
 
-[5.2e · Offline packaging comparison](packaging.md) tested four delivery options, ZIP sizes and two first-use concepts. Loading just the chosen pet from an installation on Home Assistant is the leading proposal. The current single-file contract remains in place.
+[5.2e · Offline packaging comparison](packaging.md) tested four delivery options, ZIP sizes and two first-use concepts. The [released ZIP](marketplace-zip.md) installs artwork on Home Assistant so browsers can load just the selected pet.
 
 [5.2f · Managed installation and recovery](marketplace.md) compared official Marketplace and HACS behaviour and replayed two real builds in isolated browsers. Replacing the registered address removed floating rules even with five successful installation checks. Actual discovery, backup restoration, older clients, physical performance and a release format decision remain open.
 
@@ -117,7 +117,12 @@ A read-only browser projection helps test layout compatibility. It cannot establ
 | 5.27 · Public preview | [Signed-in installation and recovery](validation.md#public-marketplace-installation) passed on disposable Core, including the promoted RC3 card repair. |
 | 5.28 · Repository safeguards | [Accepted and blocked PRs](publication.md#promotion-checks) verified. [Tag protection](publication.md#tag-protection) active. |
 | 5.28a · Private reporting | Complete. [Private reporting](publication.md#private-reporting) is enabled. The maintainer verified queue access and notification settings and supports the [latest stable release](../SECURITY.md#version-coverage-and-response) from 1.0.0. External delivery remains unverified. D93 makes that test optional. |
-| 5.29 · Launch materials | Prepare the [guide](installation.md), [compatibility record](compatibility.md), [changelog](../CHANGELOG.md), [release draft](release.md) and [credits](brand.md#release-artwork). |
-| 5.29a · Launch wording | Align Taplin and Codex Pets across the repository, site and wiki. Keep the preview closure visible until a signed-in installation of the stable release passes. |
-| 5.30 · Release decision | Reconcile the exact proposed source, installer, independent reviews, device results, observation interruptions, known limits and recovery. Record the revision covered by each check. |
-| 5.31 · Publish and verify | Only after explicit approval, build the full version from `main`, publish the verified release and test the signed-in download. Default catalogue submission is separate. |
+| 5.29 · Launch materials | [Guide](installation.md), [compatibility record](compatibility.md), [changelog](../CHANGELOG.md), [release notes](release.md) and [artwork credits](brand.md#release-artwork) published. |
+| 5.29a · Launch wording | Shared the signed-in installation result with Codex Pets. Its site and wiki have their own publication process. |
+| 5.30 · Release decision | Approved 1.0.0 from [the reviewed revision](release.md#candidate-review). See [compatibility](compatibility.md) for the scope of each trial. |
+| 5.31 · Publish and verify | Published tag `1.0.0` and the complete ZIP. [Signed-in install, removal and reinstall](validation.md#public-marketplace-installation) passed on Core 2026.12.2. |
+
+## After 1.0.0
+
+- Test an actual update from 1.0.0 when a later stable release is available. Keep preview migration and physical Companion results separate.
+- Resolve the [HACS validator difference](compatibility.md#installer-differences) before considering a default catalogue submission. Keep installation through the custom link available in the meantime.

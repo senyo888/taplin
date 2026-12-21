@@ -1,6 +1,6 @@
 # 5.2i · Installation and file delivery
 
-**Private trial, 17 December 2026.** Take the split ZIP forward to a second host trial. Keep the self-contained module as a candidate for older installers. Installing the ZIP puts the artwork on Home Assistant. A browser opening a dashboard with Ember then needs just the launcher and Ember. No second download button or external pet service is needed.
+**Private trial, 17 December 2026.** The split ZIP went on to the [Linux trial](installer-trial.md) and [1.0.0 release](release.md). The self-contained module was a comparison fixture. Installing the ZIP puts the artwork on Home Assistant. A browser opening a dashboard with Ember then needs just the launcher and Ember. No second download button or external pet service is needed.
 
 The [5.2j Linux trial](installer-trial.md) follows up on native transfers, installer recovery, and migration from HACS.
 

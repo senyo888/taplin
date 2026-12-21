@@ -20,7 +20,7 @@ Omit home addresses and URLs, account or device identifiers, tokens, chat text, 
 
 The Taplin maintainer monitors GitHub’s private vulnerability reports. You can report a concern about any version, including a preview or an older installation.
 
-**Security fixes target the latest stable Taplin release**, starting with 1.0.0. No stable release has been published yet. Older versions and previews have no guaranteed backports.
+**Security fixes target the latest stable Taplin release**, starting with 1.0.0. Older versions and previews have no guaranteed backports.
 
 The maintainer will acknowledge reports privately, assess affected versions, test a repair with synthetic data and coordinate disclosure and recovery guidance with the reporter. Response and repair times depend on the issue.
 

@@ -1,6 +1,6 @@
 # Taplin 1.0.0 · A pet is for dashboards, not just for Christmas
 
-**Draft only.** Version 1.0.0 is unpublished. The [custom Marketplace repository](installation.md#custom-marketplace-repository) is reserved for stable releases.
+[Published on 21 December 2026](https://github.com/senyo888/taplin/releases/tag/1.0.0) · [Installation guide](installation.md#custom-marketplace-repository) · [Update and recovery](migration.md)
 
 ## Short description
 
@@ -32,15 +32,6 @@ One parcel left. The label just says “Dashboard”. From 1 December to 5 Janua
 
 ## Candidate review
 
-Follow the [promotion sequence](distribution.md#promotion-sequence) before using this draft.
+The published [release notes](https://github.com/senyo888/taplin/releases/tag/1.0.0) include the animated winter header, the still for reduced motion and the [artwork credits](brand.md#release-artwork).
 
-| Item | Status |
-| --- | --- |
-| First route | Marketplace custom repository, Dashboard category. Default catalogue submission comes later. |
-| Release header | Below the title, pair `taplin-1.0.0-special-guest.gif` with `taplin-1.0.0-special-guest-static.png` for reduced motion. Keep the artwork credits in the release notes and both files outside `taplin.zip`. See [D90](decisions.md). |
-| Intended deliverable | A Marketplace dashboard plugin with three residents, seven year-round visitors and Pocket Santa as a special guest. The [verified ZIP](marketplace-zip.md) is a private preview. |
-| Known limits | Requires Core 2026.12.2 or later. [Private Linux trials](installer-trial.md) covered local release fixtures. The [public branch trial](validation.md#public-marketplace-installation) covered RC2 and RC3 before the preview ended. A tagged download and real update offer remain unverified. Media permissions, tilt and keyboard behaviour vary. |
-| First installation | [Add the custom Dashboard repository](installation.md#custom-marketplace-repository), install Taplin, [add the manager](sidebar.md), verify the five checks and test a standalone card separately. Confirm removal and recovery separately. |
-| Credits | [MIT software](../LICENSE) · [Pet artwork and profiles](../THIRD_PARTY_NOTICES.md) under CC BY 4.0 · [Brand assets](brand.md) |
-
-Use the [private version rehearsal](marketplace-zip.md#versioned-rehearsal) to check the candidate. Omit example labels from the announcement. Before publishing, record the approved version and source revision, final ZIP and member digests and tested client range. Confirm artwork distribution, support and security reporting, public history review, unfiltered validation and the intended delivery route. After publication, confirm real discovery and installation before announcing availability. Keep installation, updates, removal and default listing as separate evidence. [Release gates](distribution.md#promotion-sequence)
+The numeric tag `1.0.0` resolves to [eb24c83](https://github.com/senyo888/taplin/commit/eb24c8301cdf74010a0c56c1a9b95296bcf68086). The 19 files in [`taplin.zip`](https://github.com/senyo888/taplin/releases/download/1.0.0/taplin.zip) include one launcher, eleven sheets and seven previews. A [SHA-256 checksum](https://github.com/senyo888/taplin/releases/download/1.0.0/taplin.zip.sha256) accompanies the ZIP. [Signed-in installation and reinstall](validation.md#public-marketplace-installation) passed on Home Assistant Core 2026.12.2. See [compatibility](compatibility.md) for the limits of that test.

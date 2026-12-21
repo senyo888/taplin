@@ -1,0 +1,17 @@
+name: HACS diagnostic
+on: workflow_dispatch
+
+permissions:
+  contents: read
+
+jobs:
+  legacy:
+    name: Check legacy HACS compatibility
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      # Preserve the full upstream result, including ZIP-only layout failures.
+      - uses: hacs/action@1ebf01c408f29afcb6406bd431bc98fd8cbb15aa
+        with:
+          category: plugin
+          comment: "false"

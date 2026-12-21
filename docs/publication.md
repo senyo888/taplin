@@ -1,19 +1,19 @@
-# Preparing the public repository
+# Maintaining the public repository
 
-**Stable releases only.** [D89](decisions.md) closes the branch preview. Keep the public repository available for review. Follow the [distribution sequence](distribution.md#promotion-sequence) for the first release and any later catalogue listing.
+**Stable releases only.** The public repository serves [Taplin 1.0.0](release.md) through the [custom Marketplace route](installation.md#custom-marketplace-repository). Use the [distribution sequence](distribution.md#promotion-sequence) for later versions and any catalogue submission.
 
 ## Public repository details
 
-| Field | Verified on 20 December 2026 |
+| Field | Verified on 21 December 2026 |
 | --- | --- |
 | Name | `senyo888/taplin` |
 | About | An animated dashboard pet for Home Assistant. Tap to chat with Assist or flick your floating Taplin to bounce it off the edge. |
-| Topics | `home-assistant`, `home-assistant-custom-card`, `lovelace`, `dashboard`, `assist` |
+| Topics | `home-assistant`, `home-assistant-custom-card`, `lovelace`, `dashboard`, `assist`, `codex-pets` |
 | Entry point | [README](../README.md), then [the sidebar or optional card](installation.md) and [the tour](tour.md) |
 | Help | [Support](../SUPPORT.md), [troubleshooting](troubleshooting.md) and [private security reporting](../SECURITY.md) |
 | Licence and illustrations | [MIT software licence](../LICENSE), [credits](../THIRD_PARTY_NOTICES.md) and [artwork inventory](brand.md#artwork-in-the-repository) |
 
-Recheck the description, topics and support links when the installation route changes. Keep the notice that Marketplace installation is pending until people can install the advertised stable release. Leave untested store buttons and status badges out.
+Recheck the description, topics and support links when the installation route changes. Check the README at the release tag as well as on `main`. Marketplace can show the tagged copy. Leave untested store buttons and status badges out.
 
 ## Review the candidate offline
 
@@ -40,6 +40,14 @@ The [Foundation workflow](../.github/workflows/foundation.yml) checks the source
 | Behaviour | Python results including skips, browser test syntax and [Node tests](../tests/ci.test.mjs) for navigation, layout, accounts, pet input and movement |
 | Marketplace launcher | Two identical builds for the selected label, valid JavaScript and the software licence and pet credits in the module |
 | Separate package run | [Full offline matrix](development.md#combined-regression-run), exact ZIP, artwork, install and recovery results |
+
+### Marketplace and HACS
+
+The [Marketplace workflow](../.github/workflows/marketplace.yml) checks the branch and all public releases. **Marketplace channel** rejects branch installers, prereleases, missing checksums and loose launchers. It checks that GitHub’s latest release matches the highest stable version and, on publication, the triggering tag. A fork without releases can run the source checks alone.
+
+**Verify published ZIP** starts a separate job on the exact tag. It runs the tagged build and compares the complete archive and checksum with the published files byte for byte. This checks what users can download even when the PR changes the next version. Repeat the [signed-in test](validation.md#public-marketplace-installation) to verify the actual installer.
+
+Run [HACS diagnostic](../.github/workflows/hacs.yml) manually in Actions to test the legacy installer. Record the full result and validator image digest. The [ZIP-only release fails that check](compatibility.md#installer-differences). A green Marketplace workflow does not establish HACS compatibility or catalogue eligibility.
 
 ### CodeRabbit
 
@@ -132,5 +140,5 @@ No fallback address has been verified. Before listing one, designate a monitor a
 ## What still needs verification
 
 - **After promotion**, compare the exact public tree, support links, history, installer assets and validation results with the reviewed revision. Include artwork and attachment checks. Recheck the [reporting settings](#private-reporting) and retain the previous working package.
-- **Before a release**, obtain the separate decisions in the [promotion sequence](distribution.md#promotion-sequence). Recheck the current installer requirements, unfiltered hosted validation and [recovery guide](migration.md). Keep the public branch trial separate from the tagged release test.
-- **Before announcing installation**, repeat the [signed-in trial](validation.md#public-marketplace-installation) against the version users actually receive. Include first-run delivery, saved card activation, floating permissions, uninstall and recovery. Check real update offers once there is a published predecessor. Align the preview notices in the README, installation, contribution, support, security and release pages. Default catalogue submission is a later decision.
+- **Before a release**, obtain the separate decisions in the [promotion sequence](distribution.md#promotion-sequence). Recheck the current installer requirements, published ZIP checks and separate HACS results and [recovery guide](migration.md). Keep the public branch trial separate from the tagged release test.
+- **Before announcing installation**, repeat the [signed-in trial](validation.md#public-marketplace-installation) against the version users actually receive. Include first-run delivery, saved card activation, floating permissions, uninstall and recovery. Check real update offers once there is a published predecessor. Align the version and availability notices in the README, installation, contribution, support, security and release pages. Default catalogue submission is a later decision.

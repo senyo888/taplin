@@ -1,8 +1,8 @@
 # Changes
 
-## Unreleased
+## [1.0.0](https://github.com/senyo888/taplin/releases/tag/1.0.0) · 21 December 2026
 
-### Taplin 1.0.0 highlights
+### Highlights
 
 - Search for **Taplin** in Home Assistant’s [icon picker](docs/sidebar.md#dashboard-icons) to use the speech paw or house on your cards and dashboards.
 - Give Bubble, Sprout or Ember a [card or a floating home](docs/installation.md). Play with your pet without setting up chat, or connect a [Home Assistant text assistant](docs/installation.md#what-you-need-for-chat).
@@ -11,7 +11,7 @@
 
 ### Installation and recovery
 
-- The Marketplace branch preview has ended. New installs and reinstalls will open with the first stable release for Home Assistant 2026.12.2 or later. [Keep an existing preview installed](docs/migration.md#backup-and-recovery-for-both-builds) and skip updates labelled with a commit ID.
+- The Marketplace branch preview has ended. Use [Add from link](docs/installation.md#custom-marketplace-repository) on Home Assistant 2026.12.2 or later. [Keep an existing preview installed](docs/migration.md#backup-and-recovery-for-both-builds) and skip updates labelled with a commit ID.
 - Fixed a card that could stay paused after **Save → Done**. It now resumes once Home Assistant confirms the current session.
 
 ## Preview changes
@@ -68,7 +68,7 @@
 
 - [Managed settings](docs/settings-recovery.md) keep floating assignments separate from the installer. Administrators can download a backup, review recovery and check for missing assignments.
 
-## Unreleased · private beta
+## Earlier private beta changes
 
 - Keep the pet and paw available after a dashboard shortcut when Home Assistant still lists the previous tab. Preserve an open chat when the Companion app removes its sign-in flag. Reject ambiguous card addresses and recheck the active tab before Send.
 
