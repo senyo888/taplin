@@ -1,8 +1,24 @@
 # Verify a Marketplace ZIP
 
-**Private preview, 17 December 2026.** One `taplin.zip` installs the launcher and local artwork in the disposable Marketplace trial. The [repository manifest](../hacs.json) stays at the repository root. The [manual kit](manual-trial.md) and the earlier embedded module have different contents and settings behaviour.
+[Taplin 1.0.0](release.md#candidate-review) ships one `taplin.zip` with the launcher and artwork. The [repository manifest](../hacs.json) stays at the repository root. The [manual kit](manual-trial.md) and the earlier embedded module have different contents and settings behaviour.
+
+## Check the published installer
+
+Use a clean checkout of tag `1.0.0` and a fresh output directory. From the repository root, rebuild the package and compare both public downloads. These commands require the GitHub CLI and read public release assets.
+
+```sh
+python3 -IB scripts/build.py
+python3 -IB scripts/release.py build 1.0.0
+gh release download 1.0.0 --repo senyo888/taplin --pattern taplin.zip --pattern taplin.zip.sha256 --dir local/download
+cmp local/download/taplin.zip local/Taplin-rehearsal-1.0.0/taplin.zip
+cmp local/download/taplin.zip.sha256 local/Taplin-rehearsal-1.0.0/taplin.zip.sha256
+```
+
+The [1.0.0 installer](https://github.com/senyo888/taplin/releases/download/1.0.0/taplin.zip) is 27,337,318 bytes. Its SHA-256 is `4190e556d01e56d1e26be4ed8a49ef0902466bf65b44b415c8f766d50cad503b`. See [installation results](validation.md#public-marketplace-installation) for the separate signed-in test.
 
 ## Build and verify
+
+These commands rehearse a preview with the current 19-file layout. For the public release, use the tagged build above.
 
 Start with the [verified manual build and local artwork](development.md#custom-repository-rehearsal). Run from the repository root. The builder prints the private output path and the archive and member SHA-256 values. Set `ZIP_PATH` to the printed path for the second command.
 
@@ -31,19 +47,21 @@ These checks help diagnose mixed versions or missing files. A running module can
 
 ## Evidence and limits
 
+The private trial on 17 December 2026 used 21 files. The current 19-file package has [separate installation evidence](validation.md#public-marketplace-installation).
+
 - **Installer.** A disposable macOS ARM64 Core 2026.12.2 process with frontend 20261125.5 used real Marketplace install handlers, local metadata and ZIPs, synthetic accounts and buffered file serving. A simulated resource write error left the previous registration pointing at new files. Reinstalling the new ZIP repaired the address. The 21 files matched on disk and over HTTP before the update, after repair and after a fresh Core start. The settings, dashboard and unrelated resource survived. The [Linux result](installer-trial.md) covers the earlier builds.
 - **Browser.** The [separate loopback fixture](../tests/packaging/zip.cjs) ran WebKit at phone size and Chromium at tablet size. Both versions showed Ember, the paw, Stay and 110% on a short one-card view. An excluded resident saw neither control. Tests covered an old window, a fresh load under the stale address, a version switch during an artwork read with an unchanged registration, a mid-check registration change, repaired registration, missing resident and guest sheets, a corrupt preview and launcher, cancellation and a new card without floating settings. The preceding preview differs by a synthetic source comment before stamping. Version selection was explicit. See the separate selector check below for synthetic ordering. Real update offers remain unverified.
-- **Scope.** The isolated Core environment had incomplete unrelated integrations, including voice and camera. The browser fixtures simulated Home Assistant. No live server, physical Companion device, provider, signed-in discovery or public release was involved. Keep the repository private until a separate publication decision.
+- **Scope.** The isolated Core environment had incomplete unrelated integrations, including voice and camera. The browser fixtures simulated Home Assistant. No live server, physical Companion device, provider, signed-in discovery or public release was involved.
 
 ## Version selection rehearsal
 
-For a future release, use the same numeric tag text in the published release, the launcher stamp and the Marketplace resource suffix after the numeric repository ID. For example, a hypothetical tag `X.Y.Z` would mean `?v=<repository-id>-X.Y.Z`. Keep beta and RC labels in offline rehearsals. Only stable versions may be tagged or published. The default preview builder generates private preview identifiers from content. They have no chronological ordering. Renaming a ZIP cannot turn a preview into a release.
+For each release, use the same numeric tag text in the published release, the launcher stamp and the Marketplace resource suffix after the numeric repository ID. For example, a hypothetical tag `X.Y.Z` would mean `?v=<repository-id>-X.Y.Z`. Keep beta and RC labels in offline rehearsals. Only stable versions may be tagged or published. The default preview builder generates private preview identifiers from content. They have no chronological ordering. Renaming a ZIP cannot turn a preview into a release.
 
 The [offline selector test](../tests/packaging/version_order.py) ran 13 synthetic newest-first feeds through the installed Core 2026.12.2 Marketplace selector. It checked stable and prerelease visibility, opt-in, equality, upgrade and downgrade suppression. The test also compares seven adjacent upgrades with the local version rules, including beta 2 to beta 10 and release candidate to final. Build for an approved tag and recheck the stamp and digests before publication. After an authorised release, verify discovery and installation with a signed-in client. Check real offers and upgrades when a previous release exists. Follow the [discovery sequence](distribution.md#discovery-and-update-checks).
 
 ## Versioned rehearsal
 
-Use the [release builder](../scripts/release.py) from the repository root after preparing the [manual build and local catalogue](development.md#custom-repository-rehearsal). These example labels exercise an upgrade on one source snapshot. No version is assigned to the project. The commands do not contact a server, create a tag or publish anything.
+Use the [release builder](../scripts/release.py) from the repository root after preparing the [manual build and local catalogue](development.md#custom-repository-rehearsal). These example labels exercise an upgrade on one source snapshot. Use the [tagged build](#check-the-published-installer) for release comparisons. The commands do not contact a server, create a tag or publish anything.
 
 ```sh
 python3 -IB scripts/release.py check-source 1.0.0 --previous 1.0.0-rc.1

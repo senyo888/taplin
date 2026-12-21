@@ -4,7 +4,7 @@
 
 [Installation guide](installation.md) · [Feature tour](tour.md) · [Visual setup and card editor](setup.md) · [First visit](usage.md#first-visit) · [Use your pet](usage.md) · [Check compatibility](compatibility.md) · [Fix a problem](troubleshooting.md)
 
-**Before launch** · Marketplace installation will open with the first stable release. [Try Taplin offline](development.md#build-and-inspect) or check [which build was tested](compatibility.md#preview-test-coverage). [Get help](../SUPPORT.md) or [report a concern privately](../SECURITY.md).
+**[Taplin 1.0.0](https://github.com/senyo888/taplin/releases/tag/1.0.0)** · [Installation](installation.md) covers the custom Marketplace route. [Try Taplin offline](development.md#build-and-inspect) or check [which build was tested](compatibility.md#taplin-100). [Get help](../SUPPORT.md) or [report a concern privately](../SECURITY.md).
 
 [Add Taplin to the sidebar](installation.md#add-taplin-to-the-sidebar) to [set up a floating pet](setup.md#float-over-your-existing-cards) without saving a card. For a pet inside a scene, [add a standalone card](installation.md#add-your-first-card).
 
@@ -48,16 +48,16 @@ For engineering work read the [original handoff](handoff.md) alongside the [curr
 | How do I verify the local module? | [Offline package check](distribution.md#offline-package-check), [verifier](../scripts/check_package.py) and [package tests](../tests/test_package.py) |
 | Which artwork should I use? | [Logo and header](brand.md), [pet credits](../THIRD_PARTY_NOTICES.md) and [software licence](../LICENSE) |
 | What changed? | [Change log](../CHANGELOG.md) and [migration](migration.md) |
-| What would ship first? | [Release draft](release.md), [custom candidate](distribution.md#custom-repository-candidate) and [local packaging](development.md#custom-repository-rehearsal) |
-| How do we prepare the public repository? | [Public materials and checks](publication.md) |
+| What shipped in 1.0.0? | [Release notes](release.md), [installation results](validation.md#public-marketplace-installation) and [package verification](marketplace-zip.md) |
+| How do we maintain the public repository? | [Public materials and checks](publication.md) |
 | Which checks run on a pull request? | [Required checks](publication.md#promotion-checks), [Foundation](../.github/workflows/foundation.yml) and [advisory CodeRabbit reviews](publication.md#coderabbit) |
 | What can we distribute? | [Distribution and releases](distribution.md) and [package metadata](../hacs.json) |
-| What work comes next? | [Roadmap](roadmap.md) and [first work order](handoff.md) |
+| What work comes next? | [Roadmap](roadmap.md) and [maintenance brief](handoff.md) |
 
 ## Precedence and evidence
 
 A current instruction governs the authorised task. An explicit decision supersedes a conflicting proposal. The subject contract owns intended behaviour. Code at the identified revision determines implemented behaviour. A reproducible test or dated observation determines what was seen. A provider record establishes its own publication or catalogue state. Record discrepancies and resolve them at the owning source. Documentation or a passing mockup cannot establish an installation.
 
-## Before public distribution
+## Before each release
 
 Verify the custom installer instructions on the intended client and attach versioned evidence. Review screenshots, rights, accessibility and the reporting channel before publication. Keep work notes, device evidence, review transcripts and access instructions outside tracked documentation.

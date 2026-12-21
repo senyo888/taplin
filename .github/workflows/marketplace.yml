@@ -14,6 +14,8 @@ jobs:
     name: Marketplace channel
     runs-on: ubuntu-24.04
     timeout-minutes: 10
+    outputs:
+      version: ${{ steps.channel.outputs.version }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -25,19 +27,49 @@ jobs:
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
+          PUBLISHED_TAG: ${{ github.event.release.tag_name }}
         run: |
           gh api --paginate --slurp \
             "repos/$GITHUB_REPOSITORY/releases?per_page=100" > "$RUNNER_TEMP/releases.json"
-          channel="$(python3 -IB scripts/check_marketplace.py < "$RUNNER_TEMP/releases.json")"
-          echo "channel=$channel" >> "$GITHUB_OUTPUT"
-          if [[ "$channel" == unreleased ]]; then
-            echo 'No published installer. Full HACS validation is pending the first stable release.' >> "$GITHUB_STEP_SUMMARY"
+          version="$(python3 -IB scripts/check_marketplace.py < "$RUNNER_TEMP/releases.json")"
+          if [[ -z "$version" ]]; then
+            # A contributor's fork may have no releases of its own.
+            test "$GITHUB_REPOSITORY" != senyo888/taplin
             test "$GITHUB_EVENT_NAME" != release
+            echo 'No releases on this fork. Skipping the download check.' >> "$GITHUB_STEP_SUMMARY"
+            exit 0
           fi
-      # The pinned wrapper uses the validator image maintained by HACS.
-      - name: Validate the dashboard repository
-        if: steps.channel.outputs.channel == 'stable' || github.event_name == 'workflow_dispatch'
-        uses: hacs/action@1ebf01c408f29afcb6406bd431bc98fd8cbb15aa
+          test "$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq .tag_name)" = "$version"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+  installer:
+    name: Verify published ZIP
+    needs: distribution
+    if: needs.distribution.outputs.version != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      VERSION: ${{ needs.distribution.outputs.version }}
+    steps:
+      - name: Check out the release tag in a clean job
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          category: plugin
-          comment: "false"
+          ref: refs/tags/${{ needs.distribution.outputs.version }}
+          persist-credentials: false
+      - name: Rebuild the complete installer from the tagged source
+        shell: bash
+        run: |
+          test "$(git rev-parse HEAD)" = "$(git rev-parse "refs/tags/$VERSION^{commit}")"
+          python3 -IB scripts/build.py
+          GITHUB_REF="refs/tags/$VERSION" python3 -IB scripts/release.py build "$VERSION"
+      - name: Compare the public installer and checksum byte for byte
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download "$VERSION" --repo "$GITHUB_REPOSITORY" \
+            --pattern taplin.zip --pattern taplin.zip.sha256 --dir "$RUNNER_TEMP/public"
+          for file in taplin.zip taplin.zip.sha256; do
+            cmp "local/Taplin-rehearsal-$VERSION/$file" "$RUNNER_TEMP/public/$file"
+          done
+          sha256sum "$RUNNER_TEMP/public/taplin.zip"

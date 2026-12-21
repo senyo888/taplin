@@ -1,6 +1,6 @@
 # Contributing to Taplin
 
-The source is public. The Marketplace preview has ended. To test changes, [build and run Taplin offline](docs/development.md#build-and-inspect).
+Use [stable releases](https://github.com/senyo888/taplin/releases) for installation. To test changes, [build and run Taplin offline](docs/development.md#build-and-inspect).
 
 Please agree the scope with the maintainer before contributing. Original software uses [MIT](LICENSE). [Pet artwork and profiles](THIRD_PARTY_NOTICES.md) have separate credits. Agree on rights before submitting other material.
 

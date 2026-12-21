@@ -55,18 +55,34 @@ class DashboardDistribution(unittest.TestCase):
 
 
 class MarketplaceChannel(unittest.TestCase):
+    def test_publication_must_check_the_triggering_tag(self):
+        select = runpy.run_path(str(ROOT / "scripts/check_marketplace.py"))["latest_version"]
+        release = {"tag_name": "1.0.0", "draft": False, "prerelease": False,
+                   "assets": [{"name": name, "state": "uploaded"}
+                              for name in ("taplin.zip", "taplin.zip.sha256")]}
+        self.assertEqual(select([[release]], "1.0.0"), "1.0.0")
+        for feed in ([[]], [[release]], [[release, dict(release, tag_name="1.2.0")]]):
+            with self.subTest(feed=feed), self.assertRaises(ValueError):
+                select(feed, "1.1.0")
+
     def test_published_feed(self):
-        check = runpy.run_path(str(ROOT / "scripts/check_marketplace.py"))["has_stable_release"]
+        check = runpy.run_path(str(ROOT / "scripts/check_marketplace.py"))["latest_version"]
         archive = {"name": "taplin.zip", "state": "uploaded"}
-        stable = {"tag_name": "1.0.0", "draft": False, "prerelease": False, "assets": [archive]}
+        checksum = dict(archive, name="taplin.zip.sha256")
+        stable = {"tag_name": "1.0.0", "draft": False, "prerelease": False, "assets": [archive, checksum]}
         draft = dict(stable, draft=True, prerelease=True, tag_name="1.0.1-rc.1")
         self.assertFalse(check([[]]))
         self.assertFalse(check([[draft]]))
-        self.assertTrue(check([[draft], [stable]]))
+        self.assertEqual(check([[draft], [stable]]), "1.0.0")
+        # Neither publication order nor string comparison establishes the newest version.
+        self.assertEqual(check([[dict(stable, tag_name="1.9.0")], [draft, dict(stable, tag_name="1.10.0")],
+                                [stable]]), "1.10.0")
         for change in [{"tag_name": "1.1.0-beta.1"}, {"tag_name": "1.1.0-rc.3"},
                        {"prerelease": True}, {"assets": []},
-                       {"assets": [dict(archive, state="starter")]},
-                       {"assets": [archive, dict(archive, name="taplin.js")]}]:
+                       {"assets": [archive]}, {"assets": [checksum]},
+                       {"assets": [archive, checksum, checksum]},
+                       {"assets": [dict(archive, state="starter"), checksum]},
+                       {"assets": [archive, checksum, dict(archive, name="taplin.js")]}]:
             with self.subTest(change=change), self.assertRaises(ValueError):
                 check([[stable], [dict(stable, **change)]])
         for missing in [[], None, [{"message": "unavailable"}]]:

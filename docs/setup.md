@@ -35,7 +35,7 @@ Search by dashboard, tab, account or pet. Each row shows who the assignment is f
 - **Add Taplin** opens setup. Choose one tab and audience.
 - **Edit** changes that assignment. For a resident, you can also change **Available assistants**. To turn off the assignment, choose **Remove from this view**. Check whether a group default will take its place.
 - **Copy** starts a new assignment for the same account or administrator group. Choose another tab, check the settings, then select **Review**. Existing assignments for that audience cannot be overwritten by copying. If an older resident rule allows every assistant, first edit it to choose the permitted assistants.
-- **Apply** or **Remove** writes one reviewed change. Use **Undo** on the confirmation screen to reverse it. Reload the affected dashboards. A manual installation also needs a reload of this setup window after its resource changes. The [managed preview](settings-recovery.md) saves assignments separately.
+- **Apply** or **Remove** writes one reviewed change. Use **Undo** on the confirmation screen to reverse it. Reload the affected dashboards. A manual installation also needs a reload of this setup window after its resource changes. The [managed installation](settings-recovery.md) saves assignments separately.
 
 **Needs attention** filters the list to problems such as a missing tab, a disabled account or an unavailable assistant. Check Home Assistant and choose **Refresh**. Rows with an unresolved target or failed account or assistant lookup are read-only. If one selected assistant has disappeared, **Edit** lets you remove the unavailable entry or return to built-in Assist. Review the remaining choices before saving.
 

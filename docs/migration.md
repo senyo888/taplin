@@ -1,6 +1,6 @@
 # Update and recovery
 
-For a first installation, follow [Install Taplin](installation.md). This reference covers recovery and switching between private test builds. The [single-file rehearsal](validation.md#single-file-lab-trial) used one manually managed registration throughout.
+For a first installation, follow [Install Taplin](installation.md). This reference covers managed updates, recovery and earlier test builds. The [single-file rehearsal](validation.md#single-file-lab-trial) used one manually managed registration throughout.
 
 The managed ZIP keeps floating rules in a hidden settings dashboard. The manual kit stores rules in the module address. Both builds include the licence and pet credits. Instructions about copying or restoring the module URL or query apply **only to manual installations**. For Marketplace, use [managed backup and recovery](#backup-and-recovery-for-both-builds). Marketplace manages the exact versioned module address. Keep it unchanged. Only the manual kit uses URL parameters for the [persistent overlay and sidebar](lab.md#floating-on-normal-visits). For a manual rollback to a build without this icon, restore the prior sidebar icon before changing the module URL. The prior [live recovery cycle](validation.md#shared-resource-recovery) used earlier manual builds.
 
@@ -16,9 +16,9 @@ Existing group defaults and resident rules continue to work. A personal administ
 
 ## Managed updates and rollback
 
-**If you installed the branch preview**, skip commit ID updates and keep your current installation. Marketplace can still show changes to the source as updates. Wait until it offers a [published stable version](https://github.com/senyo888/taplin/releases). Keep a backup before updating.
+**If you installed the branch preview**, [back up your settings](#backup-and-recovery-for-both-builds) and keep your installation. Skip updates labelled with a commit ID. Choose [1.0.0](release.md) only when Marketplace offers that version. We verified [fresh installation and reinstall](validation.md#public-marketplace-installation). A direct upgrade from the preview and an update from a previous stable release remain untested.
 
-For the managed candidate, keep Home Assistant on a patched version at or above 2026.12.2. Use [backup and recovery](settings-recovery.md) for floating assignments. When [moving from HACS](https://www.home-assistant.io/integrations/marketplace/#coming-from-hacs), verify a single Marketplace resource under `/local/community/taplin/` and check the assigned pet on the shortest configured view before adding anything.
+For a managed installation, keep Home Assistant on a patched version at or above 2026.12.2. Use [backup and recovery](settings-recovery.md) for floating assignments. When [moving from HACS](https://www.home-assistant.io/integrations/marketplace/#coming-from-hacs), verify a single Marketplace resource under `/local/community/taplin/` and check the assigned pet on the shortest configured view before adding anything.
 
 If installation reports an error after writing files, the resource can still point to the previous version. [Reinstalling the same complete, verified package](installer-trial.md) repaired that case. Reload in both a returning and a fresh browser. In the [verified ZIP trial](marketplace-zip.md), run **Quick start → Check installation** and confirm **Launcher and version** passes. Check each floating assignment even when **Floating setup** passes. Preserve pet data. Avoid a second module and do not downgrade Home Assistant.
 

@@ -1,6 +1,6 @@
 # Distribution and release gates
 
-**Stable releases only.** [D89](decisions.md) supersedes the branch preview. Marketplace installation opens with the first approved release.
+**Stable releases only.** [D89](decisions.md) supersedes the branch preview. [Taplin 1.0.0](https://github.com/senyo888/taplin/releases/tag/1.0.0) is the first stable release.
 
 ## One Marketplace plugin
 
@@ -10,24 +10,24 @@ The [built-in Marketplace](https://www.home-assistant.io/integrations/marketplac
 
 | Component | Working contract |
 | --- | --- |
-| Repository | `senyo888/taplin`, default branch `main`. Check name collisions and rights again before public use. |
+| Repository | Public `senyo888/taplin`, default branch `main`. The release tag identifies the installed source. |
 | Manifest | Root [hacs.json](../hacs.json) names Taplin and `taplin.js`. The minimum is Core 2026.12.2. The [Linux trial](installer-trial.md) covers acceptance on that version and refusal by an older installer. Keep integration-only metadata out. |
-| Artifact | The private candidate is one [verified taplin.zip](marketplace-zip.md) containing a managed launcher, 11 sheets and seven previews. Record the toolchain, source revision, manifest, archive digest and member hashes. The manual loader alone cannot reproduce this install. |
+| Artifact | The stable installer is one [verified taplin.zip](marketplace-zip.md) containing a managed launcher, 11 sheets and seven previews. Record the toolchain, source revision, manifest, archive digest and member hashes. The manual loader alone cannot reproduce this install. |
 | Discovery | Keep branch installers out of Git. Offer only a complete `taplin.zip` on a stable GitHub release. |
 | Install | Expect Marketplace to serve `/local/community/taplin/taplin.js` with versioning. Verify the actual installed path. Check YAML-managed resources separately. Avoid duplicate entries. Test existing HACS resources for migration only. |
-| Multi-file builds | The split ZIP installed on Core 2026.12.2 without a standalone asset. Verify the full contents before distribution. Keep the embedded module as a comparison fixture pending a format decision. |
+| Multi-file builds | [Core 2026.12.2](validation.md#public-marketplace-installation) installed all 19 files from the ZIP. [Legacy HACS](compatibility.md#installer-differences) cannot resolve the package. |
 
 ## Custom repository candidate
 
-[D55](decisions.md) makes the custom Dashboard repository the initial target. The [installation plan](installation.md#custom-marketplace-repository) separates that route from the private ZIP and a later default catalogue listing. The [release draft](release.md) is for review.
+Under [D55](decisions.md), the [custom Dashboard route](installation.md#custom-marketplace-repository) is the initial distribution channel. The [1.0.0 release notes](release.md) cover that package. A default catalogue listing remains separate.
 
 The earlier [local rehearsal](development.md#custom-repository-rehearsal) projects a root `hacs.json` and one `dist/taplin.js`. The builder checks the private kit, exact manifest, file pins and [packaged loader](../scripts/packaged-art.js). It replaces only the reviewed artwork loader and its recovery message. The resulting module carries 11 original WebP sheets and seven PNG previews in Base64. The browser checks decoded bytes with SHA-256 or verifies bounded blocks of the encoded data where Web Crypto is unavailable. These checks detect corruption. Authenticate the complete module separately.
 
-The [earlier comparison](packaging.md) measured a 40.5 MB uncompressed module with the previous catalogue. Rebuild to measure the current selection. The [isolated trial](validation.md#single-file-lab-trial) of the earlier three-pet module measured about 6.2 MiB of additional JavaScript heap in Chromium. Measure load, memory, responsiveness, caching and return on physical clients before choosing the release format. See [D84’s artwork scope](brand.md#distribution-scope) for the reviewed package. Public distribution needs separate approval. The manual kit and preview are independent.
+The [earlier comparison](packaging.md) measured a 40.5 MB uncompressed module with the previous catalogue. Rebuild to measure the current selection. The [isolated trial](validation.md#single-file-lab-trial) of the earlier three-pet module measured about 6.2 MiB of additional JavaScript heap in Chromium. Measure load, memory, responsiveness, caching and return on physical clients before changing the release format. See [D84’s artwork scope](brand.md#distribution-scope) for the reviewed package. Public distribution needs separate approval. The manual kit and preview are independent.
 
 The [5.2e offline comparison](packaging.md) measured the current full catalogue, a three-pet module with separate visitors, one-button browser setup and separately installed artwork. The [5.2f installer investigation](marketplace.md) tests the split package and standalone fallback together. Both inspected installers replace the module URL, which can erase floating assignments. The [5.2h disposable Core trial](settings-recovery.md#disposable-core-trial) preserved assignments outside that URL.
 
-The [5.2i delivery comparison](delivery.md) and [5.2j Linux trial](installer-trial.md) favour a single ZIP for Marketplace. Give changed bytes a new version. Verify every file and compressed copy on disk and over HTTP. Check the actual registration separately. A valid archive with missing artwork can install successfully and a warm browser can hide the omission. Include a fresh profile and a returning profile after upgrades and repairs. Verify release-backed discovery after publication and before announcing availability.
+The [5.2i delivery comparison](delivery.md) and [5.2j Linux trial](installer-trial.md) favour a single ZIP for Marketplace. Give changed bytes a new version. Verify every file and compressed copy on disk and over HTTP. Check the actual registration separately. A valid archive with missing artwork can install successfully and a warm browser can hide the omission. Include a fresh profile and a returning profile after upgrades and repairs. The [public installation](validation.md#public-marketplace-installation) confirmed release-backed discovery for 1.0.0.
 
 ## Branch installation
 
@@ -86,7 +86,7 @@ Under [D83](decisions.md), beta work on `senyo888-patch-1` may advance only as f
 1. **Private engineering.** Run the foundation checks. Add a reproducible locked build, behavioural and accessibility suites, artifact inspection, dependency notices and failure testing. Use synthetic fixtures. Conduct authorised manual test installations in isolation before claiming runtime support.
 2. **Prepare public materials.** Resolve licence, artwork provenance, disclosure route, supported range, screenshots of the actual build, installation and removal, upgrade notes, docs and support capacity. Audit *all history* and release assets for personal data and secrets. Stop on any exposure. A private Git history can become public later.
 3. **Visibility decision.** Obtain explicit permission before changing visibility. Recheck owner, name, description, public topics, issues, default branch, archive state, real README images and support links. Both clients require publicly readable sources. Avoid advertising install links before a functioning package exists.
-4. **Check distribution.** The [compatibility workflow](../.github/workflows/marketplace.yml) checks the branch and published release metadata. Before the first release, expect no installable branch and no successful HACS claim. Manual runs invoke the full [HACS action](https://github.com/hacs/action) even before launch. It can reject a source-only tree. On publication and subsequent pushes and pull requests, require all HACS checks and record the validator image digest. Verify the actual Marketplace separately.
+4. **Check distribution.** Run the [Marketplace workflow](publication.md#marketplace-and-hacs) on the branch and verify the existing release against its tag. Repeat after publication for the new tag. Run the full [HACS diagnostic](../.github/workflows/hacs.yml) separately before claiming legacy support or seeking catalogue inclusion. Record its image digest and any failure.
 5. **Release decision.** After review and explicit release authority, use a versioned tag and full non-prerelease GitHub release with the verified artifact, checksums, compatibility, tested installation and any applicable upgrade path, known limitations and reversal instructions. A tag alone is insufficient. Verify the downloadable asset against the tested hash. Keep later releases tied to one source version.
 6. **Custom installation.** Test discovery by URL, fresh install, update when a prior build exists, removal and recovery on the targeted Marketplace client. Verify resource registration, browser reload, YAML instructions and served bytes. Document missing upgrade evidence honestly on the first release. Use a category-qualified My Home Assistant link only after testing.
 7. **Catalogue submission.** On separate approval, the repository owner or a major contributor should follow the current personal-fork procedure. Add `senyo888/taplin` in alphabetical order in the `plugin` list on a new branch from upstream `master`, subject to recheck. Complete the template with release and passing unfiltered action links. Do not request reviewers. Track submission, acceptance, subsequent scan and observed availability independently.
