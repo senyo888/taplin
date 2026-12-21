@@ -68,7 +68,7 @@ The [owner decisions](decisions.md) cover the MIT licence for the original softw
 | Custom installation and support | [Install](installation.md), [use](usage.md), [update and roll back](migration.md), [troubleshoot](troubleshooting.md). Keep the [compatibility matrix](compatibility.md) limited to observed combinations. |
 | Build and provenance | Rebuild from declared inputs, compare the module and preview, verify every kit member, retain exact hashes and distinguish installed bytes. No third-party runtime libraries. |
 | Documentation assets | Check the header and logo on narrow and wide screens. Keep trial screenshots private. Review synthetic UI screenshots and attribution before public use. |
-| Disclosure and support | Use [ordinary support](../SUPPORT.md) for general questions. Keep [security and privacy reports](../SECURITY.md) private. Before launch, confirm that a new user can reach the private route, who monitors it and which versions receive support. |
+| Disclosure and support | Use [ordinary support](../SUPPORT.md) for general questions. Keep [security and privacy reports](../SECURITY.md) private. Before release, complete the [reporting configuration checks](publication.md#private-reporting) and confirm who monitors reports and which versions receive fixes. |
 | Publication | Audit all history and the final selected files again before any visibility change. Local history alone cannot establish remote coverage. Confirm brand rights, store rules, discovery path, unfiltered validation and real installs separately. |
 
 ## Discovery and update checks

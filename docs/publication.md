@@ -105,16 +105,28 @@ Before tagging, confirm release approval, the exact `main` commit and the matchi
 
 ## Private reporting
 
-[GitHub private vulnerability reporting](../SECURITY.md) is enabled for the public repository. Verify the route before launch without using a real vulnerability or household details.
+Before each release, verify these settings under [D93](decisions.md).
+
+- Confirm GitHub private vulnerability reporting is enabled for Taplin and the link in [SECURITY.md](../SECURITY.md) points to this repository’s private form.
+- Confirm the maintainer can open the private advisory queue and has **Security alerts** or **All Activity** selected. Check the notification destination.
+- Confirm who monitors the queue and acknowledges reports privately, and which versions receive fixes.
+
+### Optional delivery test
+
+An outside tester is optional for every release. Keep submission, alert delivery and reply receipt marked unverified until each has been observed. An empty queue alone says nothing about delivery.
 
 1. Ask an authorised tester outside the repository team to open the private form. Use a harmless, unique test reference. Have the sender confirm GitHub accepted it for this repository.
 2. Match that reference in the maintainer’s private advisory queue and separately in the notification inbox. A missing report leaves submission unresolved. If the report is present but the alert is missing, check the repository’s security alerts and the maintainer’s notification routing.
-3. Acknowledge the test privately, confirm the sender received the reply and close the test without publishing it. Record only the outcome and time privately. Confirm who monitors new reports and which versions receive fixes.
+3. Acknowledge the test privately, confirm the sender received the reply and close the test without publishing it. Record only the outcome and time privately.
+
+### Reports and fallback contacts
+
+Handle genuine reports under the [security policy](../SECURITY.md), including private acknowledgement.
 
 No fallback address has been verified. Before listing one, designate a monitor and, with authorisation, verify private receipt and reply from an external account. Keep personal addresses and test records private. [GitHub reporting setup](https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/configure-vulnerability-reporting/configure-for-a-repository)
 
 ## What still needs verification
 
-- **After promotion**, compare the exact public tree, support links, history, installer assets and validation results with the reviewed revision. Include artwork and attachment checks. Recheck the reporting route and retain the previous working package.
+- **After promotion**, compare the exact public tree, support links, history, installer assets and validation results with the reviewed revision. Include artwork and attachment checks. Recheck the [reporting settings](#private-reporting) and retain the previous working package.
 - **Before a release**, obtain the separate decisions in the [promotion sequence](distribution.md#promotion-sequence). Recheck the current installer requirements, unfiltered hosted validation and [recovery guide](migration.md). Keep the public branch trial separate from the tagged release test.
 - **Before announcing installation**, repeat the [signed-in trial](validation.md#public-marketplace-installation) against the version users actually receive. Include first-run delivery, saved card activation, floating permissions, uninstall and recovery. Check real update offers once there is a published predecessor. Align the preview notices in the README, installation, contribution, support, security and release pages. Default catalogue submission is a later decision.
