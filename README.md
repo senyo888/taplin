@@ -115,22 +115,8 @@ Bubble, Sprout and Ember by Senyo via [Codex Pets](THIRD_PARTY_NOTICES.md), used
 
 ---
 
-<div align="center">
-  <p><sub>Explore our other projects</sub></p>
-  <table>
-    <tr>
-      <td align="center" width="220">
-        <a href="https://senyo888.github.io/humidity-intelligence/">
-          <img src="docs/assets/humidity-intelligence.png" alt="" width="48" height="48"><br>
-          <strong>Humidity Intelligence&nbsp;→</strong>
-        </a>
-      </td>
-      <td align="center" width="220">
-        <a href="https://senyo888.github.io/thermal-intelligence/">
-          <img src="docs/assets/thermal-intelligence.png" alt="" width="48" height="48"><br>
-          <strong>Thermal Intelligence&nbsp;→</strong>
-        </a>
-      </td>
-    </tr>
-  </table>
-</div>
+<p align="center">
+  Explore our other projects<br>
+  <a href="https://senyo888.github.io/humidity-intelligence/"><img src="docs/assets/project-humidity-intelligence.svg" alt="Humidity Intelligence →" width="268"></a>
+  <a href="https://senyo888.github.io/thermal-intelligence/"><img src="docs/assets/project-thermal-intelligence.svg" alt="Thermal Intelligence →" width="268"></a>
+</p>
