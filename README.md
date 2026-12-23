@@ -112,3 +112,25 @@ Your choice stays with your account in this browser or app at this Home Assistan
 [Changes](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [MIT software licence](LICENSE) · [Artwork and credits](docs/brand.md)
 
 Bubble, Sprout and Ember by Senyo via [Codex Pets](THIRD_PARTY_NOTICES.md), used under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The portraits use the original Codex Pets previews. The header and examples crop, scale and arrange frames. See the [full credits](THIRD_PARTY_NOTICES.md). Taplin is an independent community project with no affiliation to Home Assistant, HACS or OpenAI.
+
+---
+
+<div align="center">
+  <p><sub>Explore our other projects</sub></p>
+  <table>
+    <tr>
+      <td align="center" width="220">
+        <a href="https://senyo888.github.io/humidity-intelligence/">
+          <img src="docs/assets/humidity-intelligence.png" alt="" width="48" height="48"><br>
+          <strong>Humidity Intelligence&nbsp;→</strong>
+        </a>
+      </td>
+      <td align="center" width="220">
+        <a href="https://senyo888.github.io/thermal-intelligence/">
+          <img src="docs/assets/thermal-intelligence.png" alt="" width="48" height="48"><br>
+          <strong>Thermal Intelligence&nbsp;→</strong>
+        </a>
+      </td>
+    </tr>
+  </table>
+</div>
