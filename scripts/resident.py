@@ -2,6 +2,7 @@
 from argparse import ArgumentParser
 from getpass import getpass
 from hashlib import sha256
+from uuid import UUID
 import json
 import re
 import sys
@@ -25,11 +26,17 @@ def assistant_tag(pipeline, engine, name):
 def rule(path, account, pet, all_assistants=False, *, assistants=()):
     if not re.fullmatch(r"/[A-Za-z0-9_-]+/[A-Za-z0-9_-]+", path):
         raise ValueError("Use an exact /dashboard/view path.")
-    if not re.fullmatch(r"[a-f0-9]{32}", account):
+    try:
+        user = UUID(hex=account) if isinstance(account, str) else None
+    except ValueError:
+        user = None
+    if user is None or user.hex != account:
         raise ValueError("Expected a 32-character lowercase Home Assistant user ID.")
     if pet not in PETS:
         raise ValueError("Use a catalogue pet.")
-    tag = sha256(f"tapling:v1:{path}:{account}".encode("ascii")).hexdigest()
+    # Match residentTag in overlay.js. Only the canonical UUID goes into this
+    # per-view display label. The hidden prompt is not a password prompt.
+    tag = sha256(f"tapling:v1:{path}:{user.hex}".encode("ascii")).hexdigest()
     suffix = ":all" if all_assistants else ""
     if assistants:
         if (all_assistants or len(assistants) > 16 or len(set(assistants)) != len(assistants)
