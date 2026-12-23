@@ -9,6 +9,24 @@ const {build,serve,client,visit}=require('./compare.cjs');
 const button=(page,name)=>page.getByRole('button',{name,exact:true});
 const launch=(page,host,variant='button')=>page.goto(host.origin+'/rooms/hall?'+variant);
 const pet=(page,name)=>button(page,'Open text Assist with '+name).waitFor();
+async function fixturePages(host){
+  for(const name of ['full','trio','button','local']){
+    const hall=await fetch(host.origin+'/rooms/hall?'+name);
+    const away=await fetch(host.origin+'/rooms/away?'+name);
+    assert.equal(hall.status,200);
+    assert.equal(away.status,200);
+    const body=await hall.text();
+    assert.equal(await away.text(),body);
+    assert.ok(body.includes('"/'+name+'/taplin.js?resident=/rooms/hall:'));
+  }
+  assert.deepEqual(host.issues,[]);
+  for(const path of ['/rooms/extra?local','/rooms/away?unknown','/rooms/hall?full&extra=1','/rooms/hall?full%20']){
+    const response=await fetch(host.origin+path);
+    assert.equal(response.status,403);
+    assert.equal(await response.text(),'');
+    assert.deepEqual(host.issues.splice(0),['rejected request']);
+  }
+}
 async function check(c,host){
   assert.deepEqual(host.issues,[]);
   assert.equal(await c.page.evaluate(()=>window.lab?.runs.length??0),0);
@@ -246,6 +264,7 @@ async function main(){
   let host;
   try{
     host=await serve(build(path.join(temp,'modules')));
+    await fixturePages(host);
     for(const engine of [chromium,webkit]){
       const browser=await engine.launch({executablePath:process.env[engine.name().toUpperCase()+'_EXECUTABLE'],
         proxy:{server:host.origin,bypass:'127.0.0.1'},args:engine===chromium?

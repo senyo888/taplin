@@ -563,7 +563,10 @@ async function exercise(browser,files,embedded){
     }
     log('empty dashboard and document, failed registration lookup, no writes');
     state.row=state.doc=undefined;
-    for(const bad of [content.slice(0,-1),content.replace('110','120'),content.replace('{','{"rules":"",'),
+    // Keep a valid checksum for the last value so only the duplicate invalidates it.
+    const duplicateRules='{"rules":"",'+content.slice(1);
+    assert.deepEqual(JSON.parse(duplicateRules),JSON.parse(content));
+    for(const bad of [content.slice(0,-1),content.replace('110','120'),duplicateRules,
       stamp(first+'&v=private'),stamp(first+'&resident=x'),stamp(first.replace(tag(resident),tag(other))),
       stamp(first.replace(permit,'1'.repeat(64))),stamp(first.replaceAll('/rooms/hall','/rooms/sub')),
       stamp(first.replace('stay:110','stay:109')),'x'.repeat(17000)]){

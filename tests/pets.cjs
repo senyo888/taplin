@@ -247,13 +247,16 @@ async function boundaries(browser) {
   const vp8 = sheet.indexOf('VP8L');
   assert.ok(vp8 > 0);
   const valid = manifest({});
+  // Keep both spellings on the wire, even when metadata contains nested objects.
+  const duplicateKey = '{"data":[{"key":0,"k\\u0065y":1}],' + JSON.stringify(metadata).slice(1);
+  assert.deepEqual(JSON.parse(duplicateKey), { ...metadata, data: [{ key: 1 }] });
   const invalid = [
     [image()], [valid], [valid, valid], [valid, image(), image()],
     [valid, { ...image(), name: 'other.webp' }], [json(''), image()], [valid, image(Buffer.alloc(0))],
     [json(Buffer.alloc(65537)), image()], [json(Buffer.of(255)), image()],
     [json('[]'), image()], [json('bad'), image()],
     [json('{"displayName":"A","displayName":"B","spriteVersionNumber":2,"spritesheetPath":"spritesheet.webp"}'), image()],
-    [json(JSON.stringify(metadata).replace('}', ',"data":[{"key":0,"k\\u0065y":1}]}')), image()],
+    [json(duplicateKey), image()],
     ...[null, '2', 1, 3].map(spriteVersionNumber => [manifest({ spriteVersionNumber }), image()]),
     ...['../spritesheet.webp', 'https://example.invalid/file', 'other.webp']
       .map(spritesheetPath => [manifest({ spritesheetPath }), image()]),

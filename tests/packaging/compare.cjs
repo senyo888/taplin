@@ -112,19 +112,26 @@ function build(folder) {
 async function serve({report,modules,images}) {
   const ledger=[],issues=[];
   const failure={};
+  // Prebuild every page from fixture constants. A request can only select one.
+  const pages=new Map();
+  for(const variant of names) {
+    const url='/'+variant+'/taplin.js'+query;
+    const html='<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width">'+
+      '<style>body{margin:0}</style><body><script type="module">('+boot+')('+nativeDashboard+','+
+      JSON.stringify(account)+','+JSON.stringify(url)+')</script>';
+    pages.set('/rooms/hall?'+variant,html);
+    pages.set('/rooms/away?'+variant,html);
+  }
   const server=http.createServer((req,res)=>{
     const reject=()=>{issues.push('rejected request');res.writeHead(403);res.end();};
     if(req.method!=='GET'||req.headers.host!==new URL(origin).host||!req.url.startsWith('/'))return reject();
     if(req.url==='/favicon.ico'){res.writeHead(204);return res.end();}
-    const match=req.url.match(/^\/rooms\/(hall|away)\?(full|trio|button|local)$/);
-    if(match) {
-      const url='/'+match[2]+'/taplin.js'+query;
+    const page=pages.get(req.url);
+    if(page!==undefined) {
       const csp="default-src 'none'; connect-src 'self'; script-src 'self' 'unsafe-inline'; "+
         "img-src 'self' blob: data:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'";
       res.writeHead(200,{'Content-Type':'text/html','Cache-Control':'no-store','Content-Security-Policy':csp});
-      return res.end('<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width">'+
-        '<style>body{margin:0}</style><body><script type="module">('+boot+')('+nativeDashboard+','+
-        JSON.stringify(account)+','+JSON.stringify(url)+')</script>');
+      return res.end(page);
     }
     const [,variant,name]=req.url.match(/^\/(full|trio|button|local)\/([a-z0-9.-]+)(?:\?.*)?$/)||[];
     if(!variant)return reject();
