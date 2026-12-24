@@ -1,6 +1,6 @@
 # Maintaining the public repository
 
-**Stable releases only.** The public repository serves [Taplin 1.0.0](release.md) through the [custom Marketplace route](installation.md#custom-marketplace-repository). Use the [distribution sequence](distribution.md#promotion-sequence) for later versions and any catalogue submission.
+**Stable releases only.** The public repository serves [the latest stable release](https://github.com/senyo888/taplin/releases/latest) through the [custom Marketplace route](installation.md#custom-marketplace-repository). Use the [distribution sequence](distribution.md#promotion-sequence) for later versions and any catalogue submission.
 
 ## Public repository details
 
@@ -47,7 +47,7 @@ The [Marketplace workflow](../.github/workflows/marketplace.yml) checks the bran
 
 **Verify published installers** starts a separate job on the exact tag. It runs the tagged build and compares each installer and checksum with the published files byte for byte. This checks what users can download even when the PR changes the next version. Repeat the [signed-in test](validation.md#public-marketplace-installation) to verify the actual installer.
 
-Run [HACS diagnostic](../.github/workflows/hacs.yml) manually in Actions to test the legacy installer. Record the full result and validator image digest. The [ZIP-only release fails that check](compatibility.md#installer-differences). A green Marketplace workflow does not establish HACS compatibility or catalogue eligibility.
+Run [HACS diagnostic](../.github/workflows/hacs.yml) manually in Actions to validate the release for the shared catalogue. Record the full result and validator image digest. The [ZIP-only 1.0.0 release failed](compatibility.md#installer-differences) and [1.0.1 passed](marketplace-zip.md#catalogue-validation). Publish a full stable release after the successful run before submitting the catalogue PR. A green Marketplace workflow does not establish HACS compatibility or catalogue eligibility.
 
 ### CodeRabbit
 

@@ -22,7 +22,10 @@ CATALOGUE = """
 """
 
 
-def cases(versions=("1.0.0", "1.0.1")):
+DEFAULT_VERSIONS = ("1.0.1", "1.0.2")
+
+
+def cases(versions=DEFAULT_VERSIONS):
     yield "python", [*PYTHON, "-m", "unittest", "discover", "-s", "tests"]
     for name in BASIC.split():
         yield name, ["node", f"tests/{name}.cjs"]
@@ -44,7 +47,7 @@ def main():
     parser.add_argument("--list", action="store_true", help="Print commands without running them")
     parser.add_argument("--only", action="append", choices=sorted({name for name, _ in cases()}),
                         help="Run all variants of the named suite. Repeat for more suites.")
-    parser.add_argument("--versions", nargs=2, default=("1.0.0", "1.0.1"),
+    parser.add_argument("--versions", nargs=2, default=DEFAULT_VERSIONS,
                         metavar=("PREVIOUS", "VERSION"), help="Rehearse these labels on the same source")
     args = parser.parse_args()
     selected = [(name, cmd) for name, cmd in cases(args.versions) if not args.only or name in args.only]

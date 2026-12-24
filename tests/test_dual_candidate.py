@@ -12,7 +12,7 @@ from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
 trial = runpy.run_path(str(ROOT / "scripts/dual_candidate.py"))
-version = "1.0.1"
+version = "1.0.2"
 kit = trial["builder"]["kit"]
 art = {f"{k}-{pin[1][:12]}.webp" for k, pin in kit["PINS"].items()}
 art.update(f"{k}-{pin[:12]}.png" for k, pin in kit["pets"]["PREVIEWS"].items())

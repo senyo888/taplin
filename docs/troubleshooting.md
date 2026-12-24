@@ -12,7 +12,7 @@ If settings open, try [Quick start](usage.md#first-visit) on a dedicated tab or 
 
 **The listing says “Coming with Taplin”.** Marketplace can show the README saved at the 1.0.0 tag. Check the offered version and use the [current guide](https://github.com/senyo888/taplin/blob/main/docs/installation.md). If only a commit ID appears, stop and keep your existing installation.
 
-**HACS says the repository structure is not compliant.** The older installer looks for a standalone script. Taplin ships the script and artwork together in a ZIP. Use Home Assistant’s built-in Marketplace. [Installer comparison](compatibility.md#installer-differences)
+**HACS says the repository structure is not compliant.** The ZIP-only 1.0.0 package lacked the standalone script that HACS expects. Starting with 1.0.1, releases include both formats. Check for the latest stable version in Home Assistant’s built-in Marketplace and keep one Taplin resource. [Installer comparison](compatibility.md#installer-differences)
 
 **The card is missing after installation.** Exit editing, reload the client and check the dashboard resources as an administrator. Look for one Taplin JavaScript module. If it is missing, check the installer’s result. If two are present, record both addresses privately, check which installer owns each and follow [recovery](migration.md#changing-installation-method) before editing. Avoid registering another copy.
 
