@@ -234,7 +234,7 @@ async function exercise(browser,state,{A,B}) {
     }
     await clean(); // Unexpected calls include every attempted write.
   }
-  async function saveAndUndo(staleBranch=false,swapTo=null){
+  async function saveAndUndo(staleBranch=false,swapTo=null,submit=tap){
     // Only this synthetic admin in this page can write the in-memory copy.
     await page.evaluate(()=>{window.testWrites=[];});
     await page.locator('select[name=dashboard]').selectOption('rooms');
@@ -272,7 +272,7 @@ async function exercise(browser,state,{A,B}) {
       } finally {state.corrupt=null;}
       return;
     }
-    await tap('Apply');await tap('Undo');
+    await submit('Apply');await submit('Undo');
     await page.getByText('Previous setup restored').waitFor();
     const writes=await page.evaluate(()=>testWrites);
     assert.deepEqual(writes.map(v=>v.revision),[2,3]);
@@ -321,6 +321,14 @@ async function exercise(browser,state,{A,B}) {
       if(outcome==='resume'){
         state.resume();
         await dialog.locator('select[name=dashboard]').waitFor();
+        await saveAndUndo(false,null,async label=>{
+          state.resume=null;
+          await tap(label);
+          await waitFor(()=>state.resume);
+          await page.clock.fastForward(16000);
+          assert.equal(await page.evaluate(()=>testWrites.length),label==='Apply'?0:1);
+          state.resume();
+        });
       }else{
         if(outcome==='close')await tap('Close setup');
         else {

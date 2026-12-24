@@ -115,7 +115,7 @@ Disposable Linux and macOS trials used Core 2026.12.2 and local release response
 
 Both launchers check for an in-place format change before setup and again before writes. Sidebar setup compares dashboard snapshots taken before and after verifying the file, then checks the registration again. The settings writer checks the selected dashboard, view, account and applicable assistant choices again after the file check, then compares the reviewed settings document. A second administrator can still race the eventual write because Home Assistant provides no atomic compare-and-set. Use one administrator at a time.
 
-A same-version repair can change the file after verification while the last dashboard read is pending. Home Assistant may then accept a sidebar step. Taplin stops on the next mismatch and shows **Check the sidebar**. Reload the dashboard after the repair, inspect the sidebar and use **Check again** before deciding whether to finish interrupted setup.
+A same-version repair can change the file after verification while the last dashboard read is pending. Home Assistant may then accept a sidebar step. Taplin stops on the next mismatch and shows **Check the sidebar**. While the warning is open, choose **Check again** to inspect the result. After a reload, reopen the card editor and choose **Manage sidebar entry** or **Add Taplin to sidebar**. Review the current state before deciding whether to finish interrupted setup.
 
 Standalone setup allows up to two minutes per step that verifies the 36 MB file, including opening settings, applying or undoing changes and restoring a backup. Other settings reads retain the 15-second limit. Closing setup cancels a pending verification before a write.
 
