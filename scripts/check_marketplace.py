@@ -5,7 +5,8 @@ from pathlib import Path
 import runpy
 import sys
 
-release_key = runpy.run_path(str(Path(__file__).with_name("marketplace_zip.py")))["release_key"]
+builder = runpy.run_path(str(Path(__file__).with_name("marketplace_zip.py")))
+release_key = builder["release_key"]
 
 
 def latest_version(pages, published_tag=None):
@@ -21,12 +22,20 @@ def latest_version(pages, published_tag=None):
                 continue
             if release["prerelease"] or release_key(release["tag_name"])[3] != 2:
                 raise ValueError("Public prereleases are outside the Marketplace channel")
-            # Keep the installer complete and release-only.
-            assets = [a["name"] for a in release["assets"] if a["state"] == "uploaded"]
-            if (assets.count("taplin.zip") != 1 or assets.count("taplin.zip.sha256") != 1
-                    or "taplin.js" in assets):
-                raise ValueError("Expected one ZIP, its checksum and no standalone launcher")
-            versions.add(release["tag_name"])
+            # Both installers share a resource name. Require the exact case and
+            # a complete, unique upload for each format belonging to this tag.
+            tag = release["tag_name"]
+            required = builder["installer_assets"](tag)
+            assets = []
+            for asset in release["assets"]:
+                name = asset["name"]
+                if name.lower().endswith((".js", ".zip", ".js.sha256", ".zip.sha256")):
+                    if asset["state"] != "uploaded":
+                        raise ValueError("Incomplete installer upload")
+                    assets.append(name)
+            if sorted(assets) != sorted(required):
+                raise ValueError(f"Expected {', '.join(required)} for {tag}")
+            versions.add(tag)
     newest = max(versions, key=release_key, default=None)
     if published_tag is not None and published_tag != newest:
         raise ValueError("Published tag differs from the latest stable version")

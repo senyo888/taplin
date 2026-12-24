@@ -13,6 +13,7 @@ const {setup} = require('../host.cjs');
 const {registry} = require('../setup.cjs');
 const hash = data => createHash('sha256').update(data).digest('hex');
 const prefix = '/local/community/taplin/';
+const singleTrial = process.argv.includes('--dual');
 const resident = 'a'.repeat(32);
 const tag = hash('tapling:v1:/rooms/hall:'+resident);
 const rules = 'resident=/rooms/hall:'+tag+':ember:all&look=/rooms/hall:'+tag+':stay:110';
@@ -31,13 +32,13 @@ function prepare(folder) {
   for(const [key,info] of Object.entries(result)){
     info.url=prefix+'taplin.js?v=123-'+info.version;
     const read=name=>fs.readFileSync(path.join(folder,key,name));
-    assert.equal(hash(read('taplin.zip')),info.sha256);
+    if(!singleTrial || key==='A')assert.equal(hash(read('taplin.zip')),info.sha256);
     for(const [name,pin] of Object.entries(info.files)){
       const data=read(name);
       assert.equal(hash(data),pin);
       info.files[name]=data;
     }
-    console.log(key,info.version,'ZIP SHA-256',info.sha256,
+    console.log(key,info.version,info.sha256?'ZIP SHA-256 '+info.sha256:'single file',
       'packaged launcher SHA-256',hash(info.files['taplin.js']));
   }
   return result;
@@ -56,7 +57,8 @@ async function serve() {
       return res.end('<!doctype html><meta charset=utf-8><body><script type=module src="'+state.url+'"></script>');
     }
     const name=req.url===state.url?'taplin.js':req.url.slice(prefix.length);
-    if(!req.url.startsWith(prefix)||!Object.hasOwn(state.files,name))return reject();
+    if((!req.url.startsWith(prefix)&&!(singleTrial&&req.url===state.url))||
+       !Object.hasOwn(state.files,name))return reject();
     if(req.headers['sec-fetch-dest']!=='script' && (req.headers.cookie||req.headers.referer||req.headers.authorization))return reject();
     state.reads.push(name);
     const mime=name.endsWith('.js')?'text/javascript':name.endsWith('.png')?'image/png':'image/webp';
@@ -65,10 +67,27 @@ async function serve() {
     if(name===state.corrupt){data=Buffer.from(data);data[data.length-2]^=1;}
     if(name===state.stall){
       res.on('close',()=>state.cancelled=true);
-      state.resume=()=>{res.writeHead(200,{'Content-Type':mime});res.end(data);};
+      if(state.partial){
+        res.writeHead(200,{'Content-Type':mime});
+        res.write(data.subarray(0,65536));
+      }
+      state.resume=()=>{
+        if(!res.headersSent)res.writeHead(200,{'Content-Type':mime});
+        res.end(state.partial?data.subarray(65536):data);
+      };
       return;
     }
-    res.writeHead(200,{'Content-Type':mime,'Content-Length':data.length,'Cache-Control':'public, max-age=2678400'});
+    if(state.validators && name==='taplin.js'){
+      const tag='"'+hash(data)+'"';
+      res.setHeader('ETag',tag);
+      if(req.headers['if-none-match']===tag){
+        state.confirmations++;
+        res.writeHead(304);
+        return res.end();
+      }
+    }
+    res.writeHead(200,{'Content-Type':mime,'Content-Length':data.length,
+      'Cache-Control':singleTrial?'no-store':'public, max-age=2678400'});
     res.end(data);
   });
   server.on('connect',(_,socket)=>socket.destroy());
@@ -91,11 +110,14 @@ async function exercise(browser,state,{A,B}) {
   const tap=label=>button(label).tap();
   const paw=()=>page.locator('.beacon').tap();
   const results=()=>page.getByRole('dialog',{name:'Installation check'});
-  async function fresh(){
+  async function fresh(localHttp=false){
     await context?.close();
     context=await browser.newContext({hasTouch:true,serviceWorkers:'block',reducedMotion:'reduce',
       viewport:name==='webkit'?{width:390,height:844}:{width:1024,height:768}});
     await context.addCookies([{url:state.origin,name:'fixture',value:'omit'}]);
+    // Loopback is a secure context even over HTTP. Also exercise the fallback
+    // used on a plain local network where Web Crypto is unavailable.
+    if(localHttp)await context.addInitScript(()=>Object.defineProperty(crypto,'subtle',{value:undefined}));
     await context.addInitScript(()=>{
       window.Date=new Proxy(Date,{construct:(D,args)=>new D(...(args.length?args:[2026,5,15,12]))});
       window.customIcons={};
@@ -133,6 +155,7 @@ async function exercise(browser,state,{A,B}) {
         host.root.lovelace={urlPath:'rooms',editMode:false,current_view:0,config:{views:[{path:'hall'}]}};
       }
       window.unexpected=[];
+      if(admin)window.concurrentEdit=()=>{settings.doc.revision++;};
       const original=hass.callWS;
       hass.callWS=async req=>{
         if(req.type==='lovelace/resources')return admin?structuredClone(host.items):[{id:'tap',type:'module',url}];
@@ -196,20 +219,22 @@ async function exercise(browser,state,{A,B}) {
     await button('Check installation').waitFor();
     assert.ok(state.reads.every(n=>n==='taplin.js'));
   }
+  // During an interrupted upgrade the new launcher can still have the old URL.
+  const mismatch = (singleTrial || B.paired) ? /installed Taplin version/i : /registered version differs/i;
   async function setupGate(stale){
     await visit(true);
     await paw();await tap('Set up Taplin');
     const dialog=page.getByRole('dialog',{name:'Set up Taplin'});
     await dialog.getByText(/Where should your pet float|Setup paused/).waitFor();
     if(stale){
-      assert.match(await dialog.innerText(),/version differs/i);
+      assert.match(await dialog.innerText(),mismatch);
       assert.equal(await dialog.locator('select').count(),0);
     }else{
       await dialog.locator('select[name=dashboard]').waitFor();
     }
     await clean(); // Unexpected calls include every attempted write.
   }
-  async function saveAndUndo(staleBranch=false){
+  async function saveAndUndo(staleBranch=false,swapTo=null){
     // Only this synthetic admin in this page can write the in-memory copy.
     await page.evaluate(()=>{window.testWrites=[];});
     await page.locator('select[name=dashboard]').selectOption('rooms');
@@ -218,6 +243,19 @@ async function exercise(browser,state,{A,B}) {
     await page.getByRole('dialog',{name:'Set up Taplin'}).locator('input[value=ember]').check();
     await tap('Review');
     assert.deepEqual(await page.evaluate(()=>testWrites),[]);
+    if(swapTo==='edit'||swapTo==='dashboard'){
+      Object.assign(state,{stall:'taplin.js',resume:null,cancelled:false});
+      await tap('Apply');
+      await waitFor(()=>state.resume);
+      if(swapTo==='edit')await page.evaluate(()=>window.concurrentEdit());
+      else await page.evaluate(()=>{hostTest.dashboards=[];});
+      state.resume();
+      state.stall=state.resume=null;
+      await page.getByText('Setup paused',{exact:true}).waitFor();
+      assert.deepEqual(await page.evaluate(()=>testWrites),[]);
+      await clean();
+      return;
+    }
     if(staleBranch){
       // The first policy read belongs to the review. Hold the second
       // inside saveSettings, after a save-entry check would have passed.
@@ -225,7 +263,8 @@ async function exercise(browser,state,{A,B}) {
       try {
         await tap('Apply');
         await page.waitForFunction(()=>!!window.resumeSave);
-        state.corrupt='taplin.js';
+        if(swapTo)state.files=swapTo.files;
+        else state.corrupt='taplin.js';
         await page.evaluate(()=>window.resumeSave());
         await page.getByText('Setup paused',{exact:true}).waitFor();
         assert.deepEqual(await page.evaluate(()=>testWrites),[]);
@@ -268,6 +307,65 @@ async function exercise(browser,state,{A,B}) {
   }
   try {
     const image=pattern=>Object.keys(B.files).find(n=>pattern.test(n));
+    if(singleTrial){
+      assert.equal(A.version,B.version);
+      const legacy='/hacsfiles/taplin/taplin.js?hacstag=123'+B.version.replace(/\D/g,'');
+      const stable=!B.version.includes('-');
+      for(const url of [legacy+'7',legacy+'&extra=1',B.url+'-rc.1',B.url+'&extra=1',...(stable?[]:[legacy])]){
+        Object.assign(state,B,{url});
+        await fresh();await setupGate(true);
+      }
+      Object.assign(state,B,{url:stable?legacy:B.url,validators:true,confirmations:0});
+      await fresh();await short();await setupGate(false);await saveAndUndo();
+      assert.ok(state.confirmations>=2);
+      await open();await check();
+      await fresh();await setupGate(false);await saveAndUndo(true);
+      await fresh();await setupGate(false);await saveAndUndo(false,'edit');
+      await fresh();await setupGate(false);await saveAndUndo(false,'dashboard');
+      for(const [from,to] of [[A,B],[B,A]]){
+        Object.assign(state,from);
+        await fresh();await setupGate(false);await saveAndUndo(true,to);
+      }
+      Object.assign(state,B,{validators:false});
+      await fresh();await short();await open();await check();
+      // A repair can switch formats without changing the URL or the version.
+      state.files=A.files;
+      await check(/launcher has changed/i,true);
+      await fresh();await open();await check();
+      state.missing=Object.keys(A.files).find(n=>/^ember-/.test(n));
+      assert.ok(state.missing);
+      await check(/Ember/,true);
+      state.missing=null;
+      state.files=B.files;
+      await check(/launcher has changed/i,true);
+      await fresh();await open();await check();
+      Object.assign(state,{stall:'taplin.js',partial:true,resume:null,cancelled:false,reads:[]});
+      const response=page.waitForResponse(r=>r.url()===state.origin+state.url);
+      await tap('Check again');await waitFor(()=>state.resume);
+      await response;
+      await tap('Back');await waitFor(()=>state.cancelled);
+      assert.deepEqual(state.reads,['taplin.js']);
+      state.stall=state.resume=null;
+      state.partial=false;
+      await clean();
+      await short();await tap('Sprout Preview');await tap('Use pet');
+      const sprout=button('Open text Assist with Sprout');
+      await sprout.waitFor();
+      for(const next of [A,B]){
+        Object.assign(state,next);
+        await visit(false);await sprout.tap({trial:true});await clean();
+      }
+      await visit(false,'d'.repeat(32));
+      await page.waitForFunction(()=>window.readSettingsDone);
+      await page.waitForTimeout(500);
+      assert.equal(await page.locator('button.pet,.beacon').count(),0);
+      await clean();
+      await fresh(true);await short();await open();
+      assert.equal(await page.evaluate(()=>!!crypto.subtle),false);
+      await check();
+      console.log('PASS',name,'paired same-version recovery, missing Ember, HACS address, stale save and cancellation');
+      return;
+    }
     // Core registers a default branch by its abbreviated commit, not the
     // version embedded in the release file. Only that exact format qualifies.
     for (const tag of ['abcdef','abcdef12','a3ff290&extra=1']) {
@@ -275,10 +373,18 @@ async function exercise(browser,state,{A,B}) {
       await fresh();await setupGate(true);
     }
     Object.assign(state,B,{url:prefix+'taplin.js?v=123-a3ff290'});
-    await fresh();await setupGate(false);await saveAndUndo();
-    await open();await check();
-    await fresh();await setupGate(false);await saveAndUndo(true);
-    console.log('PASS',name,'branch install, all checks, Undo and stale branch write refusal');
+    await fresh();
+    if(B.paired){
+      // The new pair can only come from a release. A branch hash cannot
+      // identify that release, even when its seven digits look valid.
+      await setupGate(true);
+      console.log('PASS',name,'paired build refused branch registration before writing');
+    }else{
+      await setupGate(false);await saveAndUndo();
+      await open();await check();
+      await fresh();await setupGate(false);await saveAndUndo(true);
+      console.log('PASS',name,'branch install, all checks, Undo and stale branch write refusal');
+    }
     Object.assign(state,A);
     await fresh();
     await setupGate(false);
@@ -403,14 +509,15 @@ async function exercise(browser,state,{A,B}) {
     await button('Check again').waitFor();
     const raced=await results().getByRole('status').innerText();
     console.log(name,'file switch during scan',raced);
-    assert.match(await results().innerText(),/launcher does not match/i);
-    await check(/launcher does not match/i,true);
+    const changedFile = A.paired ? /launcher has changed/i : /launcher does not match/i;
+    assert.match(await results().innerText(),changedFile);
+    await check(changedFile,true);
     assert.deepEqual(state.reads,['taplin.js']);
     await fresh();
     await setupGate(true);
     console.log('PASS',name,'stale version blocked setup before any write');
     await open();
-    await check(/registered version differs/i);
+    await check(mismatch);
     assert.deepEqual(state.reads,[]);
     Object.assign(state,B);
     await page.evaluate(url=>hostTest.items[1].url=url,B.url);
@@ -426,7 +533,7 @@ async function exercise(browser,state,{A,B}) {
     Object.assign(state,A);
     await open();
     const cached=!state.reads.includes('taplin.js');
-    await check(cached ? /registered version differs/i : null);
+    await check(cached ? mismatch : null);
     console.log('PASS',name,'interrupted rollback',cached?'stale detected':'refetched');
     // Playwright routing bypasses HTTP cache. Keep the same profile
     // and actual loopback server. Never fulfil a replacement response.
@@ -454,7 +561,7 @@ async function exercise(browser,state,{A,B}) {
     state.corrupt=image(/^bella-.*png$/);
     await check(/Bella artwork/,true);
     state.corrupt='taplin.js';
-    await check(/launcher does not match/i,true);
+    await check(B.paired ? /launcher has changed/i : /launcher does not match/i,true);
     state.corrupt=null;
     await check(null,true);
     // Change the registration after the initial check, during an artwork read.

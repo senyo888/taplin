@@ -6,8 +6,10 @@ import runpy
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = "1.0.0-rc.4"
-LAUNCHER = "9ab95491ce7b7583af26edf63a9875b3ea5620e57415104a90e21d8348a662ad"
+VERSION = "1.0.1-rc.1"
+LAUNCHER = "ae5acfff5f58d15de4a8d1c842e7840630a011b7a1b2e0bf7c0256845712d407"
+ARCHIVE = "c144f0a3e3f3c15f10a2ac9f79cd3b98c3791819a1a17b24a050e31d94ded7f9"
+STANDALONE = "99affc665370e292e86a0ac0bf339978f318614c74babe5deeb941dad09ddde1"
 
 
 def pins():
@@ -33,6 +35,10 @@ def verify(version):
     if {f"dist/{name}": sha256(data).hexdigest() for name, data in files.items()} != pins():
         raise ValueError("Package differs from the reviewed distribution")
     release["verify"](ROOT / "dist", files)
+    assets = release["bundle"](version)
+    for name, expected in (("taplin.zip", ARCHIVE), ("taplin.js", STANDALONE)):
+        if sha256(assets[name]).hexdigest() != expected:
+            raise ValueError(f"{name} differs from the reviewed candidate")
     return launcher
 
 

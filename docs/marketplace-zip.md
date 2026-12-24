@@ -73,8 +73,50 @@ python3 -IB tests/regression.py --only packaging/zip --versions 1.0.0-rc.1 1.0.0
 
 - **Version.** Use three decimal numbers with optional `-beta.N` or `-rc.N`. Number prereleases from 1. Keep the whole label within 32 ASCII characters. Omit leading zeroes, the `v` prefix and build metadata. The order for one version is beta, release candidate, final. Supply the last approved label with `--previous` to require an increase. That value comes from the release record. The builder cannot know which tags exist remotely. If `GITHUB_REF` identifies a tag it must match exactly.
 - **Source check.** A clean build can verify the managed launcher without the external images. The [Foundation workflow](../.github/workflows/foundation.yml) checks the project, builds the module, runs the Python suite and parses both JavaScript modules on push, pull request or manual dispatch. Tag runs derive their label from the ref. Catalogue-dependent tests skip on a checkout without those inputs. Complete packaging and browser checks must still run with the pinned files. Hosted execution and unfiltered Marketplace validation remain separate.
-- **Build.** Each private folder under `local/Taplin-rehearsal-<version>/` holds exactly `taplin.zip`, `taplin.zip.sha256` and `release.json`. Only the ZIP is the installer payload. The browser logs start with the manual base module digest. Use the separately labelled packaged launcher digest for comparisons with the installed file. The JSON records the version, prerelease flag, manifest digest, ZIP name, length and digest, and every member digest. Keep an independent record of the trusted source, toolchain and archive digest. A matching checksum beside an untrusted ZIP cannot establish its origin.
-- **Verify.** Rebuild from the same trusted inputs. Use `verify VERSION --directory PATH` to compare a separate copy of the three files without extracting the supplied archive. A repeat build accepts only an identical set. If a folder is partial, linked or changed, preserve it for investigation. Never replace a distributed version with new bytes. Use a higher version for corrections.
+- **Build.** Keep `release.json` private in `local/Taplin-rehearsal-<version>/`. The 1.0.0 kit holds the receipt, `taplin.zip` and `taplin.zip.sha256`. The 1.0.1 kit adds `taplin.js` and `taplin.js.sha256`. The browser logs start with the manual base module digest. Use the separately labelled packaged launcher digest for comparisons with the installed file. The JSON records the version, prerelease flag, manifest digest, ZIP name, length and digest, and every member digest. Keep an independent record of the trusted source, toolchain and archive digest. A matching checksum beside an untrusted ZIP cannot establish its origin.
+- **Verify.** Rebuild from the same trusted inputs. Use `verify VERSION --directory PATH` to compare a separate copy of the full set without extracting the supplied archive. A repeat build accepts only an identical set. If a folder is partial, linked or changed, preserve it for investigation. Never replace a distributed version with new bytes. Use a higher version for corrections.
 - **Recovery.** The browser test exercises preview and numeric pairs, a deliberate interruption, clean rollback and re-upgrade. A rollback reinstalls an existing verified version and its matching registration. It never advertises an older version as a newer release. Recheck the [installation](installation.md#check-your-installation) on both a returning browser and a fresh client. Keep user data intact. A stale cached address can survive a server repair. See [troubleshooting](troubleshooting.md#installation).
 
-Before distribution, test the proposed artifact on a supported installer. Repeat the upgrade with the actual predecessor once one exists. The synthetic pair tests version transitions, caching and preservation of local choices. It cannot demonstrate migration between different application sources. See [release gates](distribution.md#promotion-sequence).
+## Dual-format trial
+
+The [5.32 trial](decisions.md) tested two release attachments for one Dashboard resource. The **1.0.1 candidate** uses the same release builder for both formats. The standalone script contains the artwork, sidebar manager and settings. A normal installation loads just one module. The root and `dist/` stay free of installers. **The published 1.0.0 remains ZIP-only.**
+
+Prepare the [verified artwork](development.md#custom-repository-rehearsal), then run these commands from the repository root.
+
+```sh
+python3 -IB scripts/build.py
+python3 -IB scripts/release.py build 1.0.1-rc.1 --previous 1.0.0
+python3 -IB scripts/check_dist.py --expect-version 1.0.1-rc.1
+python3 -IB scripts/release.py build 1.0.1 --previous 1.0.1-rc.1
+python3 -IB scripts/release.py verify 1.0.1 --previous 1.0.0
+python3 -IB -m unittest discover -s tests -p test_dual_candidate.py
+python3 -IB tests/regression.py --only packaging/zip --only packaging/dual --versions 1.0.0 1.0.1
+node tests/packaging/zip.cjs --versions 1.0.1-rc.1 1.0.1
+```
+
+The [builder](../scripts/release.py) writes both installers, two checksums and a receipt under `local/Taplin-rehearsal-1.0.1/`. The ZIP's launcher relies on its neighbouring images. **Never attach that extracted file as the standalone installer.** Verification rejects changed, incomplete or mixed sets. The [tests](../tests/test_dual_candidate.py) compare all 11 sheets and seven previews byte for byte. The ZIP launcher has a 1 MiB limit and the standalone script a 48 MiB limit. Each script checks its served bytes before setup. These checks can detect mismatches but cannot prove the origin of a running script.
+
+### Installer results
+
+The [optional resolver test](../tests/packaging/dual_host.py) requires an isolated Python environment with Home Assistant Core 2026.12.2 already installed. Run `python3 -IB tests/packaging/dual_host.py` in that environment. It supplies local release responses to the installed Marketplace code. It never connects to a repository or a running instance. The table counts installer payloads and excludes metadata and transport compression.
+
+| Route with both assets | Payload fetched | Installed content |
+| --- | ---: | --- |
+| Custom repository, healthy ZIP | ZIP, 27.3 MB | Launcher and 18 images |
+| Custom repository, unreadable ZIP | Failed ZIP attempt, then 36.3 MB script | Self-contained launcher, plus other release attachments if present |
+| Catalogue resolver, healthy ZIP | Script then ZIP, 63.6 MB total | Launcher and 18 images |
+| Catalogue resolver, unreadable ZIP | Script and failed ZIP attempt | Self-contained launcher, plus other release attachments if present |
+
+The catalogue release resolver also needed the release asset list when it found the script. With that list withheld it could not resolve the pair. The ZIP-only control fetched 27.3 MB after the script probe missed. A readable archive missing Ember was accepted by Core. Taplin's package verifier and **Check installation** both detect missing artwork. Reinstall the complete package and reload. If both downloads fail during an update, verify the prior registration, settings and files before retrying.
+
+Disposable Linux and macOS trials used Core 2026.12.2 and local release responses. Linux exercised the installer, restart, rollback to the published 1.0.0 ZIP, second upgrade, removal and restore. WebKit and Chromium on the second host exercised both formats, including setup, a resident's assignment and reinstall. The [loopback tests](../tests/packaging/zip.cjs) also switch formats at one version, interrupt verification and reject stale writes on the simulated HACS route.
+
+Both launchers check for an in-place format change before setup and again before writes. Sidebar setup compares dashboard snapshots taken before and after verifying the file, then checks the registration again. The settings writer checks the selected dashboard, view, account and applicable assistant choices again after the file check, then compares the reviewed settings document. A second administrator can still race the eventual write because Home Assistant provides no atomic compare-and-set. Use one administrator at a time.
+
+For sidebar setup the server can confirm a previously verified launcher using a strong HTTP ETag. The disposable host returned 304 during confirmation and recovery, avoiding repeated transfers. Without this support, sidebar creation can still read the full script four times during confirmation (about 145 MB decoded), plus once during initial review. The explicit standalone **Check installation** always reads about 73 MB before transport compression. Those costs matter on slower connections.
+
+### Catalogue validation
+
+On 24 December 2026 the [hosted diagnostic](https://github.com/senyo888/taplin/actions/runs/51536868054) rejected the ZIP-only public repository. Locally, the [HACS plugin resolver](https://github.com/hacs/integration/blob/79c9f2a436a03dc38e5ed91defa1b8421bacd396/custom_components/hacs/repositories/plugin.py) rejected that release, a missing script and a misnamed script. The 1.0.1 candidate passed with the assets in either order. All eight applicable HACS validators passed against local files and saved public metadata. The default-list checks used local catalogue snapshots and a simulated owner submission. No entry was submitted.
+
+A real [HACS action](publication.md#marketplace-and-hacs) run against the published pair, a signed-in upgrade from 1.0.0 and catalogue approval remain outstanding. Legacy installer support has not been established. Keep the Home Assistant minimum at 2026.12.2.

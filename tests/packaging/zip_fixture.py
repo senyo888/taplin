@@ -19,7 +19,7 @@ def previews():
     earlier, launcher = builder["stamp"](b"// Synthetic preceding preview\n" + source, manifest)
     assert earlier != version
     for label, module in ((earlier, launcher), (version, files["taplin.js"])):
-        yield label, builder["archive"]({**files, "taplin.js": module})
+        yield label, builder["archive"]({**files, "taplin.js": module}), False
 
 
 def releases(previous, version):
@@ -30,14 +30,37 @@ def releases(previous, version):
         receipt = json.loads(bundle["release.json"])
         package = bundle["taplin.zip"]
         assert receipt["version"] == label and receipt["sha256"] == builder["digest"](package)
-        yield label, package
+        yield label, package, "standalone" in receipt
 
 
-def prepare(directory, versions):
+def dual(directory, version):
+    trial = runpy.run_path(str(ROOT / "scripts/release.py"))
+    assets = trial["bundle"](version)
+    receipt = json.loads(assets["release.json"])
+    report = {}
+    for name in ("A", "B"):
+        folder = directory / name
+        folder.mkdir()
+        if name == "A":
+            (folder / "taplin.zip").write_bytes(assets["taplin.zip"])
+            with ZipFile(BytesIO(assets["taplin.zip"])) as archive:
+                for key in receipt["files"]:
+                    assert Path(key).name == key
+                    (folder / key).write_bytes(archive.read(key))
+            report[name] = receipt
+        else:
+            (folder / "taplin.js").write_bytes(assets["taplin.js"])
+            report[name] = {"version": version, "files": {"taplin.js": receipt["standalone"]["sha256"]}}
+    print(json.dumps(report))
+
+
+def prepare(directory, versions, trial=None):
     directory.mkdir(mode=0o700)
+    if trial:
+        return dual(directory, trial)
     report = {}
     pair = releases(*versions) if versions else previews()
-    for name, (label, package) in zip(("A", "B"), pair, strict=True):
+    for name, (label, package, paired) in zip(("A", "B"), pair, strict=True):
         folder = directory / name
         folder.mkdir()
         (folder / "taplin.zip").write_bytes(package)
@@ -47,7 +70,7 @@ def prepare(directory, versions):
             for key, data in contents.items():
                 assert Path(key).name == key
                 (folder / key).write_bytes(data)
-        report[name] = {"version": label, "sha256": builder["digest"](package),
+        report[name] = {"version": label, "paired": paired, "sha256": builder["digest"](package),
                         "files": {k: builder["digest"](v) for k, v in contents.items()}}
     print(json.dumps(report))
 
@@ -55,6 +78,8 @@ def prepare(directory, versions):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("directory", type=Path)
-    parser.add_argument("--versions", nargs=2, metavar=("PREVIOUS", "VERSION"))
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--versions", nargs=2, metavar=("PREVIOUS", "VERSION"))
+    mode.add_argument("--dual", metavar="VERSION")
     args = parser.parse_args()
-    prepare(args.directory, args.versions)
+    prepare(args.directory, args.versions, args.dual)
