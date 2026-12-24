@@ -305,10 +305,44 @@ async function exercise(browser,state,{A,B}) {
     }
     throw Error('Expected a request or cancellation');
   }
+  // Delay only the standalone verification, after the module has loaded.
+  async function slowSettings(outcome){
+    await fresh();
+    await page.clock.install();
+    await visit(true);
+    await paw();
+    Object.assign(state,{stall:'taplin.js',partial:true,resume:null,cancelled:false});
+    try {
+      await tap('Set up Taplin');
+      await waitFor(()=>state.resume);
+      await page.clock.fastForward(16000);
+      const dialog=page.getByRole('dialog',{name:'Set up Taplin'});
+      assert.equal(await dialog.getByText('Setup paused').count(),0);
+      if(outcome==='resume'){
+        state.resume();
+        await dialog.locator('select[name=dashboard]').waitFor();
+      }else{
+        if(outcome==='close')await tap('Close setup');
+        else {
+          await page.clock.fastForward(120000);
+          await dialog.getByText('Setup paused').waitFor();
+        }
+        await waitFor(()=>state.cancelled);
+        assert.equal(await dialog.locator('select').count(),0);
+      }
+      await clean();
+    } finally {
+      state.stall=state.resume=null;
+      state.partial=false;
+    }
+  }
   try {
     const image=pattern=>Object.keys(B.files).find(n=>pattern.test(n));
     if(singleTrial){
       assert.equal(A.version,B.version);
+      Object.assign(state,B);
+      for(const outcome of ['resume','close','timeout'])await slowSettings(outcome);
+      console.log('PASS',name,'slow standalone settings, cancellation and bounded timeout');
       const legacy='/hacsfiles/taplin/taplin.js?hacstag=123'+B.version.replace(/\D/g,'');
       const stable=!B.version.includes('-');
       for(const url of [legacy+'7',legacy+'&extra=1',B.url+'-rc.1',B.url+'&extra=1',...(stable?[]:[legacy])]){

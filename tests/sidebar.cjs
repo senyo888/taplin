@@ -422,8 +422,9 @@ async function dualSidebar(browser, files, tag) {
       body:'<!doctype html><body><script type="module" src="'+path+'"></script>'});
     if(req.url()===origin+path && req.method()==='GET'){
       if(mutate && req.resourceType()!=='script'){
+        if(mutate==='pause')await page.evaluate(()=>{test.wait='get_panels';});
+        else await page.evaluate(()=>{test.taken=true;});
         mutate=false;
-        await page.evaluate(()=>{test.taken=true;});
       }
       return route.fulfill({contentType:'text/javascript',body:active});
     }
@@ -453,14 +454,34 @@ async function dualSidebar(browser, files, tag) {
       await page.evaluate(fixture,{url:path,admin:true});
       await click('Add Taplin to sidebar');
       await see('Add Taplin to the sidebar?');
-      mutate=true;
+      mutate='title';
       await click('Create sidebar entry');
       await see('Dashboard already in use');
       assert.equal(mutate,false);
       assert.deepEqual(await page.evaluate(()=>[test.writes,test.unexpected]),[[],[]]);
+
+      // Swap after the last file read but before the final panel response.
+      // The host can accept one step. Never continue automatically.
+      await page.goto(origin+'/rooms/hall');
+      await page.evaluate(fixture,{url:path,admin:true});
+      await click('Add Taplin to sidebar');
+      await see('Add Taplin to the sidebar?');
+      mutate='pause';
+      await click('Create sidebar entry');
+      await page.waitForFunction(()=>test.release);
+      active=to;
+      await page.evaluate(()=>{test.wait='';test.release();});
+      await see('Check the sidebar');
+      assert.deepEqual(await page.evaluate(()=>[test.writes,test.rows[0].show_in_sidebar]),[[create],false]);
+      await click('Check again');
+      await see('Could not verify setup');
+      active=from;
+      await click('Check again');
+      await see('Finish interrupted setup?');
+      assert.deepEqual(await page.evaluate(()=>[test.writes,test.unexpected]),[[create],[]]);
     }
     assert.deepEqual(errors,[]);
-    console.log('PASS paired sidebar blocked both format swaps and late title conflicts');
+    console.log('PASS paired sidebar blocked early swaps and title conflicts, stopped after late swaps');
   } finally {await ctx.close();}
 }
 

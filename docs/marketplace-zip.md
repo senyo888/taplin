@@ -107,11 +107,17 @@ The [optional resolver test](../tests/packaging/dual_host.py) requires an isolat
 | Catalogue resolver, healthy ZIP | Script then ZIP, 63.6 MB total | Launcher and 18 images |
 | Catalogue resolver, unreadable ZIP | Script and failed ZIP attempt | Self-contained launcher, plus other release attachments if present |
 
-The catalogue release resolver also needed the release asset list when it found the script. With that list withheld it could not resolve the pair. The ZIP-only control fetched 27.3 MB after the script probe missed. A readable archive missing Ember was accepted by Core. Taplin's package verifier and **Check installation** both detect missing artwork. Reinstall the complete package and reload. If both downloads fail during an update, verify the prior registration, settings and files before retrying.
+The catalogue resolver needed the release asset list after finding the script. Without that list, Core stopped before fetching the healthy ZIP. The ZIP-only control fetched 27.3 MB after the script probe missed. If the list is unavailable, keep the existing installation and retry when the list is available. The custom repository route was tested separately. Its use as a repair for an existing catalogue installation is unverified.
+
+Core accepted a readable archive missing Ember. Taplin's package verifier and **Check installation** both detect missing artwork. Reinstall the complete package and reload. If both downloads fail during an update, verify the prior registration, settings and files before retrying.
 
 Disposable Linux and macOS trials used Core 2026.12.2 and local release responses. Linux exercised the installer, restart, rollback to the published 1.0.0 ZIP, second upgrade, removal and restore. WebKit and Chromium on the second host exercised both formats, including setup, a resident's assignment and reinstall. The [loopback tests](../tests/packaging/zip.cjs) also switch formats at one version, interrupt verification and reject stale writes on the simulated HACS route.
 
 Both launchers check for an in-place format change before setup and again before writes. Sidebar setup compares dashboard snapshots taken before and after verifying the file, then checks the registration again. The settings writer checks the selected dashboard, view, account and applicable assistant choices again after the file check, then compares the reviewed settings document. A second administrator can still race the eventual write because Home Assistant provides no atomic compare-and-set. Use one administrator at a time.
+
+A same-version repair can change the file after verification while the last dashboard read is pending. Home Assistant may then accept a sidebar step. Taplin stops on the next mismatch and shows **Check the sidebar**. Reload the dashboard after the repair, inspect the sidebar and use **Check again** before deciding whether to finish interrupted setup.
+
+Standalone setup allows up to two minutes per step that verifies the 36 MB file, including opening settings, applying or undoing changes and restoring a backup. Other settings reads retain the 15-second limit. Closing setup cancels a pending verification before a write.
 
 For sidebar setup the server can confirm a previously verified launcher using a strong HTTP ETag. The disposable host returned 304 during confirmation and recovery, avoiding repeated transfers. Without this support, sidebar creation can still read the full script four times during confirmation (about 145 MB decoded), plus once during initial review. The explicit standalone **Check installation** always reads about 73 MB before transport compression. Those costs matter on slower connections.
 

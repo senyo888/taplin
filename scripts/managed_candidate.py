@@ -186,6 +186,15 @@ def compose(module: bytes, *, split: bool, marketplace: bool = False, paired: bo
                "icon:'taplin:home',show_in_sidebar:false,require_admin:false },base);")
         change("await send({type:'lovelace/config/save',url_path:settingsPath,config});",
                "await send({type:'lovelace/config/save',url_path:settingsPath,config},expected);")
+        if not split:
+            # The standalone launcher verifies 36 MB when opening setup and
+            # again before each write. Keep ordinary HA reads on 15 seconds.
+            change("  function load(task) {", """  load.withFile = task => load(task, 120000);
+  function load(task, timeout = 15000) {""")
+            change("    }, 15000);\n    task(active.signal)", "    }, timeout);\n    task(active.signal)")
+            for start in ("  function start(overview = false) {", "    submitted = false;"):
+                change(start + "\n    load(async active => {", start + "\n    load.withFile(async active => {")
+            change("        load(async checking => {", "        load.withFile(async checking => {")
     if marketplace:
         change("explain('Sidebar paw · ' + (preview.sidebar ? 'On' : 'Off'));",
                "explain('The sidebar manager is separate. Restoring assignments leaves it unchanged.');")
