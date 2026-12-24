@@ -121,7 +121,7 @@ The lakeside scene is drawn locally with static SVG and CSS. Turning it off save
 
 ## Visual setup
 
-Quick start stores no visit flag. Only an administrator can start **Check installation**. It reads resources and pipelines. The [Marketplace package](marketplace-zip.md) also reads the dashboard list and Taplin settings if present. It fetches the launcher and 18 packaged images from the same origin without credentials or browser caching, about 28 MB in total. It leaves imported pets alone. The manual and embedded trials check only the three resident sheets when enabled.
+Quick start stores no visit flag. Only an administrator can start **Check installation**. It reads resources and pipelines. The [Marketplace package](marketplace-zip.md) also reads the dashboard list and Taplin settings if present. The file check reads from the same origin without credentials or browser caching. For the ZIP installation it reads the launcher and 18 images (about 28 MB). For the standalone installation it reads the script twice (about 73 MB before transport compression). It leaves imported pets alone. The manual and embedded trials check only the three resident sheets when enabled.
 
 The check displays no account or assistant names. Back cancels file requests, stops further settings reads and discards late replies. Existing Home Assistant and server logging still applies. The separate offline guide checks selected files on this device and writes an address or dashboard example to the clipboard only on a copy action.
 

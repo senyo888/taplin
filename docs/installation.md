@@ -80,7 +80,7 @@ In a Sections dashboard, open **Layout** to adjust the card in columns and rows.
 
 ## Check your installation
 
-On the Taplin welcome page select the paw, or on a card select the light. Choose **Quick start → Check installation**. The administrator check in the [Marketplace package](marketplace-zip.md) reads about 28 MB from Home Assistant. Allow up to a minute. Choose **Back** to stop.
+On the Taplin welcome page select the paw, or on a card select the light. Choose **Quick start → Check installation**. This administrator check reads files from Home Assistant. Allow about **28 MB** for the [Marketplace ZIP](marketplace-zip.md) or **73 MB** for the standalone script before transport compression. On a slow connection the check can time out. Choose **Back** to stop.
 
 ![A fresh card passes all five installation checks. Floating setup says None saved.](assets/taplin-check.png)
 

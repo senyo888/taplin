@@ -18,7 +18,7 @@ Existing group defaults and resident rules continue to work. A personal administ
 
 **Updating from 1.0.0 to 1.0.1** uses the existing Marketplace entry. Follow the backup steps below before selecting the update. Marketplace prefers the ZIP. The separate self-contained script is for installers that need it. Keep one registered module.
 
-**If you installed the branch preview**, [back up your settings](#backup-and-recovery-for-both-builds) and keep your installation. Skip updates labelled with a commit ID. Choose the [current stable release](https://github.com/senyo888/taplin/releases/latest) only when Marketplace offers the matching version. We verified [fresh installation and reinstall](validation.md#public-marketplace-installation). A direct upgrade from the preview remains unverified.
+**If you installed the branch preview**, [back up your settings](#backup-and-recovery-for-both-builds) and keep your installation. Skip updates labelled with a commit ID. Choose the [current stable release](https://github.com/senyo888/taplin/releases/latest) only when Marketplace offers the matching version. We verified [fresh installation and reinstall of Taplin 1.0.0](validation.md#public-marketplace-installation). A direct upgrade from the preview remains unverified.
 
 For a managed installation, keep Home Assistant on a patched version at or above 2026.12.2. Use [backup and recovery](settings-recovery.md) for floating assignments. When [moving from HACS](https://www.home-assistant.io/integrations/marketplace/#coming-from-hacs), verify a single Marketplace resource under `/local/community/taplin/` and check the assigned pet on the shortest configured view before adding anything.
 

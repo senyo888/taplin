@@ -37,7 +37,7 @@ The version in this trial is a private label derived from the manifest and launc
 
 ## What the administrator can check
 
-On a card or dedicated view, use **Quick start → Check installation**. This reads about 28 MB from the same Home Assistant origin. Opening the dashboard or guide alone does not start this scan.
+On a card or dedicated view, use **Quick start → Check installation**. The check reads about 28 MB from Home Assistant for the ZIP installation or 73 MB for the standalone script before transport compression. Opening the dashboard or guide alone does not start this scan.
 
 - The check compares the sole module registration with the running module address, including Marketplace’s version after the numeric repository ID. It reads the launcher again without cache and compares its header and body digest. It checks both the served launcher and registration again after the artwork checks. This catches a file change even when the registered address stays the same. The installation check shows the verified label. Setup also compares the running label with the module address before offering edits and before each save, including Undo. A mismatch pauses setup without changing assignments.
 - Two groups check sheets and previews against the catalogue integrity pins, media types and lengths. The first failed pet in each group is identified. Back cancels outstanding fetches. No imported user files are inspected.
