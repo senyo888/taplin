@@ -37,7 +37,7 @@ The version in this trial is a private label derived from the manifest and launc
 
 ## What the administrator can check
 
-On a card or dedicated view, use **Quick start → Check installation**. This reads about 28 MB from the same Home Assistant origin. Opening the dashboard or guide alone does not start this scan.
+On a card or dedicated view, use **Quick start → Check installation**. The check reads about 28 MB from Home Assistant for the ZIP installation or 73 MB for the standalone script before transport compression. Opening the dashboard or guide alone does not start this scan.
 
 - The check compares the sole module registration with the running module address, including Marketplace’s version after the numeric repository ID. It reads the launcher again without cache and compares its header and body digest. It checks both the served launcher and registration again after the artwork checks. This catches a file change even when the registered address stays the same. The installation check shows the verified label. Setup also compares the running label with the module address before offering edits and before each save, including Undo. A mismatch pauses setup without changing assignments.
 - Two groups check sheets and previews against the catalogue integrity pins, media types and lengths. The first failed pet in each group is identified. Back cancels outstanding fetches. No imported user files are inspected.
@@ -79,33 +79,33 @@ python3 -IB tests/regression.py --only packaging/zip --versions 1.0.0-rc.1 1.0.0
 
 ## Dual-format trial
 
-The [5.32 trial](decisions.md) tested two release attachments for one Dashboard resource. The **1.0.1 candidate** uses the same release builder for both formats. The standalone script contains the artwork, sidebar manager and settings. A normal installation loads just one module. The root and `dist/` stay free of installers. **The published 1.0.0 remains ZIP-only.**
+The [5.32 trial](decisions.md) tested two release attachments for one Dashboard resource. Starting with **1.0.1**, Taplin uses the same release builder for both formats. The standalone script contains the artwork, sidebar manager and settings. A normal installation loads just one module. The root and `dist/` stay free of installers. **The published 1.0.0 remains ZIP-only.**
 
 Prepare the [verified artwork](development.md#custom-repository-rehearsal), then run these commands from the repository root.
 
 ```sh
 python3 -IB scripts/build.py
-python3 -IB scripts/release.py build 1.0.1-rc.1 --previous 1.0.0
-python3 -IB scripts/check_dist.py --expect-version 1.0.1-rc.1
-python3 -IB scripts/release.py build 1.0.1 --previous 1.0.1-rc.1
-python3 -IB scripts/release.py verify 1.0.1 --previous 1.0.0
+python3 -IB scripts/release.py build 1.0.2-rc.1 --previous 1.0.1
+python3 -IB scripts/check_dist.py --expect-version 1.0.2-rc.1
+python3 -IB scripts/release.py build 1.0.2 --previous 1.0.2-rc.1
+python3 -IB scripts/release.py verify 1.0.2 --previous 1.0.1
 python3 -IB -m unittest discover -s tests -p test_dual_candidate.py
-python3 -IB tests/regression.py --only packaging/zip --only packaging/dual --versions 1.0.0 1.0.1
-node tests/packaging/zip.cjs --versions 1.0.1-rc.1 1.0.1
+python3 -IB tests/regression.py --only packaging/zip --only packaging/dual --versions 1.0.1 1.0.2
+node tests/packaging/zip.cjs --versions 1.0.2-rc.1 1.0.2
 ```
 
-The [builder](../scripts/release.py) writes both installers, two checksums and a receipt under `local/Taplin-rehearsal-1.0.1/`. The ZIP's launcher relies on its neighbouring images. **Never attach that extracted file as the standalone installer.** Verification rejects changed, incomplete or mixed sets. The [tests](../tests/test_dual_candidate.py) compare all 11 sheets and seven previews byte for byte. The ZIP launcher has a 1 MiB limit and the standalone script a 48 MiB limit. Each script checks its served bytes before setup. These checks can detect mismatches but cannot prove the origin of a running script.
+The [builder](../scripts/release.py) writes both installers, two checksums and a receipt under `local/Taplin-rehearsal-1.0.2/`. The ZIP's launcher relies on its neighbouring images. **Never attach that extracted file as the standalone installer.** Verification rejects changed, incomplete or mixed sets. The [tests](../tests/test_dual_candidate.py) compare all 11 sheets and seven previews byte for byte. The ZIP launcher has a 1 MiB limit and the standalone script a 48 MiB limit. Each script checks its served bytes before setup. These checks can detect mismatches but cannot prove the origin of a running script.
 
 ### Installer results
 
 The [optional resolver test](../tests/packaging/dual_host.py) requires an isolated Python environment with Home Assistant Core 2026.12.2 already installed. Run `python3 -IB tests/packaging/dual_host.py` in that environment. It supplies local release responses to the installed Marketplace code. It never connects to a repository or a running instance. The table counts installer payloads and excludes metadata and transport compression.
 
-| Route with both assets | Payload fetched | Installed content |
+| Route with both installers and checksums | Payload fetched | Installed content |
 | --- | ---: | --- |
 | Custom repository, healthy ZIP | ZIP, 27.3 MB | Launcher and 18 images |
-| Custom repository, unreadable ZIP | Failed ZIP attempt, then 36.3 MB script | Self-contained launcher, plus other release attachments if present |
+| Custom repository, unreadable ZIP | Failed ZIP attempt, then 36.3 MB script | Self-contained launcher, both checksums and any other downloaded attachments |
 | Catalogue resolver, healthy ZIP | Script then ZIP, 63.6 MB total | Launcher and 18 images |
-| Catalogue resolver, unreadable ZIP | Script and failed ZIP attempt | Self-contained launcher, plus other release attachments if present |
+| Catalogue resolver, unreadable ZIP | Script and failed ZIP attempt | Self-contained launcher, both checksums and any other downloaded attachments |
 
 The catalogue resolver needed the release asset list after finding the script. Without that list, Core stopped before fetching the healthy ZIP. The ZIP-only control fetched 27.3 MB after the script probe missed. If the list is unavailable, keep the existing installation and retry when the list is available. The custom repository route was tested separately. Its use as a repair for an existing catalogue installation is unverified.
 
@@ -123,6 +123,8 @@ For sidebar setup the server can confirm a previously verified launcher using a 
 
 ### Catalogue validation
 
+[Taplin 1.0.1](https://github.com/senyo888/taplin/releases/tag/1.0.1) passed [all eight HACS checks](https://github.com/senyo888/taplin/actions/runs/51553995683) after publication. The [catalogue process](https://hacs.xyz/docs/publish/include/) requires a release after a passing check. Check the release and workflow timestamps before submitting.
+
 On 24 December 2026 the [hosted diagnostic](https://github.com/senyo888/taplin/actions/runs/51536868054) rejected the ZIP-only public repository. Locally, the [HACS plugin resolver](https://github.com/hacs/integration/blob/79c9f2a436a03dc38e5ed91defa1b8421bacd396/custom_components/hacs/repositories/plugin.py) rejected that release, a missing script and a misnamed script. The 1.0.1 candidate passed with the assets in either order. All eight applicable HACS validators passed against local files and saved public metadata. The default-list checks used local catalogue snapshots and a simulated owner submission. No entry was submitted.
 
-A real [HACS action](publication.md#marketplace-and-hacs) run against the published pair, a signed-in upgrade from 1.0.0 and catalogue approval remain outstanding. Legacy installer support has not been established. Keep the Home Assistant minimum at 2026.12.2.
+The [signed-in Marketplace upgrade](compatibility.md#taplin-101) passed. A live legacy HACS installation and catalogue approval are separate checks. Keep the Home Assistant minimum at 2026.12.2.

@@ -12,7 +12,7 @@ from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 
 ROOT = Path(__file__).resolve().parents[2]
-LABEL = "1.0.1"
+LABEL = "1.0.2"
 JS, ZIP = "taplin.js", "taplin.zip"
 
 
@@ -28,9 +28,14 @@ async def exercise(package, manifest, *, catalogue, broken=False, unavailable=Fa
     from homeassistant.components.marketplace.repositories.plugin import PluginRepository
 
     receipt = json.loads(package["release.json"])
-    offered = {ZIP: b"invalid" if broken else package[ZIP]}
-    if not zip_only:
-        offered[JS] = package[JS]
+    # GitHub lists the attachments alphabetically. The receipt is kept locally.
+    offered = {name: package[name] for name in sorted(package) if name != "release.json"}
+    for name in (ZIP, JS):
+        assert offered[name + ".sha256"] == f"{sha256(offered[name]).hexdigest()}  {name}\n".encode()
+    if zip_only:
+        del offered[JS], offered[JS + ".sha256"]
+    if broken:
+        offered[ZIP] = b"invalid"
     calls = []
 
     async def metadata(*args, endpoint, **kwargs):
@@ -43,7 +48,8 @@ async def exercise(package, manifest, *, catalogue, broken=False, unavailable=Fa
     async def download(remote_file, *, limit, **kwargs):
         path = str(remote_file)
         key = path.rsplit("/", 1)[-1]
-        assert key in (ZIP, JS) and path.endswith(f"fixture/taplin/releases/download/{LABEL}/{key}")
+        assert key in (ZIP, JS, ZIP + ".sha256", JS + ".sha256")
+        assert path.endswith(f"fixture/taplin/releases/download/{LABEL}/{key}")
         content = offered.get(key)
         assert content is None or len(content) <= limit
         calls.append(key)
@@ -93,8 +99,13 @@ async def exercise(package, manifest, *, catalogue, broken=False, unavailable=Fa
             assert warnings[0].levelno == logging.WARNING and ZIP in warnings[0].args and JS in warnings[0].args
         expected = {JS: receipt["standalone"]["sha256"]} if broken else receipt["files"]
         files = {p.name: sha256(p.read_bytes()).hexdigest() for p in dest.iterdir() if p.suffix != ".gz"}
+        module_requests = [key for key in calls if key in (ZIP, JS)]
+        assert module_requests == ([JS, ZIP] if catalogue else [ZIP, JS] if broken else [ZIP])
+        checksums = sorted(key for key in calls if key.endswith(".sha256"))
+        assert checksums == ([JS + ".sha256", ZIP + ".sha256"] if broken else [])
+        for key in checksums:
+            expected[key] = sha256(package[key]).hexdigest()
         assert files == expected
-        assert calls == ([JS, ZIP] if catalogue else [ZIP, JS] if broken else [ZIP])
         size = sum(len(offered.get(name, b"")) for name in calls)
         print("PASS", "catalogue" if catalogue else "custom", calls, size, "payload bytes,", len(files), "files")
 

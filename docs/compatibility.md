@@ -1,6 +1,12 @@
 # Compatibility
 
-Evidence through 21 December 2026. The [installer manifest](../hacs.json) requires Core **2026.12.2 or later** following the [critical security update](https://www.home-assistant.io/blog/2026/12/11/critical-security-update-in-home-assistant-2026-12-2/). The minimum is a prerequisite. Only the combinations listed below have evidence.
+Evidence through 24 December 2026. The [installer manifest](../hacs.json) requires Core **2026.12.2 or later** following the [critical security update](https://www.home-assistant.io/blog/2026/12/11/critical-security-update-in-home-assistant-2026-12-2/). The minimum is a prerequisite. Only the combinations listed below have evidence.
+
+## Taplin 1.0.1
+
+A signed-in Marketplace upgrade from 1.0.0 to [1.0.1](https://github.com/senyo888/taplin/releases/tag/1.0.1) on Core 2026.12.2 retained one registration and the saved assignments. All 19 installed files matched. WebKit and Chromium passed the installation checks. After the upgrade, the owner confirmed the floating layout on iPhone and the card on iPad.
+
+The [standalone installer](marketplace-zip.md#installer-results) was tested in isolated browsers. The [HACS validator](https://github.com/senyo888/taplin/actions/runs/51553995683) passed all eight checks. A live upgrade using an older HACS client remains unverified.
 
 ## Taplin 1.0.0
 
