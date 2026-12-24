@@ -190,3 +190,7 @@ Confirm the supported host range, implementation toolchain, long-term storage, r
 **D95 · Taplin 1.0.0.** The owner approved the first [stable release](https://github.com/senyo888/taplin/releases/tag/1.0.0) from main, with numeric tag `1.0.0`, the approved notes and winter header. The [signed-in Marketplace test](validation.md#public-marketplace-installation) passed before confirmation to Codex Pets. Default catalogue submission remains separate.
 
 **D96 · Installer checks.** The owner approved automatic comparisons of the published Marketplace ZIP and checksum with a clean rebuild from its tag. Keep full [HACS validation](publication.md#marketplace-and-hacs) as a separate manual diagnostic. Retain the ZIP-only format and branch protections.
+
+**D97 · Dual-format trial.** The owner approved developing two installer assets from one source and testing them on disposable hosts. The [5.32 rehearsal](marketplace-zip.md#dual-format-trial) uses a synthetic version. D96 still governs releases. Changing the public asset set, publishing a version and applying for catalogue inclusion are separate decisions.
+
+**D98 · Marketplace access and 1.0.1 preparation.** The owner approved a direct Marketplace link on the README and shared website, private preparation of a self-contained script alongside the ZIP for 1.0.1, and another catalogue check. The link opens Home Assistant for confirmation. Keep 1.0.0 unchanged, the Core minimum at 2026.12.2 and both installers off branches. Promotion, release publication and a catalogue submission remain separate.

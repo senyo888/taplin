@@ -43,9 +43,9 @@ The [Foundation workflow](../.github/workflows/foundation.yml) checks the source
 
 ### Marketplace and HACS
 
-The [Marketplace workflow](../.github/workflows/marketplace.yml) checks the branch and all public releases. **Marketplace channel** rejects branch installers, prereleases, missing checksums and loose launchers. It checks that GitHub’s latest release matches the highest stable version and, on publication, the triggering tag. A fork without releases can run the source checks alone.
+The [Marketplace workflow](../.github/workflows/marketplace.yml) checks the branch and all public releases. **Marketplace channel** rejects branch installers, public prereleases and incomplete, duplicate or unexpected installer assets. It requires the ZIP and its checksum for 1.0.0 and adds a standalone script and its own checksum from 1.0.1. It checks that GitHub’s latest release matches the highest stable version and, on publication, the triggering tag. A fork without releases can run the source checks alone.
 
-**Verify published ZIP** starts a separate job on the exact tag. It runs the tagged build and compares the complete archive and checksum with the published files byte for byte. This checks what users can download even when the PR changes the next version. Repeat the [signed-in test](validation.md#public-marketplace-installation) to verify the actual installer.
+**Verify published installers** starts a separate job on the exact tag. It runs the tagged build and compares each installer and checksum with the published files byte for byte. This checks what users can download even when the PR changes the next version. Repeat the [signed-in test](validation.md#public-marketplace-installation) to verify the actual installer.
 
 Run [HACS diagnostic](../.github/workflows/hacs.yml) manually in Actions to test the legacy installer. Record the full result and validator image digest. The [ZIP-only release fails that check](compatibility.md#installer-differences). A green Marketplace workflow does not establish HACS compatibility or catalogue eligibility.
 
@@ -67,7 +67,7 @@ Check configuration changes against the [public schema](https://www.coderabbit.a
 
 Under [D83](decisions.md), work on beta in `senyo888-patch-1`. A beta may advance only as far as `develop`. Only a verified release candidate from this repository’s `develop` can advance to `main`. The [promotion workflow](../.github/workflows/promotion.yml) applies only to pull requests into `main`. It has read-only access. It cannot publish or change branch rules.
 
-1. On a clean `develop` checkout, build and test the [versioned package](marketplace-zip.md#versioned-rehearsal). Keep the tested directory isolated and retain the archive digest through handoff. Obtain the full current `main` commit ID from a trusted source. Run the following command with the actual RC label, base ID and directory.
+1. On a clean `develop` checkout, build and test the [versioned package](marketplace-zip.md#versioned-rehearsal). Keep the tested directory isolated and retain both installer digests through handoff. Verify the [candidate pins](../scripts/check_dist.py) against the reviewed files. Obtain the full current `main` commit ID from a trusted source. Run the following command with the actual RC label, base ID and directory.
 
    ```sh
    python3 -IB scripts/promotion.py prepare "$version" "$main_commit" "$tested_directory"

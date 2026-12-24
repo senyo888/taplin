@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="208" height="48" viewBox="0 0 208 48" role="img" aria-labelledby="label">
+  <title id="label">Open in Marketplace</title>
+  <rect x=".5" y=".5" width="207" height="47" rx="14" fill="#7cf2d8" stroke="#187b72"/>
+  <g fill="#081526">
+    <text x="88" y="29" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700">Open in Marketplace</text>
+    <path d="M178 30l12-12m-10 0h10v10" stroke="#081526" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  </g>
+</svg>

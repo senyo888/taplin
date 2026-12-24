@@ -5,8 +5,8 @@ const {execFileSync} = require('node:child_process');
 const sprout = require('node:fs').readFileSync('dist/sprout-1afe0cd9d765.webp');
 const {matrix,moduleBytes} = require('./offline.cjs');
 const branch = process.argv.includes('--branch');
-// Exercise the existing branch-registration format without shipping a branch installer.
-const bytes = branch ? execFileSync('python3',['-IB','scripts/check_dist.py','--emit-js']) : execFileSync('python3',['-IB','-c',
+// Exercise the historical branch-registration format with the ZIP-only launcher.
+const bytes = branch ? execFileSync('python3',['-IB','scripts/release.py','check-source','1.0.0','--emit-js']) : execFileSync('python3',['-IB','-c',
   'import runpy,sys;sys.stdout.buffer.write(runpy.run_path("scripts/marketplace_zip.py")["candidate"]()[1]["taplin.js"])']);
 const version = bytes.toString().match(/const marketplaceVersion = '(.+)'/)[1];
 const origin = 'http://127.0.0.1';
@@ -406,4 +406,95 @@ async function exercise(browser,width,height,colorScheme,reduced) {
       width===320||width===736?'interrupted setup recovery':'ownership, version, role loss');
   } finally {await context.close();}
 }
-matrix(exercise,iconProbe).catch(error=>{console.error(error);process.exitCode=1;});
+// A same-version reinstall changes the served bytes but keeps the exact URL.
+// Pause one real dashboard read and swap the installer before it completes.
+async function dualSidebar(browser, files, tag) {
+  const ctx=await browser.newContext({offline:true,serviceWorkers:'block',viewport:{width:390,height:844}});
+  const path='/local/community/taplin/taplin.js?v=123-'+tag;
+  let active, mutate;
+  const page=await ctx.newPage();
+  page.setDefaultTimeout(15000);
+  const errors=[];
+  page.on('pageerror',e=>errors.push(e.message));
+  await ctx.route('**/*',async route=>{
+    const req=route.request();
+    if(req.url()===origin+'/rooms/hall')return route.fulfill({contentType:'text/html',
+      body:'<!doctype html><body><script type="module" src="'+path+'"></script>'});
+    if(req.url()===origin+path && req.method()==='GET'){
+      if(mutate && req.resourceType()!=='script'){
+        if(mutate==='pause')await page.evaluate(()=>{test.wait='get_panels';});
+        else await page.evaluate(()=>{test.taken=true;});
+        mutate=false;
+      }
+      return route.fulfill({contentType:'text/javascript',body:active});
+    }
+    if(req.url()===origin+'/local/community/taplin/sprout-1afe0cd9d765.webp')
+      return route.fulfill({contentType:'image/webp',body:sprout});
+    errors.push('unexpected request');return route.abort();
+  });
+  const panel=page.getByRole('region',{name:'Taplin sidebar'});
+  const click=name=>panel.getByRole('button',{name,exact:true}).click();
+  const see=text=>panel.getByText(text,{exact:true}).waitFor();
+  try {
+    for (const [from,to] of [[files.A,files.B],[files.B,files.A]]) {
+      active=from;
+      await page.goto(origin+'/rooms/hall');
+      await page.evaluate(fixture,{url:path,admin:true});
+      await click('Add Taplin to sidebar');
+      await see('Add Taplin to the sidebar?');
+      await page.evaluate(()=>{test.wait='get_panels';});
+      await click('Create sidebar entry');
+      await page.waitForFunction(()=>test.release);
+      active=to;
+      await page.evaluate(()=>{test.wait='';test.release();});
+      await see('Could not verify setup');
+      assert.deepEqual(await page.evaluate(()=>[test.writes,test.unexpected]),[[],[]]);
+      active=from;
+      await page.goto(origin+'/rooms/hall');
+      await page.evaluate(fixture,{url:path,admin:true});
+      await click('Add Taplin to sidebar');
+      await see('Add Taplin to the sidebar?');
+      mutate='title';
+      await click('Create sidebar entry');
+      await see('Dashboard already in use');
+      assert.equal(mutate,false);
+      assert.deepEqual(await page.evaluate(()=>[test.writes,test.unexpected]),[[],[]]);
+
+      // Swap after the last file read but before the final panel response.
+      // The host can accept one step. Never continue automatically.
+      await page.goto(origin+'/rooms/hall');
+      await page.evaluate(fixture,{url:path,admin:true});
+      await click('Add Taplin to sidebar');
+      await see('Add Taplin to the sidebar?');
+      mutate='pause';
+      await click('Create sidebar entry');
+      await page.waitForFunction(()=>test.release);
+      active=to;
+      await page.evaluate(()=>{test.wait='';test.release();});
+      await see('Check the sidebar');
+      assert.deepEqual(await page.evaluate(()=>[test.writes,test.rows[0].show_in_sidebar]),[[create],false]);
+      await click('Check again');
+      await see('Could not verify setup');
+      active=from;
+      await click('Check again');
+      await see('Finish interrupted setup?');
+      assert.deepEqual(await page.evaluate(()=>[test.writes,test.unexpected]),[[create],[]]);
+    }
+    assert.deepEqual(errors,[]);
+    console.log('PASS paired sidebar blocked early swaps and title conflicts, stopped after late swaps');
+  } finally {await ctx.close();}
+}
+
+async function run(){
+  if(!process.argv.includes('--dual'))return matrix(exercise,iconProbe);
+  const fs=require('node:fs'),os=require('node:os'),path=require('node:path');
+  const root=fs.mkdtempSync(path.join(os.tmpdir(),'taplin-repair-'));
+  const tag=process.argv[process.argv.indexOf('--dual')+1];
+  try{
+    const dir=path.join(root,'pair');
+    execFileSync('python3',['-IB','tests/packaging/zip_fixture.py',dir,'--dual',tag]);
+    const [A,B]=['A','B'].map(n=>fs.readFileSync(path.join(dir,n,'taplin.js')));
+    await matrix(async (browser,width)=>{if(width===390)await dualSidebar(browser,{A,B},tag);});
+  } finally {fs.rmSync(root,{recursive:true,force:true});}
+}
+run().catch(error=>{console.error(error);process.exitCode=1;});

@@ -8,7 +8,7 @@ on:
         description: Local rehearsal label for branch runs
         type: string
         required: false
-        default: '1.0.0'
+        default: '1.0.1'
 
 permissions:
   contents: read
@@ -43,9 +43,9 @@ jobs:
             node --check "$file" || exit 1
           done
           node --test tests/ci.test.mjs
-      - name: Check reproducible Marketplace launcher (no artwork or ZIP)
+      - name: Rehearse Marketplace delivery and verify the launcher twice
         env:
-          REHEARSAL_VERSION: ${{ inputs.version || '1.0.0' }}
+          REHEARSAL_VERSION: ${{ inputs.version || '1.0.1' }}
         run: |
           version="$REHEARSAL_VERSION"
           if [[ "$GITHUB_REF" == refs/tags/* ]]; then
@@ -58,3 +58,8 @@ jobs:
           test -s "$scratch/first.js"
           cmp "$scratch/first.js" "$scratch/second.js"
           node --input-type=module --check < "$scratch/first.js"
+          python3 -IB scripts/release.py build -- "$version"
+          standalone="local/Taplin-rehearsal-$version/taplin.js"
+          if [[ -f "$standalone" ]]; then
+            node --input-type=module --check < "$standalone"
+          fi

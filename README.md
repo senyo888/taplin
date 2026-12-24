@@ -6,7 +6,15 @@
 
 Taplin is an independent community project for Home Assistant.
 
-> **[Taplin 1.0.0](https://github.com/senyo888/taplin/releases/tag/1.0.0) is available** for Home Assistant 2026.12.2 or later. [Install with Marketplace](#put-a-pet-on-your-dashboard) · [Take the tour](docs/tour.md) · [Try it offline](docs/development.md#build-and-inspect)
+> **[Taplin 1.0.0](https://github.com/senyo888/taplin/releases/tag/1.0.0) is available** for Home Assistant 2026.12.2 or later. [Take the tour](docs/tour.md) · [Try it offline](docs/development.md#build-and-inspect)
+
+<!-- ha-marketplace:exclude-start -->
+
+[![Open Taplin in Home Assistant Marketplace](docs/assets/open-in-marketplace.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=senyo888&repository=taplin&category=plugin)
+
+Choose your Home Assistant instance, then confirm the installation in Marketplace. [Prefer to add the link yourself?](#put-a-pet-on-your-dashboard)
+
+<!-- ha-marketplace:exclude-end -->
 
 ## Meet the launch companions
 
@@ -36,6 +44,8 @@ On a supported **iPhone or iPad**, open your dashboard over HTTPS and turn on [F
 
 ## Put a pet on your dashboard
 
+<!-- ha-marketplace:exclude-start -->
+
 As a Home Assistant administrator, open **Settings → Marketplace → Add from link** and paste the repository address.
 
 ```text
@@ -43,6 +53,8 @@ https://github.com/senyo888/taplin
 ```
 
 Connect GitHub if prompted. Open **Taplin** in **Browse**, check for **Dashboard** and version **1.0.0**, then choose **Install** and **Reload**. [Full installation guide](docs/installation.md#custom-marketplace-repository) · [Already using the preview?](docs/migration.md#managed-updates-and-rollback)
+
+<!-- ha-marketplace:exclude-end -->
 
 Bubble, Sprout and Ember come with Taplin. You can play and invite friends without setting up an assistant.
 

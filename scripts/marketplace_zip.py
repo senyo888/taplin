@@ -32,6 +32,16 @@ def release_key(label: str) -> tuple[int, ...]:
     return int(major), int(minor), int(patch), {"beta": 0, "rc": 1, None: 2}[stage], int(serial or 0)
 
 
+def paired(version: str | None) -> bool:
+    """Preserve the original ZIP-only release and unstamped local previews."""
+    return version is not None and release_key(version)[:3] >= (1, 0, 1)
+
+
+def installer_assets(version: str) -> tuple[str, ...]:
+    names = ("taplin.zip", "taplin.js") if paired(version) else ("taplin.zip",)
+    return tuple(item for name in names for item in (name, name + ".sha256"))
+
+
 def stamp(source: bytes, manifest: bytes, *, version: str | None = None) -> tuple[str, bytes]:
     # The first line pins everything after it, including the label.
     if version is None:
@@ -55,7 +65,7 @@ def candidate(*, version: str | None = None) -> tuple[str, dict[str, bytes]]:
     previews = {f"{key}-{pin[:12]}.png" for key, pin in kit["pets"]["PREVIEWS"].items()}
     if len(sheets) != 11 or len(previews) != 7 or set(files) != {MODULE} | sheets | previews:
         raise ValueError("Review the Marketplace file list")
-    source = managed["compose"](files[MODULE], split=True, marketplace=True)
+    source = managed["compose"](files[MODULE], split=True, marketplace=True, paired=paired(version))
     version, files[MODULE] = stamp(source, manifest, version=version)
     return version, files
 

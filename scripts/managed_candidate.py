@@ -10,8 +10,10 @@ CUSTOM = runpy.run_path(str(ROOT / "scripts/custom_candidate.py"))
 read = CUSTOM["read"]
 
 
-def compose(module: bytes, *, split: bool, marketplace: bool = False) -> bytes:
+def compose(module: bytes, *, split: bool, marketplace: bool = False, paired: bool = False) -> bytes:
     """Use checked extension points against the verified manual and embedded sources."""
+    if paired and not marketplace:
+        raise ValueError("Paired installers require Marketplace checks")
     if split and sha256(module).hexdigest() != "5eccb46f60bfeb4fd2436875d3801519fe24ea6d596ca9e7e2e3a724ca534753":
         raise ValueError("Re-review the managed adapter before changing the manual base")
     source = module.decode()
@@ -87,8 +89,8 @@ def compose(module: bytes, *, split: bool, marketplace: bool = False) -> bytes:
     });
     row('Text assistant listed',""")
     if marketplace:
-        if not split:
-            raise ValueError("Marketplace checks require the split package")
+        if not split and (not paired or source.count("const packagedSheets = ") != 1):
+            raise ValueError("A standalone installer must include its artwork")
         # Only the Marketplace editor exposes the explicit sidebar operation.
         change("class TaplinCardEditor extends HTMLElement {",
                fragment("sidebar") + "\nclass TaplinCardEditor extends HTMLElement {")
@@ -103,16 +105,25 @@ def compose(module: bytes, *, split: bool, marketplace: bool = False) -> bytes:
         root = "  const root = view?.getRootNode()?.host;"
         change(root, root + "\n  if (admin !== true && (dashboard?.config?.taplin_sidebar ||\n"
                "      (root?.localName === 'hui-root' && root.lovelace?.config?.taplin_sidebar))) return false;")
-        # A branch URL identifies a commit, so compare actual bytes as well.
         entry = "  function start(overview = false) {\n    load(async active => {"
-        change(entry, entry + """
+        if paired:
+            change(entry, entry + """
+      const issue = await checkEditorFile(active);
+      if (issue) return stop(issue);""")
+            change("    const send = message => {", """    const send = async (message,reviewed) => {
+      settingsRequire(!await checkEditorFile(active));
+      if (validate) await validate();
+      settingsRequire(settingsMatch(await readSettings(readActive),reviewed));""")
+        else:
+            # A branch URL identifies a commit, so compare actual bytes as well.
+            change(entry, entry + """
       const issue = marketplaceSetupIssue() || (marketplaceBranch() &&
         await marketplaceBytes(new URL(import.meta.url),active));
       active.throwIfAborted();
       if (issue) return stop(issue);""")
-        # A dashboard read can span a branch update at the same resource URL.
-        # Recheck the bytes and registration just before each actual write.
-        change("    const send = message => {", """    const send = async message => {
+            # A dashboard read can span a branch update at the same resource URL.
+            # Recheck the bytes and registration just before each actual write.
+            change("    const send = message => {", """    const send = async message => {
       settingsRequire(!marketplaceSetupIssue());
       if (marketplaceBranch()) {
         const issue = await marketplaceBytes(new URL(import.meta.url),active);
@@ -128,6 +139,35 @@ def compose(module: bytes, *, split: bool, marketplace: bool = False) -> bytes:
                 "Reads about 28 MB from Home Assistant.';\n")
         section("    row('Module registration',", "    row('Text assistant listed',",
                 "    marketplaceChecks(row, admin, stillHere);\n")
+        if paired:
+            # A reinstall can change formats without changing the resource
+            # URL. Bracket one file check with two dashboard snapshots. Never
+            # rely on a dashboard read made before a potentially slow transfer.
+            section("  let registration;\n  const issue = await marketplaceLauncher(",
+                    "  const panels = await read('get_panels');",
+                    """  const registration = registeredModule(await read('lovelace/resources'),false);
+  settingsRequire(registration && current() &&
+    new URL(registration.url,location.origin).href === import.meta.url);
+""")
+            section("  if (marketplaceBranch()) {\n    const issue =",
+                    "  const item = registeredModule(await read('lovelace/resources'),false);",
+                    """  settingsRequire(current() && !await checkEditorFile(signal) && current());
+  const confirmed = await inspectManager(read,signal,current,afterDelete);
+  settingsRequire(exactSettings(confirmed,state));
+""")
+            section("// For both branch and release installations", "async function marketplaceLauncher(",
+                    fragment("dual") + "\n")
+            if split:
+                section("async function marketplaceBytes(url, signal) {", "  // Limit decoded bytes even",
+                        "async function verifyLauncherBody(response,signal,problem) {\n")
+            else:
+                section("async function marketplaceBytes(url, signal) {", "function marketplaceChecks(",
+                        fragment("embedded") + "\n")
+                change("Reads about 28 MB from Home Assistant.",
+                       "Standalone version. Reads about 73 MB from Home Assistant.")
+                change("one Taplin resource from Marketplace.", "one Taplin module from the original installer.")
+                change("reinstall Taplin in Marketplace.';", "reinstall Taplin with the original installer.';")
+                change("setTimeout(() => stop(false),20000)", "setTimeout(() => stop(false),120000)")
         change("function row(label, task) {", "function row(label, task, summary = () => 'Verified') {")
         change("value.textContent = problem || 'Verified';", "value.textContent = problem || summary();")
         section("    if (catalogue) for (const pet of launchPets)", "  }\n  dialog.showModal();", "")
@@ -138,6 +178,23 @@ def compose(module: bytes, *, split: bool, marketplace: bool = False) -> bytes:
            "return validSettings(hass) && rule(hass.user);")
     section("function configureOverlays() {", "\nconfigureOverlays();", "")
     change("\nconfigureOverlays();", "\n".join(fragment(n) for n in ("settings", "recovery", "launcher")))
+    if paired:
+        # Move validation into the paired writer, after the network request.
+        change("  if (validate) await validate();\n  // An interrupted first write",
+               "  // An interrupted first write")
+        change("icon:'taplin:home',show_in_sidebar:false,require_admin:false });",
+               "icon:'taplin:home',show_in_sidebar:false,require_admin:false },base);")
+        change("await send({type:'lovelace/config/save',url_path:settingsPath,config});",
+               "await send({type:'lovelace/config/save',url_path:settingsPath,config},expected);")
+        if not split:
+            # The standalone launcher verifies 36 MB when opening setup and
+            # again before each write. Keep ordinary HA reads on 15 seconds.
+            change("  function load(task) {", """  load.withFile = task => load(task, 120000);
+  function load(task, timeout = 15000) {""")
+            change("    }, 15000);\n    task(active.signal)", "    }, timeout);\n    task(active.signal)")
+            for start in ("  function start(overview = false) {", "    submitted = false;"):
+                change(start + "\n    load(async active => {", start + "\n    load.withFile(async active => {")
+            change("        load(async checking => {", "        load.withFile(async checking => {")
     if marketplace:
         change("explain('Sidebar paw · ' + (preview.sidebar ? 'On' : 'Off'));",
                "explain('The sidebar manager is separate. Restoring assignments leaves it unchanged.');")

@@ -74,8 +74,19 @@ class MarketplaceChannel(unittest.TestCase):
         self.assertFalse(check([[]]))
         self.assertFalse(check([[draft]]))
         self.assertEqual(check([[draft], [stable]]), "1.0.0")
+        script = dict(archive, name="taplin.js")
+        script_sum = dict(archive, name="taplin.js.sha256")
+        pair = [script, checksum, archive, script_sum]
+        successor = dict(stable, tag_name="1.0.1", assets=[*pair, dict(archive, name="header.gif")])
+        self.assertEqual(check([[draft, successor], [stable]], "1.0.1"), "1.0.1")
+        for bad in [pair[:i] + pair[i+1:] for i in range(len(pair))] + [
+                pair + [script], pair + [dict(script, name="other.js")],
+                [dict(script, name="Taplin.js"), *pair[1:]],
+                [dict(script, state="starter"), *pair[1:]], pair + [dict(checksum, state="starter")]]:
+            with self.subTest(assets=bad), self.assertRaises(ValueError):
+                check([[dict(successor, assets=bad)], [stable]])
         # Neither publication order nor string comparison establishes the newest version.
-        self.assertEqual(check([[dict(stable, tag_name="1.9.0")], [draft, dict(stable, tag_name="1.10.0")],
+        self.assertEqual(check([[dict(successor, tag_name="1.9.0")], [draft, dict(successor, tag_name="1.10.0")],
                                 [stable]]), "1.10.0")
         for change in [{"tag_name": "1.1.0-beta.1"}, {"tag_name": "1.1.0-rc.3"},
                        {"prerelease": True}, {"assets": []},
