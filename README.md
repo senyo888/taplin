@@ -2,6 +2,14 @@
 
 ![Taplin — Home Assistant AI companion, with Sprout, Bubble and Ember](docs/assets/taplin-hero.png)
 
+<!-- ha-marketplace:exclude-start -->
+
+[![Latest Taplin release](https://img.shields.io/github/v/release/senyo888/taplin?label=Release&color=2867a8)](https://github.com/senyo888/taplin/releases/latest) [![Marketplace Dashboard installation guide](https://img.shields.io/badge/Marketplace-Dashboard-197190)](https://github.com/senyo888/taplin/blob/main/docs/installation.md) [![Home Assistant 2026.12.2 or later](https://img.shields.io/badge/Home%20Assistant-2026.12.2%2B-126e91?logo=homeassistant&logoColor=white)](https://github.com/senyo888/taplin/blob/main/docs/compatibility.md) [![MIT software licence](https://img.shields.io/badge/Code-MIT-465c80)](https://github.com/senyo888/taplin/blob/main/LICENSE)
+
+[![Visit the Taplin website](https://img.shields.io/badge/Project%20site-147369)](https://senyo888.github.io/codex-pets/taplin/) [![Star Taplin on GitHub](https://img.shields.io/badge/Star-28704c?logo=github&logoColor=white)](https://github.com/senyo888/taplin) [![Share feedback on GitHub](https://img.shields.io/badge/Feedback-4d609a)](https://github.com/senyo888/taplin/issues/new/choose) [![Sponsor Senyo on GitHub](https://img.shields.io/badge/Sponsor-934e78?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/senyo888)
+
+<!-- ha-marketplace:exclude-end -->
+
 **Tap a pet. Ask your home.** Taplin brings an animated companion to your Home Assistant dashboard. Ask which lights are still on, check another room and come back to finish the conversation. Your pet can live inside a card or float above your dashboard.
 
 Taplin is an independent community project for Home Assistant.
