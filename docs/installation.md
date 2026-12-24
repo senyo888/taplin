@@ -36,7 +36,9 @@ Already installed Taplin? [Connect your pet](#connect-the-pet-to-your-assistant)
 
 Home Assistant loads dashboard resources across dashboards. Choosing one view for a pet only limits where the pet appears. Use a separate instance for an isolated trial. Already using a manual Taplin module? [Check the migration limits](migration.md#changing-installation-method) before adding a managed copy.
 
-Open **Settings → Marketplace**. On first use, read the community software notice and continue if you agree. Choose **Add from link** and paste this address under **GitHub link**.
+[Open Taplin in Marketplace](https://my.home-assistant.io/redirect/marketplace_repository/?owner=senyo888&repository=taplin&category=plugin) and choose your Home Assistant instance. On first use, read the community software notice and continue if you agree. If Taplin opens directly, skip to step 3.
+
+To add it manually, open **Settings → Marketplace → Add from link** and paste this address under **GitHub link**.
 
 ```text
 https://github.com/senyo888/taplin

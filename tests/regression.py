@@ -2,6 +2,7 @@
 import argparse
 import os
 from pathlib import Path
+import runpy
 import subprocess
 import sys
 
@@ -21,13 +22,17 @@ CATALOGUE = """
 """
 
 
-def cases(versions=("1.0.0-rc.1", "1.0.0")):
+def cases(versions=("1.0.0", "1.0.1")):
     yield "python", [*PYTHON, "-m", "unittest", "discover", "-s", "tests"]
     for name in BASIC.split():
         yield name, ["node", f"tests/{name}.cjs"]
     for name in CATALOGUE.split():
         yield name, ["node", f"tests/{name}.cjs", "--companions"]
     yield "packaging/zip", ["node", "tests/packaging/zip.cjs", "--versions", *versions]
+    # Only paired releases support format swaps. Exercise the requested build.
+    if runpy.run_path(str(ROOT / "scripts/marketplace_zip.py"))["paired"](versions[1]):
+        yield "packaging/dual", ["node", "tests/packaging/zip.cjs", "--dual", versions[1]]
+        yield "packaging/dual", ["node", "tests/sidebar.cjs", "--dual", versions[1]]
     yield "routes", ["node", "tests/routes.cjs", "--panel", "--companions"]
     soak = ["node", "tests/resident-soak.cjs", "--companions", "--visitor"]
     yield "resident-soak", soak
@@ -39,7 +44,7 @@ def main():
     parser.add_argument("--list", action="store_true", help="Print commands without running them")
     parser.add_argument("--only", action="append", choices=sorted({name for name, _ in cases()}),
                         help="Run all variants of the named suite. Repeat for more suites.")
-    parser.add_argument("--versions", nargs=2, default=("1.0.0-rc.1", "1.0.0"),
+    parser.add_argument("--versions", nargs=2, default=("1.0.0", "1.0.1"),
                         metavar=("PREVIOUS", "VERSION"), help="Rehearse these labels on the same source")
     args = parser.parse_args()
     selected = [(name, cmd) for name, cmd in cases(args.versions) if not args.only or name in args.only]

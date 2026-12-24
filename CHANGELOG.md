@@ -1,5 +1,12 @@
 # Changes
 
+## 1.0.1 · Unreleased
+
+- **Open in Marketplace** takes you to Taplin in your Home Assistant instance. You still confirm installation there. **Add from link** remains available.
+- The proposed release adds a self-contained JavaScript fallback. Marketplace prefers the ZIP. Install once and keep one Taplin resource.
+- Setup rechecks the dashboard and installer before saving if a reinstall changes the file at the same address.
+- The tested [catalogue download path](docs/marketplace-zip.md#installer-results) fetched both files, about 64 MB. A normal custom install fetched the 27 MB ZIP.
+
 ## [1.0.0](https://github.com/senyo888/taplin/releases/tag/1.0.0) · 21 December 2026
 
 ### Highlights

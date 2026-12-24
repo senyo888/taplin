@@ -43,7 +43,7 @@ jobs:
           echo "version=$version" >> "$GITHUB_OUTPUT"
 
   installer:
-    name: Verify published ZIP
+    name: Verify published installers
     needs: distribution
     if: needs.distribution.outputs.version != ''
     runs-on: ubuntu-24.04
@@ -62,14 +62,21 @@ jobs:
           test "$(git rev-parse HEAD)" = "$(git rev-parse "refs/tags/$VERSION^{commit}")"
           python3 -IB scripts/build.py
           GITHUB_REF="refs/tags/$VERSION" python3 -IB scripts/release.py build "$VERSION"
-      - name: Compare the public installer and checksum byte for byte
+      - name: Compare each public installer and checksum byte for byte
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          files=(taplin.zip taplin.zip.sha256)
+          if [[ "$VERSION" != 1.0.0 ]]; then
+            files+=(taplin.js taplin.js.sha256)
+          fi
+          patterns=()
+          for file in "${files[@]}"; do patterns+=(--pattern "$file"); done
           gh release download "$VERSION" --repo "$GITHUB_REPOSITORY" \
-            --pattern taplin.zip --pattern taplin.zip.sha256 --dir "$RUNNER_TEMP/public"
-          for file in taplin.zip taplin.zip.sha256; do
+            "${patterns[@]}" --dir "$RUNNER_TEMP/public"
+          for file in "${files[@]}"; do
             cmp "local/Taplin-rehearsal-$VERSION/$file" "$RUNNER_TEMP/public/$file"
           done
-          sha256sum "$RUNNER_TEMP/public/taplin.zip"
+          cd "$RUNNER_TEMP/public"
+          sha256sum --check ./*.sha256

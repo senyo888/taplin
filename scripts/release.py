@@ -13,6 +13,8 @@ builder = runpy.run_path(str(ROOT / "scripts/marketplace_zip.py"))
 kit = builder["kit"]
 digest = builder["digest"]
 release_key = builder["release_key"]
+BLOCK = 128 * 1024
+LIMIT = 48 * 1024 * 1024
 
 
 def validate(version: str, previous: str | None, ref: str) -> None:
@@ -33,9 +35,35 @@ def launcher(version: str) -> bytes:
     if digest(manual) != base["sha256"]:
         raise ValueError("Manual base changed during verification")
     kit["verify_profiles"](manual)
-    source = builder["managed"]["compose"](manual, split=True, marketplace=True)
+    source = builder["managed"]["compose"](manual, split=True, marketplace=True, paired=builder["paired"](version))
     manifest = builder["custom"]["checked_manifest"](ROOT)
     return builder["stamp"](source, manifest, version=version)[1]
+
+
+def standalone(version: str, source: bytes) -> bytes:
+    """Stamp the independent script without relaxing the split launcher's size limit."""
+    if not builder["paired"](version):
+        raise ValueError("This version uses the ZIP alone")
+    body = f"const marketplaceVersion = '{version}';\n".encode() + source
+    if len(body) > LIMIT:
+        raise ValueError("Standalone module exceeds the rehearsal limit")
+    parts = []
+    start = 0
+    while start < len(body):
+        end = min(len(body), start + BLOCK)
+        # Preserve UTF-8 characters for the browser's local HTTP verifier.
+        while end < len(body) and body[end] & 0xC0 == 0x80:
+            end -= 1
+            if end == start:
+                raise ValueError("Invalid module encoding")
+        block = body[start:end]
+        block.decode("utf-8")
+        parts.append((len(block), digest(block)))
+        start = end
+    header = b"const marketplaceParts = " + json.dumps(parts, separators=(",", ":")).encode() + b";\n"
+    if len(header) > BLOCK or len(header) + len(body) > LIMIT:
+        raise ValueError("Oversized standalone module or header")
+    return header + body
 
 
 def bundle(version: str) -> dict[str, bytes]:
@@ -52,9 +80,20 @@ def bundle(version: str) -> dict[str, bytes]:
         "manifest_sha256": digest(builder["custom"]["checked_manifest"](ROOT)),
         "files": {name: digest(b) for name, b in files.items()},
     }
-    return {"taplin.zip": data,
-            "taplin.zip.sha256": (digest(data) + "  taplin.zip\n").encode(),
-            "release.json": (json.dumps(report, indent=2, sort_keys=True) + "\n").encode()}
+    assets = {"taplin.zip": data}
+    if builder["paired"](version):
+        single = builder["custom"]["candidate"](ROOT)
+        if digest(single["hacs.json"]) != report["manifest_sha256"]:
+            raise ValueError("Installer manifests differ")
+        source = builder["managed"]["compose"](single["dist/taplin.js"], split=False,
+                                               marketplace=True, paired=True)
+        module = standalone(version, source)
+        report["standalone"] = {"filename": "taplin.js", "bytes": len(module), "sha256": digest(module)}
+        assets["taplin.js"] = module
+    for name, content in list(assets.items()):
+        assets[name + ".sha256"] = f"{digest(content)}  {name}\n".encode()
+    assets["release.json"] = (json.dumps(report, indent=2, sort_keys=True) + "\n").encode()
+    return assets
 
 
 def verify(folder: Path, expected: dict[str, bytes]) -> None:
@@ -87,16 +126,16 @@ def verify(folder: Path, expected: dict[str, bytes]) -> None:
             os.close(fd)
 
 
-def save(root: Path, version: str, expected: dict[str, bytes]) -> Path:
-    release_key(version)
-    if (set(expected) != {"taplin.zip", "taplin.zip.sha256", "release.json"}
+def save(root: Path, version: str, expected: dict[str, bytes], *, trial: bool = False) -> Path:
+    names = (*builder["installer_assets"](version), "release.json")
+    if (set(expected) != set(names)
             or json.loads(expected["release.json"])["version"] != version):
         raise ValueError("Release set does not match the requested version")
     local = root / "local"
     if local.is_symlink():
         raise ValueError("Refusing linked output directory")
     local.mkdir(mode=0o700, exist_ok=True)
-    folder = local / ("Taplin-rehearsal-" + version)
+    folder = local / (("Taplin-dual-" if trial else "Taplin-rehearsal-") + version)
     # Reserve the version exclusively. Never repair, merge with or overwrite
     # an existing set. If interrupted, a partial set fails verification.
     if not os.path.lexists(folder):
@@ -105,7 +144,7 @@ def save(root: Path, version: str, expected: dict[str, bytes]) -> Path:
                 (Path(tmp) / name).write_bytes(data)
                 (Path(tmp) / name).chmod(0o600)
             folder.mkdir(mode=0o700)
-            for name in ("release.json", "taplin.zip.sha256", "taplin.zip"):
+            for name in reversed(names):
                 os.link(Path(tmp) / name, folder / name)
     verify(folder, expected)
     if os.name == "posix" and any(p.stat().st_mode & 0o077 for p in (folder, *folder.iterdir())):
@@ -141,7 +180,9 @@ def main():
     # A second composition catches non-deterministic builders as well as
     # changes to inputs during the build. Verification leaves the supplied files untouched.
     verify(folder, bundle(args.version) if args.action == "build" else expected)
-    print("Verified", args.version, digest(expected["taplin.zip"]), folder / "taplin.zip")
+    for name in builder["installer_assets"](args.version):
+        if not name.endswith(".sha256"):
+            print("Verified", args.version, digest(expected[name]), folder / name)
 
 
 if __name__ == "__main__":

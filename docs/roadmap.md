@@ -124,5 +124,9 @@ A read-only browser projection helps test layout compatibility. It cannot establ
 
 ## After 1.0.0
 
+- **5.32 · [Dual-format trial](marketplace-zip.md#dual-format-trial).** Disposable hosts installed both formats.
+- **5.33–5.34 · Catalogue requirements.** The hosted check requires an accessible script. Keep [ZIP-only installation](compatibility.md#installer-differences) available by link.
+- **5.35 · Marketplace shortcut and 1.0.1.** Prepared a direct Marketplace button and tested the [two installer formats](marketplace-zip.md#catalogue-validation) privately. Publication and catalogue submission still require separate decisions.
+- **5.36 · [HA Lab verification](validation.md#101-pre-release-lab-check).** Test the unpublished 1.0.1 installers against an existing Home Assistant setup before deciding on release. Record any gaps separately from the disposable host results.
 - Test an actual update from 1.0.0 when a later stable release is available. Keep preview migration and physical Companion results separate.
 - Resolve the [HACS validator difference](compatibility.md#installer-differences) before considering a default catalogue submission. Keep installation through the custom link available in the meantime.
