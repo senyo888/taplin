@@ -10,7 +10,7 @@ On the manager’s welcome page, choose **Hide guide** to give the pet the full 
 
 Open the paw on a floating view or the small light at the lower left of the card. Choose **Quick start** for a short tour. Select **Choose a pet** to open a preview. Cancel leaves the current pet alone. **Use pet** saves a choice for this account, view and browser when storage is available. Use **Show pet** first if the pet is hidden.
 
-On a standalone card or dedicated dashboard, administrators can select **Check installation**. In a Marketplace installation, this reads about 28 MB from Home Assistant to [verify the launcher and artwork](installation.md#check-your-installation). It also checks floating setup and the assistant list. Check each assigned view separately. Choose **Check again** after a repair or **Back** to stop. No message is sent.
+On a standalone card or dedicated dashboard, administrators can select **Check installation**. To [verify the launcher and artwork](installation.md#check-your-installation), the check reads about 28 MB for the Marketplace ZIP or 73 MB for the standalone script before transport compression. It also checks floating setup and the assistant list. Check each assigned view separately. Choose **Check again** after a repair or **Back** to stop. No message is sent.
 
 ## Chat
 

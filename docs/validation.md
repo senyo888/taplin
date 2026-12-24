@@ -515,7 +515,7 @@ On 18 December the manual launcher `3e26329f8a3c` and the private Marketplace ar
 
 ## 1.0.1 pre-release Lab check
 
-Before releasing 1.0.1, verify the candidate in HA Lab. Record the Core version, current Marketplace version, resource count and hashes of the installed files, dashboard configurations and assignments. Preserve the verified 1.0.0 package and registration for recovery.
+Repeat these checks for each candidate. Record the Core version, current Marketplace version, resource count and hashes of installed files, dashboard configurations and assignments. Preserve the preceding package and registration for recovery. See [1.0.1 results](compatibility.md#taplin-101).
 
 1. Try the [ZIP and standalone fallback](marketplace-zip.md#dual-format-trial) separately in isolated browsers against the same Lab dashboards. Confirm the files match the candidate receipt and exactly one launcher runs. Check the sidebar, settings, card, floating pet and paw, including a cold start and return from another tab. Verify existing assignments and access limits.
 2. Record whether the test used browser substitution or a temporary Lab installation. If a live switch is authorised, test fresh and returning clients and confirm recovery against the original baseline. Do not overwrite Marketplace-managed files or advertise a private build as an available update.

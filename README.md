@@ -6,7 +6,7 @@
 
 Taplin is an independent community project for Home Assistant.
 
-> **[Taplin 1.0.0](https://github.com/senyo888/taplin/releases/tag/1.0.0) is available** for Home Assistant 2026.12.2 or later. [Take the tour](docs/tour.md) · [Try it offline](docs/development.md#build-and-inspect)
+> **[Get the latest stable Taplin release](https://github.com/senyo888/taplin/releases/latest)** for Home Assistant 2026.12.2 or later. [Take the tour](docs/tour.md) · [Try it offline](docs/development.md#build-and-inspect)
 
 <!-- ha-marketplace:exclude-start -->
 
@@ -52,7 +52,7 @@ As a Home Assistant administrator, open **Settings → Marketplace → Add from 
 https://github.com/senyo888/taplin
 ```
 
-Connect GitHub if prompted. Open **Taplin** in **Browse**, check for **Dashboard** and version **1.0.0**, then choose **Install** and **Reload**. [Full installation guide](docs/installation.md#custom-marketplace-repository) · [Already using the preview?](docs/migration.md#managed-updates-and-rollback)
+Connect GitHub if prompted. Open **Taplin** in **Browse**, check for **Dashboard** and the latest stable version, then choose **Install** and **Reload**. [Full installation guide](docs/installation.md#custom-marketplace-repository) · [Updating Taplin?](docs/migration.md#managed-updates-and-rollback)
 
 <!-- ha-marketplace:exclude-end -->
 

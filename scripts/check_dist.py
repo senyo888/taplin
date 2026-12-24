@@ -6,10 +6,10 @@ import runpy
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = "1.0.1-rc.1"
-LAUNCHER = "ae5acfff5f58d15de4a8d1c842e7840630a011b7a1b2e0bf7c0256845712d407"
-ARCHIVE = "c144f0a3e3f3c15f10a2ac9f79cd3b98c3791819a1a17b24a050e31d94ded7f9"
-STANDALONE = "dc5e6b495d3095caa95e8671328e695fa0b680edee7a02b6716ea856d554e0e2"
+VERSION = "1.0.2-rc.1"
+LAUNCHER = "d043603b6a7da66db1be1251d32872aadfd8d04d8ba042772e03df621384eecf"
+ARCHIVE = "dc588f5d827f5d72c73e0af86fbf812b82395d9ea5bb005edce92d82f8443cc8"
+STANDALONE = "b8ac9ef7f6a0bcc41cf1438b1cef1d54b1e7caf463475dabdbff92c94025d8bd"
 
 
 def pins():

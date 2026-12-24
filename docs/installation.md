@@ -1,8 +1,10 @@
 # Install Taplin
 
-Install **[Taplin 1.0.0](https://github.com/senyo888/taplin/releases/tag/1.0.0)** as a custom **Dashboard** repository in Home Assistant’s built-in Marketplace. Use the repository link below. GitHub’s source archive and the legacy HACS installer cannot install this package.
+Install the **[latest stable Taplin release](https://github.com/senyo888/taplin/releases/latest)** as a custom **Dashboard** repository in Home Assistant’s built-in Marketplace. Marketplace downloads the package for you. No separate HACS installation is needed.
 
-**Already using the preview?** Keep it installed. A direct upgrade to 1.0.0 has not been verified. [Back up your settings and review the upgrade steps](migration.md#managed-updates-and-rollback). Skip commit IDs and proceed only if Marketplace offers the stable version. Marketplace cannot reinstall the preview.
+**Already using Marketplace?** [Back up your settings](settings-recovery.md), open your existing Taplin entry in Marketplace and choose the stable update. Reload each client and [check your installation](#check-your-installation). Keep one Taplin resource.
+
+**Already using the preview?** Keep it installed. A direct upgrade from a preview remains unverified. [Back up your settings and review the upgrade steps](migration.md#managed-updates-and-rollback). Skip commit IDs and proceed only if Marketplace offers the stable version. Marketplace cannot reinstall the preview.
 
 ![Add senyo888/taplin in Marketplace, install once, reload and open Taplin in Add card to set up the sidebar.](assets/custom-route.svg)
 
@@ -46,7 +48,7 @@ https://github.com/senyo888/taplin
 
 1. Select **Add**. If **Connect GitHub** appears, choose **Continue**. Follow Home Assistant’s link to GitHub, enter the temporary code there and approve the connection. Return to Home Assistant and close the success dialog. If the code expires, request a fresh code. Keep the code private.
 2. Open **Taplin** from the **Browse** list. Marketplace recognised it as **Dashboard** in the [tested installation](compatibility.md#taplin-100). If asked for the type, choose **Dashboard**.
-3. Look for **1.0.0** or a [newer stable release](https://github.com/senyo888/taplin/releases/latest). If you see a commit ID, beta or release candidate, stop. Choose **Install**, review the warning, then confirm **Install**. When prompted, choose **Reload**.
+3. Look for the [latest stable release](https://github.com/senyo888/taplin/releases/latest). If you see a commit ID, beta or release candidate, stop. Choose **Install**, review the warning, then confirm **Install**. When prompted, choose **Reload**.
 4. Open the dashboard editor and look for **Taplin** in **Add card**. Installation leaves your dashboards and sidebar unchanged. Follow one of the two routes below.
 
 **First custom card on this server?** If Taplin is missing after a reload, [check the installed module](troubleshooting.md#installation). A newly created web folder can require one Home Assistant restart even if no repair appears.
@@ -78,11 +80,11 @@ In a Sections dashboard, open **Layout** to adjust the card in columns and rows.
 
 ## Check your installation
 
-On the Taplin welcome page select the paw, or on a card select the light. Choose **Quick start → Check installation**. The administrator check in the [Marketplace package](marketplace-zip.md) reads about 28 MB from Home Assistant. Allow up to a minute. Choose **Back** to stop.
+On the Taplin welcome page select the paw, or on a card select the light. Choose **Quick start → Check installation**. This administrator check reads files from Home Assistant. Allow about **28 MB** for the [Marketplace ZIP](marketplace-zip.md) or **73 MB** for the standalone script before transport compression. On a slow connection the check can time out. Choose **Back** to stop.
 
 ![A fresh card passes all five installation checks. Floating setup says None saved.](assets/taplin-check.png)
 
-Look for a passing **Launcher and version** check. The Marketplace and Taplin versions should agree for a stable release. For the first release both should show **1.0.0**. Earlier preview installations used a commit ID in Marketplace.
+Look for a passing **Launcher and version** check. The Marketplace and Taplin versions should agree for a stable release. Check that both show the version you selected. Earlier preview installations used a commit ID in Marketplace.
 
 **None saved** means Taplin found no saved floating rules in this installation. A new card can show **Configured** if another view already has rules. If the version check fails, [repair the installation](troubleshooting.md#installation) before changing any pet settings.
 

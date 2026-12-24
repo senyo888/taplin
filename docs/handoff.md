@@ -2,9 +2,9 @@
 
 ## Current maintenance brief
 
-[Taplin 1.0.0](release.md) is live. Start with [signed-in installation and recovery](validation.md#public-marketplace-installation) and [tested combinations](compatibility.md). Keep the 18 pinned images in `dist/` and generated modules outside Git. Under [D89 and D96](decisions.md), verify the complete ZIP against its tag. Keep [legacy HACS validation](compatibility.md#installer-differences) separate.
+Use the [latest stable release](https://github.com/senyo888/taplin/releases/latest) for installations. Start with [signed-in installation and recovery](validation.md#public-marketplace-installation) and [tested combinations](compatibility.md). Keep the 18 pinned images in `dist/` and generated modules outside Git. Under the [distribution contract](distribution.md), verify both installers and their checksums against the tag. Keep [legacy HACS validation](compatibility.md#installer-differences) separate.
 
-For the next release, follow the [promotion sequence](publication.md#promotion-checks), recheck [tag protection](publication.md#tag-protection) and [private reporting](publication.md#private-reporting), and test the upgrade from 1.0.0. Release and default catalogue submission require separate decisions.
+For the next release, follow the [promotion sequence](publication.md#promotion-checks), recheck [tag protection](publication.md#tag-protection) and [private reporting](publication.md#private-reporting), and test the upgrade from the preceding stable version. Release and default catalogue submission require separate decisions.
 
 ### Earlier work by slice
 

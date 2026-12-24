@@ -12,10 +12,10 @@ The [built-in Marketplace](https://www.home-assistant.io/integrations/marketplac
 | --- | --- |
 | Repository | Public `senyo888/taplin`, default branch `main`. The release tag identifies the installed source. |
 | Manifest | Root [hacs.json](../hacs.json) names Taplin and `taplin.js`. The minimum is Core 2026.12.2. The [Linux trial](installer-trial.md) covers acceptance on that version and refusal by an older installer. Keep integration-only metadata out. |
-| Artifact | The stable installer is one [verified taplin.zip](marketplace-zip.md) containing a managed launcher, 11 sheets and seven previews. Record the toolchain, source revision, manifest, archive digest and member hashes. The manual loader alone cannot reproduce this install. |
-| Discovery | Keep branch installers out of Git. Offer only a complete `taplin.zip` on a stable GitHub release. |
+| Artifact | The Marketplace installer is a [verified taplin.zip](marketplace-zip.md) containing a managed launcher, 11 sheets and seven previews. Record the toolchain, source revision, manifest, both installer digests and ZIP member hashes. The manual loader alone cannot reproduce this install. |
+| Discovery | Keep branch installers out of Git. From 1.0.1 attach the complete `taplin.zip`, self-contained `taplin.js` and each file’s SHA-256 checksum to the stable release. The launcher inside the ZIP requires its adjacent images. |
 | Install | Expect Marketplace to serve `/local/community/taplin/taplin.js` with versioning. Verify the actual installed path. Check YAML-managed resources separately. Avoid duplicate entries. Test existing HACS resources for migration only. |
-| Multi-file builds | [Core 2026.12.2](validation.md#public-marketplace-installation) installed all 19 files from the ZIP. [Legacy HACS](compatibility.md#installer-differences) cannot resolve the package. |
+| Multi-file builds | [Core 2026.12.2](validation.md#public-marketplace-installation) installed all 19 files from the ZIP. [Legacy HACS](compatibility.md#installer-differences) could not resolve the ZIP-only 1.0.0 package. |
 
 ## Custom repository candidate
 

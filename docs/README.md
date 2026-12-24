@@ -4,7 +4,7 @@
 
 [Installation guide](installation.md) · [Feature tour](tour.md) · [Visual setup and card editor](setup.md) · [First visit](usage.md#first-visit) · [Use your pet](usage.md) · [Check compatibility](compatibility.md) · [Fix a problem](troubleshooting.md)
 
-**[Taplin 1.0.0](https://github.com/senyo888/taplin/releases/tag/1.0.0)** · [Installation](installation.md) covers the custom Marketplace route. [Try Taplin offline](development.md#build-and-inspect) or check [which build was tested](compatibility.md#taplin-100). [Get help](../SUPPORT.md) or [report a concern privately](../SECURITY.md).
+**[Latest Taplin release](https://github.com/senyo888/taplin/releases/latest)** · [Installation](installation.md) covers the custom Marketplace route. [Try Taplin offline](development.md#build-and-inspect) or check [which builds were tested](compatibility.md). [Get help](../SUPPORT.md) or [report a concern privately](../SECURITY.md).
 
 [Add Taplin to the sidebar](installation.md#add-taplin-to-the-sidebar) to [set up a floating pet](setup.md#float-over-your-existing-cards) without saving a card. For a pet inside a scene, [add a standalone card](installation.md#add-your-first-card).
 

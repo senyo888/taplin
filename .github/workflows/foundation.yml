@@ -8,7 +8,7 @@ on:
         description: Local rehearsal label for branch runs
         type: string
         required: false
-        default: '1.0.1'
+        default: '1.0.2'
 
 permissions:
   contents: read
@@ -45,7 +45,7 @@ jobs:
           node --test tests/ci.test.mjs
       - name: Rehearse Marketplace delivery and verify the launcher twice
         env:
-          REHEARSAL_VERSION: ${{ inputs.version || '1.0.1' }}
+          REHEARSAL_VERSION: ${{ inputs.version || '1.0.2' }}
         run: |
           version="$REHEARSAL_VERSION"
           if [[ "$GITHUB_REF" == refs/tags/* ]]; then

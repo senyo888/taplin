@@ -1,9 +1,16 @@
 # Changes
 
-## 1.0.1 · Unreleased
+## 1.0.2
+
+- The README and installation guide point to the latest stable version and explain how to update an existing Taplin without adding another resource.
+- The offline Marketplace test now checks both checksum files when the installer falls back to the standalone script.
+- Pet behaviour, artwork, chat and saved settings are unchanged from 1.0.1.
+
+## [1.0.1](https://github.com/senyo888/taplin/releases/tag/1.0.1) · 24 December 2026
 
 - **Open in Marketplace** takes you to Taplin in your Home Assistant instance. You still confirm installation there. **Add from link** remains available.
-- The proposed release adds a self-contained JavaScript fallback. Marketplace prefers the ZIP. Install once and keep one Taplin resource.
+- A self-contained JavaScript file now supports installers that need a single file. Marketplace prefers the ZIP. Install once and keep one Taplin resource.
+- Standalone setup allows extra time to verify the larger file over a slow connection.
 - Setup rechecks the dashboard and installer before saving if a reinstall changes the file at the same address.
 - The tested [catalogue download path](docs/marketplace-zip.md#installer-results) fetched both files, about 64 MB. A normal custom install fetched the 27 MB ZIP.
 
