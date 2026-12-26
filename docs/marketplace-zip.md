@@ -8,6 +8,22 @@
 
 For 1.0.2, the [Marketplace release workflow](https://github.com/senyo888/taplin/actions/runs/51574943869) rebuilt both installers from the tag. Both installers and their checksum files matched the public downloads byte for byte. See the [dual-format trial](#dual-format-trial) for local verification and [compatibility guide](compatibility.md#taplin-102) for the signed-in upgrade.
 
+To repeat the check, start at the root of a clean checkout of [tag `1.0.2`](https://github.com/senyo888/taplin/tree/1.0.2). Use the GitHub CLI and a fresh download directory. The comparison stops at the first difference. All four files must match.
+
+```sh
+(
+  set -e
+  python3 -IB scripts/build.py
+  python3 -IB scripts/release.py build 1.0.2
+  gh release download 1.0.2 --repo senyo888/taplin --dir local/download-1.0.2 \
+    --pattern taplin.zip --pattern taplin.zip.sha256 \
+    --pattern taplin.js --pattern taplin.js.sha256
+  for file in taplin.zip taplin.zip.sha256 taplin.js taplin.js.sha256; do
+    cmp "local/download-1.0.2/$file" "local/Taplin-rehearsal-1.0.2/$file"
+  done
+)
+```
+
 **Historical ZIP-only check.** Use a clean checkout of tag `1.0.0` and a fresh output directory. From the repository root, rebuild the package and compare both public downloads. These commands require the GitHub CLI and read public release assets.
 
 ```sh
