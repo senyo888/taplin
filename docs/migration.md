@@ -16,7 +16,9 @@ Existing group defaults and resident rules continue to work. A personal administ
 
 ## Managed updates and rollback
 
-**Updating from 1.0.0 to 1.0.1** uses the existing Marketplace entry. Follow the backup steps below before selecting the update. Marketplace prefers the ZIP. The separate self-contained script is for installers that need it. Keep one registered module.
+**Updating through Marketplace?** [Back up your settings](#backup-and-recovery-for-both-builds), then choose **Update** on the existing Taplin entry. Marketplace prefers `taplin.zip`. The standalone `taplin.js` is for installers that need a single file. Let Marketplace manage the existing resource. Do not register a second module.
+
+We verified two signed-in Marketplace upgrades on Core 2026.12.2, [1.0.0 to 1.0.1](compatibility.md#taplin-101) and [1.0.1 to 1.0.2](compatibility.md#taplin-102). Both kept one registration and preserved the saved assignments.
 
 **If you installed the branch preview**, [back up your settings](#backup-and-recovery-for-both-builds) and keep your installation. Skip updates labelled with a commit ID. Choose the [current stable release](https://github.com/senyo888/taplin/releases/latest) only when Marketplace offers the matching version. We verified [fresh installation and reinstall of Taplin 1.0.0](validation.md#public-marketplace-installation). A direct upgrade from the preview remains unverified.
 

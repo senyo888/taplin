@@ -1,6 +1,14 @@
 # Compatibility
 
-Evidence through 24 December 2026. The [installer manifest](../hacs.json) requires Core **2026.12.2 or later** following the [critical security update](https://www.home-assistant.io/blog/2026/12/11/critical-security-update-in-home-assistant-2026-12-2/). The minimum is a prerequisite. Only the combinations listed below have evidence.
+Evidence through 25 December 2026. The [installer manifest](../hacs.json) requires Core **2026.12.2 or later** following the [critical security update](https://www.home-assistant.io/blog/2026/12/11/critical-security-update-in-home-assistant-2026-12-2/). This is the minimum for installation. We have not tested every later Core version.
+
+## Taplin 1.0.2
+
+**Signed-in Marketplace upgrade.** On 24 December 2026, we used the existing custom repository entry on Core 2026.12.2 to upgrade Taplin from 1.0.1 to [1.0.2](https://github.com/senyo888/taplin/releases/tag/1.0.2). Marketplace kept one module registration and preserved the saved assignments. All 19 files served by Home Assistant matched the published ZIP.
+
+**Automated checks.** The [Foundation workflow](https://github.com/senyo888/taplin/actions/runs/51574943569) and [Marketplace release verification](https://github.com/senyo888/taplin/actions/runs/51574943869) passed. The [HACS validator](https://github.com/senyo888/taplin/actions/runs/51575084859) passed all eight checks against published 1.0.2. Installation and upgrade with a live legacy HACS client remain unverified.
+
+**Device coverage.** The 1.0.2 browser tests used phone and tablet screen sizes. The physical iPhone and iPad checks were for [1.0.1](#taplin-101).
 
 ## Taplin 1.0.1
 
@@ -16,9 +24,9 @@ This was the first stable release. There is no earlier stable version to upgrade
 
 ## Installer differences
 
-Use **Marketplace → Add from link** for this custom Dashboard repository. Taplin has no default catalogue listing. The [Core installer](https://github.com/home-assistant/core/blob/2026.12.2/homeassistant/components/marketplace/repositories/plugin.py#L500-L532) recognises `taplin.zip` for the `taplin.js` named in [hacs.json](../hacs.json).
+Use **Marketplace → Add from link** for this custom Dashboard repository. The [default catalogue submission](https://github.com/hacs/default/pull/17138) is pending. The [Core installer](https://github.com/home-assistant/core/blob/2026.12.2/homeassistant/components/marketplace/repositories/plugin.py#L500-L532) recognises `taplin.zip` for the `taplin.js` named in [hacs.json](../hacs.json).
 
-The [HACS plugin resolver](https://github.com/hacs/integration/blob/main/custom_components/hacs/repositories/plugin.py) looks for that exact script as a release asset or in the root or `dist/`. The [1.0.0 validation run](https://github.com/senyo888/taplin/actions/runs/50892249019) rejected the layout on both attempts. The ZIP contains the script alongside its artwork. Publishing a loose script on a branch would reopen preview installation. See [earlier HACS migration tests](installer-trial.md#hacs-migration).
+The [HACS plugin resolver](https://github.com/hacs/integration/blob/main/custom_components/hacs/repositories/plugin.py) looks for that exact script as a release asset or in the root or `dist/`. The [1.0.0 validation run](https://github.com/senyo888/taplin/actions/runs/50892249019) rejected the ZIP-only layout on both attempts. Since 1.0.1, releases also include a standalone `taplin.js` with embedded artwork. Publishing a loose script on a branch would reopen preview installation. See [earlier HACS migration tests](installer-trial.md#hacs-migration).
 
 ## Preview test coverage
 

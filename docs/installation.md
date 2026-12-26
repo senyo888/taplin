@@ -1,8 +1,8 @@
 # Install Taplin
 
-Install the **[latest stable Taplin release](https://github.com/senyo888/taplin/releases/latest)** as a custom **Dashboard** repository in Home Assistant’s built-in Marketplace. Marketplace downloads the package for you. No separate HACS installation is needed.
+Install the **[latest stable Taplin release](https://github.com/senyo888/taplin/releases/latest)** as a custom **Dashboard** repository in Home Assistant’s built-in Marketplace. While the [default catalogue submission](https://github.com/hacs/default/pull/17138) is pending, [open Taplin in Marketplace or use Add from link](#custom-marketplace-repository) for a new installation. No separate HACS installation is needed.
 
-**Already using Marketplace?** [Back up your settings](settings-recovery.md), open your existing Taplin entry in Marketplace and choose the stable update. Reload each client and [check your installation](#check-your-installation). Keep one Taplin resource.
+**Already using Marketplace?** [Back up your settings](settings-recovery.md), open **Marketplace → Installed → Taplin** and choose **Update**. Reload each client and [check your installation](#check-your-installation). The [verified upgrade from 1.0.1 to 1.0.2](compatibility.md#taplin-102) on Core 2026.12.2 kept one Taplin resource. Do not add a second copy of `taplin.js`.
 
 **Already using the preview?** Keep it installed. A direct upgrade from a preview remains unverified. [Back up your settings and review the upgrade steps](migration.md#managed-updates-and-rollback). Skip commit IDs and proceed only if Marketplace offers the stable version. Marketplace cannot reinstall the preview.
 
