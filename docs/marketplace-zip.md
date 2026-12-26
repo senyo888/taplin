@@ -1,10 +1,30 @@
 # Verify a Marketplace ZIP
 
-[Taplin 1.0.0](release.md#candidate-review) ships one `taplin.zip` with the launcher and artwork. The [repository manifest](../hacs.json) stays at the repository root. The [manual kit](manual-trial.md) and the earlier embedded module have different contents and settings behaviour.
+[Taplin 1.0.2](https://github.com/senyo888/taplin/releases/tag/1.0.2) offers two installers. Marketplace prefers `taplin.zip`, which contains the launcher and 18 images. The standalone `taplin.js` embeds the artwork. Install only one.
+
+[Taplin 1.0.0](release.md#candidate-review) was ZIP-only. The [repository manifest](../hacs.json) stays at the repository root. The [manual kit](manual-trial.md) and the earlier embedded module have different contents and settings behaviour.
 
 ## Check the published installer
 
-Use a clean checkout of tag `1.0.0` and a fresh output directory. From the repository root, rebuild the package and compare both public downloads. These commands require the GitHub CLI and read public release assets.
+For 1.0.2, the [Marketplace release workflow](https://github.com/senyo888/taplin/actions/runs/51574943869) rebuilt both installers from the tag. Both installers and their checksum files matched the public downloads byte for byte. See the [dual-format trial](#dual-format-trial) for local verification and [compatibility guide](compatibility.md#taplin-102) for the signed-in upgrade.
+
+To repeat the check, start at the root of a clean checkout of [tag `1.0.2`](https://github.com/senyo888/taplin/tree/1.0.2). Use the GitHub CLI and a fresh download directory. The comparison stops at the first difference. All four files must match.
+
+```sh
+(
+  set -e
+  python3 -IB scripts/build.py
+  python3 -IB scripts/release.py build 1.0.2
+  gh release download 1.0.2 --repo senyo888/taplin --dir local/download-1.0.2 \
+    --pattern taplin.zip --pattern taplin.zip.sha256 \
+    --pattern taplin.js --pattern taplin.js.sha256
+  for file in taplin.zip taplin.zip.sha256 taplin.js taplin.js.sha256; do
+    cmp "local/download-1.0.2/$file" "local/Taplin-rehearsal-1.0.2/$file"
+  done
+)
+```
+
+**Historical ZIP-only check.** Use a clean checkout of tag `1.0.0` and a fresh output directory. From the repository root, rebuild the package and compare both public downloads. These commands require the GitHub CLI and read public release assets.
 
 ```sh
 python3 -IB scripts/build.py
@@ -18,7 +38,7 @@ The [1.0.0 installer](https://github.com/senyo888/taplin/releases/download/1.0.0
 
 ## Build and verify
 
-These commands rehearse a preview with the current 19-file layout. For the public release, use the tagged build above.
+These commands rehearse a preview with the current 19-file layout. For a published release, [check the matching tag](#check-the-published-installer).
 
 Start with the [verified manual build and local artwork](development.md#custom-repository-rehearsal). Run from the repository root. The builder prints the private output path and the archive and member SHA-256 values. Set `ZIP_PATH` to the printed path for the second command.
 
@@ -50,7 +70,7 @@ These checks help diagnose mixed versions or missing files. A running module can
 The private trial on 17 December 2026 used 21 files. The current 19-file package has [separate installation evidence](validation.md#public-marketplace-installation).
 
 - **Installer.** A disposable macOS ARM64 Core 2026.12.2 process with frontend 20261125.5 used real Marketplace install handlers, local metadata and ZIPs, synthetic accounts and buffered file serving. A simulated resource write error left the previous registration pointing at new files. Reinstalling the new ZIP repaired the address. The 21 files matched on disk and over HTTP before the update, after repair and after a fresh Core start. The settings, dashboard and unrelated resource survived. The [Linux result](installer-trial.md) covers the earlier builds.
-- **Browser.** The [separate loopback fixture](../tests/packaging/zip.cjs) ran WebKit at phone size and Chromium at tablet size. Both versions showed Ember, the paw, Stay and 110% on a short one-card view. An excluded resident saw neither control. Tests covered an old window, a fresh load under the stale address, a version switch during an artwork read with an unchanged registration, a mid-check registration change, repaired registration, missing resident and guest sheets, a corrupt preview and launcher, cancellation and a new card without floating settings. The preceding preview differs by a synthetic source comment before stamping. Version selection was explicit. See the separate selector check below for synthetic ordering. Real update offers remain unverified.
+- **Browser.** The [separate loopback fixture](../tests/packaging/zip.cjs) ran WebKit at phone size and Chromium at tablet size. Both versions showed Ember, the paw, Stay and 110% on a short one-card view. An excluded resident saw neither control. Tests covered an old window, a fresh load under the stale address, a version switch during an artwork read with an unchanged registration, a mid-check registration change, repaired registration, missing resident and guest sheets, a corrupt preview and launcher, cancellation and a new card without floating settings. The preceding preview differs by a synthetic source comment before stamping. Version selection was explicit. See the separate selector check below for synthetic ordering. That trial did not test real update offers.
 - **Scope.** The isolated Core environment had incomplete unrelated integrations, including voice and camera. The browser fixtures simulated Home Assistant. No live server, physical Companion device, provider, signed-in discovery or public release was involved.
 
 ## Version selection rehearsal
@@ -123,8 +143,12 @@ For sidebar setup the server can confirm a previously verified launcher using a 
 
 ### Catalogue validation
 
-[Taplin 1.0.1](https://github.com/senyo888/taplin/releases/tag/1.0.1) passed [all eight HACS checks](https://github.com/senyo888/taplin/actions/runs/51553995683) after publication. The [catalogue process](https://hacs.xyz/docs/publish/include/) requires a release after a passing check. Check the release and workflow timestamps before submitting.
+The [pre-publication HACS run](https://github.com/senyo888/taplin/actions/runs/51569940037) passed against 1.0.1, the latest public release at the time. After 1.0.2 was published, the [rerun](https://github.com/senyo888/taplin/actions/runs/51575084859) passed all eight checks against 1.0.2.
 
-On 24 December 2026 the [hosted diagnostic](https://github.com/senyo888/taplin/actions/runs/51536868054) rejected the ZIP-only public repository. Locally, the [HACS plugin resolver](https://github.com/hacs/integration/blob/79c9f2a436a03dc38e5ed91defa1b8421bacd396/custom_components/hacs/repositories/plugin.py) rejected that release, a missing script and a misnamed script. The 1.0.1 candidate passed with the assets in either order. All eight applicable HACS validators passed against local files and saved public metadata. The default-list checks used local catalogue snapshots and a simulated owner submission. No entry was submitted.
+As of 25 December 2026, [hacs/default#17138](https://github.com/hacs/default/pull/17138) is open and Taplin is absent from the [default catalogue](https://github.com/hacs/default/blob/master/plugin). Use the [custom Marketplace repository](installation.md#custom-marketplace-repository) while the submission is pending.
 
-The [signed-in Marketplace upgrade](compatibility.md#taplin-101) passed. A live legacy HACS installation and catalogue approval are separate checks. Keep the Home Assistant minimum at 2026.12.2.
+[Taplin 1.0.1](https://github.com/senyo888/taplin/releases/tag/1.0.1) passed [all eight HACS checks](https://github.com/senyo888/taplin/actions/runs/51553995683) after publication. The [catalogue process](https://hacs.xyz/docs/publish/include/) requires a release after a passing check.
+
+On 24 December 2026 the [hosted diagnostic](https://github.com/senyo888/taplin/actions/runs/51536868054) rejected the ZIP-only public repository. Locally, the [HACS plugin resolver](https://github.com/hacs/integration/blob/79c9f2a436a03dc38e5ed91defa1b8421bacd396/custom_components/hacs/repositories/plugin.py) rejected that release, a missing script and a misnamed script. The 1.0.1 candidate passed with the assets in either order. All eight applicable HACS validators passed against local files and saved public metadata. The 1.0.1 trial used local catalogue snapshots and simulated the submission without sending it upstream.
+
+The signed-in Marketplace upgrades to [1.0.1](compatibility.md#taplin-101) and [1.0.2](compatibility.md#taplin-102) passed on Core 2026.12.2. Installation and upgrade with a live legacy HACS client remain unverified.
