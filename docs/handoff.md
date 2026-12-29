@@ -2,9 +2,9 @@
 
 ## Current maintenance brief
 
-Use the [latest stable release](https://github.com/senyo888/taplin/releases/latest) for installations. Start with [signed-in installation and recovery](validation.md#public-marketplace-installation) and [tested combinations](compatibility.md). Keep the 18 pinned images in `dist/` and generated modules outside Git. Under the [distribution contract](distribution.md), verify both installers and their checksums against the tag. Keep [legacy HACS validation](compatibility.md#installer-differences) separate.
+Taplin is [listed in Marketplace](https://github.com/hacs/default/pull/17138). [Install the latest stable release](installation.md#install-from-marketplace) from the default catalogue. Start with [signed-in installation and recovery](validation.md#public-marketplace-installation) and [tested combinations](compatibility.md). Keep the 18 pinned images in `dist/` and generated modules outside Git. Under the [distribution contract](distribution.md), verify both installers and their checksums against the tag. Keep [legacy HACS validation](compatibility.md#installer-differences) separate.
 
-For the next release, follow the [promotion sequence](publication.md#promotion-checks), recheck [tag protection](publication.md#tag-protection) and [private reporting](publication.md#private-reporting), and test the upgrade from the preceding stable version. Release and default catalogue submission require separate decisions.
+For the next release, follow the [promotion sequence](publication.md#promotion-checks), recheck [tag protection](publication.md#tag-protection) and [private reporting](publication.md#private-reporting), and test the upgrade from the preceding stable version. After an approved release, check catalogue discovery and the update offer. The [1.0.2 checks](validation.md#catalogue-recognition-on-29-december-2026) covered recognition of existing installations.
 
 ### Earlier work by slice
 

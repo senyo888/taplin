@@ -16,7 +16,9 @@ Existing group defaults and resident rules continue to work. A personal administ
 
 ## Managed updates and rollback
 
-**Updating through Marketplace?** [Back up your settings](#backup-and-recovery-for-both-builds), then choose **Update** on the existing Taplin entry. Marketplace prefers `taplin.zip`. The standalone `taplin.js` is for installers that need a single file. Let Marketplace manage the existing resource. Do not register a second module.
+**Already installed through Marketplace?** Keep your stable installation, including one originally added by link. Marketplace can [recognise it in the default catalogue](compatibility.md#taplin-102) without reinstalling. Keep one managed module.
+
+When a new version appears in **Settings → Updates**, [back up your settings](#backup-and-recovery-for-both-builds), open **Taplin**, review the release notes and choose **Update**. Reload each browser or app and [check the installation](installation.md#check-your-installation). Marketplace prefers `taplin.zip`. The standalone `taplin.js` is for installers that need a single file. Do not add it as another resource.
 
 We verified two signed-in Marketplace upgrades on Core 2026.12.2, [1.0.0 to 1.0.1](compatibility.md#taplin-101) and [1.0.1 to 1.0.2](compatibility.md#taplin-102). Both kept one registration and preserved the saved assignments.
 
