@@ -18,10 +18,14 @@ Taplin includes Bubble, Sprout and Ember. The steps below require no YAML, separ
 
 ## Install from Marketplace
 
-1. Open **Settings → Marketplace** and search for **Taplin**, or [open Taplin in Marketplace](https://my.home-assistant.io/redirect/marketplace_repository/?owner=senyo888&repository=taplin&category=plugin) and choose your Home Assistant instance. On first use, review the community software notice.
-2. Open the **Dashboard** result for `senyo888/taplin`. Choose **Install** and review the offered version. If you see only a commit ID, beta or release candidate, stop and [check the listing](troubleshooting.md#installation). For the [latest stable version](https://github.com/senyo888/taplin/releases/latest), confirm **Install**.
-3. Reload Home Assistant in each browser or app. If this is the server’s first custom card and Taplin is missing, [check the installed module](troubleshooting.md#installation). A newly created web folder can require a Home Assistant restart.
-4. Open **Edit dashboard → Add card** and search for **Taplin**. Choose a [floating pet](#add-taplin-to-the-sidebar) or a [standalone card](#add-your-first-card). Installation leaves your dashboards and sidebar unchanged.
+Both routes open the same **Dashboard** listing for `senyo888/taplin`. On your first visit, review the Marketplace community software notice before continuing.
+
+- Go to **Settings → Marketplace → Browse**, search for **Taplin** and open the result.
+- **[Open in Marketplace](https://my.home-assistant.io/redirect/marketplace_repository/?owner=senyo888&repository=taplin&category=plugin)** uses [My Home Assistant](https://www.home-assistant.io/integrations/my/), enabled by default. If prompted, choose your instance and select **Open link**. If the button returns **404** before you see the listing, use search.
+
+1. Choose **Install** and review the offered version. If you see only a commit ID, beta or release candidate, stop and [check the listing](troubleshooting.md#installation). For the [latest stable version](https://github.com/senyo888/taplin/releases/latest), confirm **Install**.
+2. Reload each browser or app. In our [Core 2026.12.2 tests](validation.md#live-catalogue-installation-on-29-december-2026), reloading was enough when the `www` folder already existed at startup. When it was missing, we had to [restart Home Assistant once](troubleshooting.md#installation) and reload again.
+3. [Open the Taplin editor](#open-the-taplin-editor) to choose a floating pet or a standalone card. Installation leaves your dashboards and sidebar unchanged.
 
 Home Assistant loads dashboard resources across dashboards. Choosing one view limits where the pet appears. Use a separate instance for an isolated trial.
 
@@ -48,14 +52,21 @@ To create one just for Taplin, choose **Add assistant**.
 
 Already installed Taplin? [Connect your pet](#connect-the-pet-to-your-assistant) or [allow an assistant for a resident](#allow-an-ai-assistant-for-a-resident).
 
+## Open the Taplin editor
+
+As an administrator, open an editable Sections or Masonry tab. For a standalone card, use the tab where you want the pet to live.
+
+Choose **Edit dashboard → Add card**. Select **By card** if the picker shows entities. Search for **Taplin** and select it. If the card is missing, [check the existing module](troubleshooting.md#installation). Keep a single Taplin resource.
+
+With the editor open, choose a [floating pet](#add-taplin-to-the-sidebar) or a [standalone card](#add-your-first-card).
+
 ## Add Taplin to the sidebar
 
 Choose this route for a floating pet. The [card](#add-your-first-card) is optional.
 
-1. As an administrator, open **Edit dashboard → Add card**. Select **By card** if the picker shows entities. Search for **Taplin** and select it.
-2. At the top of the editor, choose **Add Taplin to sidebar**. Review the new administrator dashboard and choose **Create sidebar entry**. Keep the editor open.
-3. Wait for **Taplin is ready**. Choose **Cancel** in the card editor, then **Done**. This discards the unsaved card. Home Assistant has already saved the manager.
-4. Open **Taplin** in Home Assistant’s sidebar. Choose **Start setup** to [assign a floating pet](setup.md#float-over-your-existing-cards), or **Manage Taplins** to review assignments.
+1. At the top of the [Taplin editor](#open-the-taplin-editor), choose **Add Taplin to sidebar**. Review the new administrator dashboard and choose **Create sidebar entry**. Keep the editor open.
+2. Wait for **Taplin is ready**. Choose **Cancel** in the card editor, then **Done**. This discards the unsaved card. Home Assistant has already saved the manager.
+3. Open **Taplin** in Home Assistant’s sidebar. Choose **Start setup** to [assign a floating pet](setup.md#float-over-your-existing-cards), or **Manage Taplins** to review assignments.
 
 You only need to add the manager once. Residents use their pets on the views you choose. [Find both dashboard icons](sidebar.md#dashboard-icons) or [resume setup or remove the sidebar entry](sidebar.md).
 
@@ -63,9 +74,8 @@ You only need to add the manager once. Residents use their pets on the views you
 
 Use this route for a pet inside a card. You can skip the sidebar controls. Choose a regular Sections or Masonry tab without a floating Taplin. Use a unique tab path or [check the numbered fallback](setup.md#put-a-pet-inside-a-card). Subviews are unsupported.
 
-1. Select **Edit dashboard → Add card → By card**. Find and open **Taplin**.
-2. Pick Bubble, Sprout or Ember. Leave **Wander** and **Auto** selected to start.
-3. Choose **Save**, then **Done**. Your pet appears in a lakeside scene. [If the card stays paused](troubleshooting.md#installation), reload this dashboard once. For a transparent card, tap the lower-left light and turn off **Lake background**. Reduced motion keeps it still.
+1. In the [Taplin editor](#open-the-taplin-editor), pick Bubble, Sprout or Ember. Leave **Wander** and **Auto** selected to start.
+2. Choose **Save**, then **Done**. Your pet appears in a lakeside scene. [If the card stays paused](troubleshooting.md#installation), reload this dashboard once. For a transparent card, tap the lower-left light and turn off **Lake background**. Reduced motion keeps it still.
 
 ![Sprout on a Taplin card with the optional lake scene. Tap the light at the bottom left for settings.](assets/taplin-card.png)
 
