@@ -56,7 +56,7 @@ On a supported **iPhone or iPad**, open your dashboard over HTTPS and turn on [F
 
 1. As an administrator, open **Settings → Marketplace** and search for **Taplin**.
 2. Open the **Dashboard** result, choose **Install**, review the stable version and confirm.
-3. Reload Home Assistant in each browser or app. You can install directly from the catalogue without a GitHub account or a separate HACS installation.
+3. Reload Home Assistant in each browser or app. Catalogue installs [work without a GitHub account](https://www.home-assistant.io/integrations/marketplace/#connecting-github) or a separate HACS installation.
 
 **Already installed through Marketplace?** Keep your existing copy. Future versions appear in **Settings → Updates**.
 

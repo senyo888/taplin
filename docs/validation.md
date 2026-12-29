@@ -32,7 +32,11 @@ After [catalogue inclusion](https://github.com/hacs/default/pull/17138), we chec
 - Each installation retained its original module registration. The versioned launcher and all 19 served files matched the published ZIP. The saved settings passed their integrity check.
 - Each update entity was enabled and reported 1.0.2 as both installed and latest. No upgrade was pending. No reinstall or restart was needed.
 
-These checks covered existing installations. A clean install from catalogue search and an upgrade to a later release remain unverified. For the earlier signed-in upgrades, see [compatibility](compatibility.md#taplin-102).
+**Clean installation in isolation.** We also started Core 2026.12.2 on Linux with an empty dashboard resource list, no GitHub connection and no external network access. We replayed the [Dashboard catalogue](https://data-v2.hacs.xyz/plugin/data.json) captured that day, the tagged manifest, release metadata and the six [published assets](https://github.com/senyo888/taplin/releases/tag/1.0.2). We verified all six assets against the release digests.
+
+Marketplace listed Taplin as a default Dashboard item. The install request required the administrator to accept the community software warning. After acceptance, the Marketplace API installed 1.0.2, registered one module and served all 19 files byte for byte as packaged in the ZIP.
+
+This replay excluded the browser search and direct link flows, live downloads and any later upgrade. For the earlier signed-in upgrades, see [compatibility](compatibility.md#taplin-102).
 
 ### Taplin 1.0.0 on 21 December 2026
 

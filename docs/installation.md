@@ -1,6 +1,6 @@
 # Install Taplin
 
-Find **Taplin** in the default catalogue under **Settings → Marketplace**. [Install from Marketplace](#install-from-marketplace) as a **Dashboard** item. You don’t need a GitHub account, a repository URL or a separate HACS installation.
+Find **Taplin** in the default catalogue under **Settings → Marketplace**. [Install from Marketplace](#install-from-marketplace) as a **Dashboard** item. You don’t need a [GitHub connection](https://www.home-assistant.io/integrations/marketplace/#connecting-github), a repository URL or a separate HACS installation. See the [installation checks for 1.0.2](compatibility.md#taplin-102).
 
 **Already installed through Marketplace?** Keep your existing copy, even if you used **Add from link**. Look for Taplin in **Settings → Updates** when a new version is available. [Back up and update](migration.md#managed-updates-and-rollback) without adding a second resource.
 

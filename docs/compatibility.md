@@ -4,7 +4,9 @@ Evidence through 29 December 2026. The [installer manifest](../hacs.json) requir
 
 ## Taplin 1.0.2
 
-**Marketplace catalogue.** On 29 December 2026, [Taplin joined the default catalogue](https://github.com/hacs/default/pull/17138). Core 2026.12.2 and 2026.12.3 both recognised existing 1.0.2 installations as catalogue entries without reinstalling. Each had a working update entity and one registered module. See [what we checked](validation.md#catalogue-recognition-on-29-december-2026).
+**Marketplace catalogue.** On 29 December 2026, [Taplin joined the default catalogue](https://github.com/hacs/default/pull/17138). Core 2026.12.2 and 2026.12.3 both recognised existing 1.0.2 installations as catalogue entries without reinstalling. Each had an enabled update entity and one registered module.
+
+**Clean installation with saved downloads.** On an isolated Core 2026.12.2 instance, Marketplace installed 1.0.2 from a [catalogue snapshot](validation.md#catalogue-recognition-on-29-december-2026) without a GitHub connection. This exercised the installer. Browser search and the direct link still need an end-to-end check against the live catalogue.
 
 **Signed-in Marketplace upgrade.** On 24 December 2026, we used the existing custom repository entry on Core 2026.12.2 to upgrade Taplin from 1.0.1 to [1.0.2](https://github.com/senyo888/taplin/releases/tag/1.0.2). Marketplace kept one module registration and preserved the saved assignments. All 19 files served by Home Assistant matched the published ZIP.
 

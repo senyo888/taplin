@@ -131,4 +131,4 @@ A read-only browser projection helps test layout compatibility. It cannot establ
 - **1.0.2 · [Marketplace upgrade](compatibility.md#taplin-102).** The signed-in upgrade from 1.0.1 passed on Core 2026.12.2. [All eight HACS checks](marketplace-zip.md#catalogue-validation) passed against the published release.
 - **29 December 2026 · [Catalogue inclusion](https://github.com/hacs/default/pull/17138).** Marketplace [recognised two existing installations](validation.md#catalogue-recognition-on-29-december-2026) without a reinstall.
 
-Next, verify a fresh installation from catalogue search on a clean client. When the next stable version ships, check the update offer, saved assignments and single resource registration.
+The [isolated installer check](validation.md#catalogue-recognition-on-29-december-2026) passed with saved downloads. Next, test a fresh installation through search and the direct link in a browser using the live catalogue. When the next stable version ships, check the update offer, saved assignments and single resource registration.
