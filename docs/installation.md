@@ -18,10 +18,15 @@ Taplin includes Bubble, Sprout and Ember. The steps below require no YAML, separ
 
 ## Install from Marketplace
 
-1. Open **Settings → Marketplace** and search for **Taplin**, or [open Taplin in Marketplace](https://my.home-assistant.io/redirect/marketplace_repository/?owner=senyo888&repository=taplin&category=plugin) and choose your Home Assistant instance. On first use, review the community software notice.
-2. Open the **Dashboard** result for `senyo888/taplin`. Choose **Install** and review the offered version. If you see only a commit ID, beta or release candidate, stop and [check the listing](troubleshooting.md#installation). For the [latest stable version](https://github.com/senyo888/taplin/releases/latest), confirm **Install**.
-3. Reload Home Assistant in each browser or app. If this is the server’s first custom card and Taplin is missing, [check the installed module](troubleshooting.md#installation). A newly created web folder can require a Home Assistant restart.
-4. Open **Edit dashboard → Add card** and search for **Taplin**. Choose a [floating pet](#add-taplin-to-the-sidebar) or a [standalone card](#add-your-first-card). Installation leaves your dashboards and sidebar unchanged.
+Both routes open the same **Dashboard** listing for `senyo888/taplin`. On your first visit, review the Marketplace community software notice before continuing.
+
+- Go to **Settings → Marketplace → Browse**, search for **Taplin** and open the result.
+- **[Open in Marketplace](https://my.home-assistant.io/redirect/marketplace_repository/?owner=senyo888&repository=taplin&category=plugin)** uses [My Home Assistant](https://www.home-assistant.io/integrations/my/), enabled by default. If prompted, choose your instance and select **Open link**. If the button returns **404** before you see the listing, use search.
+
+1. Choose **Install** and review the offered version. If you see only a commit ID, beta or release candidate, stop and [check the listing](troubleshooting.md#installation). For the [latest stable version](https://github.com/senyo888/taplin/releases/latest), confirm **Install**.
+2. If the `www` folder was missing when Home Assistant started, [restart Home Assistant once](troubleshooting.md#installation) after installation. Then reload each browser or app. If the folder already existed, just reload.
+3. Open **Edit dashboard → Add card → By card** and search for **Taplin**. If the card is missing, [check the existing module](troubleshooting.md#installation). Keep a single Taplin resource.
+4. Choose a [floating pet](#add-taplin-to-the-sidebar) or a [standalone card](#add-your-first-card). Installation leaves your dashboards and sidebar unchanged.
 
 Home Assistant loads dashboard resources across dashboards. Choosing one view limits where the pet appears. Use a separate instance for an isolated trial.
 
