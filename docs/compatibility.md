@@ -6,13 +6,15 @@ Evidence through 29 December 2026. The [installer manifest](../hacs.json) requir
 
 **Marketplace catalogue.** On 29 December 2026, [Taplin joined the default catalogue](https://github.com/hacs/default/pull/17138). Core 2026.12.2 and 2026.12.3 both recognised existing 1.0.2 installations as catalogue entries without reinstalling. Each had an enabled update entity and one registered module.
 
-**Clean installation with saved downloads.** On an isolated Core 2026.12.2 instance, Marketplace installed 1.0.2 from a [catalogue snapshot](validation.md#catalogue-recognition-on-29-december-2026) without a GitHub connection. This exercised the installer. Browser search and the direct link still need an end-to-end check against the live catalogue.
+**Fresh installations from the live catalogue.** [Marketplace search and the README button](validation.md#live-catalogue-installation-on-29-december-2026) both installed 1.0.2 without a GitHub connection on Core 2026.12.2, frontend 20261125.5 and Chromium 160. Both routes needed one Home Assistant restart when `www` was absent at startup. A repeat search with an empty `www` folder already present needed only a browser reload. All three installations passed Taplin’s five checks. The button requires [My Home Assistant](https://www.home-assistant.io/integrations/my/). Use [Marketplace search](installation.md#install-from-marketplace) if it is disabled.
+
+**Clean installation with saved downloads.** In a separate offline test on Core 2026.12.2, the Marketplace API installed 1.0.2 from a [catalogue snapshot](validation.md#catalogue-recognition-on-29-december-2026) without a GitHub connection.
 
 **Signed-in Marketplace upgrade.** On 24 December 2026, we used the existing custom repository entry on Core 2026.12.2 to upgrade Taplin from 1.0.1 to [1.0.2](https://github.com/senyo888/taplin/releases/tag/1.0.2). Marketplace kept one module registration and preserved the saved assignments. All 19 files served by Home Assistant matched the published ZIP.
 
 **Automated checks.** The [Foundation workflow](https://github.com/senyo888/taplin/actions/runs/51574943569) and [Marketplace release verification](https://github.com/senyo888/taplin/actions/runs/51574943869) passed. The [HACS validator](https://github.com/senyo888/taplin/actions/runs/51575084859) passed all eight checks against published 1.0.2. Installation and upgrade with a live legacy HACS client remain unverified.
 
-**Device coverage.** The 1.0.2 browser tests used phone and tablet screen sizes. The physical iPhone and iPad checks were for [1.0.1](#taplin-101).
+**Device coverage.** The live catalogue tests used desktop Chromium. Earlier 1.0.2 browser tests used phone and tablet screen sizes. The physical iPhone and iPad checks were for [1.0.1](#taplin-101).
 
 ## Taplin 1.0.1
 

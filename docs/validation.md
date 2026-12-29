@@ -25,6 +25,22 @@ On an authorised iPhone or iPad trial, leave the configured dashboard open, swip
 
 ## Public Marketplace installation
 
+### Live catalogue installation on 29 December 2026
+
+We tested [Taplin 1.0.2](https://github.com/senyo888/taplin/releases/tag/1.0.2) with the live catalogue on disposable Home Assistant Core 2026.12.2 instances, frontend 20261125.5 and Chromium 160 on macOS. Each run started with a fresh browser profile, a test administrator, no GitHub connection and no dashboard resources. Both routes opened the same **Dashboard** listing for `senyo888/taplin` and offered 1.0.2.
+
+| How we opened Taplin | `www` at startup | Launcher after the prompted reload | Result |
+| --- | --- | --- | --- |
+| Settings → Marketplace → Browse → search for Taplin | Absent | HTTP 404 | Passed after one Core restart |
+| README → Open in Marketplace → My Home Assistant → Open link | Absent | HTTP 404 | Passed after one Core restart |
+| Repeat search | Present and empty | HTTP 200 | Passed without restarting |
+
+In the first two runs, all 19 files matched the published ZIP on disk before the restart. [Home Assistant registers `/local` at startup](https://github.com/home-assistant/core/blob/2026.12.2/homeassistant/components/frontend/__init__.py#L452-L454) if the folder exists. After the steps above, all three instances served the 19 matching files over HTTP. No reinstall or manual resource registration was needed.
+
+Each installation left dashboards unchanged and registered one module and one enabled update entity. Both the installed and latest versions read 1.0.2. We added a card through the dashboard editor, ran **Quick start → Check installation** and saw five of five checks pass. Each saved card showed one pet and one settings light after another reload.
+
+In a separate profile without the [My Home Assistant integration](https://www.home-assistant.io/integrations/my/), the button returned HTTP 404 before reaching the listing. Marketplace search worked without that integration. These tests covered fresh browser installs. We sent no Assist messages and did not test physical devices or an upgrade beyond 1.0.2.
+
 ### Catalogue recognition on 29 December 2026
 
 After [catalogue inclusion](https://github.com/hacs/default/pull/17138), we checked two existing Taplin 1.0.2 installations originally added by link. On both Core 2026.12.2 and 2026.12.3, Marketplace reported a single installed Dashboard entry for `senyo888/taplin` with `custom=false`. The [catalogue refresh](https://github.com/home-assistant/core/blob/2026.12.3/homeassistant/components/marketplace/base.py#L1226-L1248) matched the existing repository.
