@@ -2,11 +2,11 @@
 
 **Historical investigation · 16 December 2026.** For 1.0.0 and the retired branch preview, see the [signed-in Marketplace tests](validation.md#public-marketplace-installation). This earlier comparison used private fixtures. The [5.2e split package](packaging.md) fits the documented Dashboard ZIP format. **An installer can remove floating rules stored in a manual module address, even when the card passes five checks.** The [5.2g candidate](settings-recovery.md) addresses this in synthetic browsers. The later [5.2h trial](settings-recovery.md#disposable-core-trial) tested the storage contract and Marketplace file operations on disposable Core with local archives.
 
-**Current guidance.** The [5.2j Linux trial](installer-trial.md) establishes Core 2026.12.2 as the installation minimum. The older HACS instructions below document the historical comparison for migration. Follow [Install Taplin](installation.md) for new installations.
+**Current guidance.** [Install Taplin from the Marketplace catalogue](installation.md#install-from-marketplace) on Core 2026.12.2 or later. The custom repository and older HACS routes below document the earlier comparison.
 
 ## What the installer owns
 
-[Marketplace custom repositories](https://www.home-assistant.io/integrations/marketplace/#custom-repositories) require a public GitHub repository, a root manifest, valid content and a GitHub connection through Home Assistant. Use **Settings → Marketplace → Add from link** and pick **Dashboard** if prompted. A custom repository and a default catalogue listing are separate steps. The private checkout does not demonstrate discovery. No private repository or live server was queried.
+The earlier [custom repository route](https://www.home-assistant.io/integrations/marketplace/#custom-repositories) used **Add from link** and required a GitHub connection. Taplin [joined the catalogue](https://github.com/hacs/default/pull/17138) on 29 December 2026. The [catalogue route](https://www.home-assistant.io/integrations/marketplace/#connecting-github) works without linking a GitHub account. This historical rehearsal used local fixtures.
 
 For older [HACS custom repositories](https://www.hacs.xyz/docs/faq/custom_repositories/), use the menu in HACS and choose the dashboard type. Keep the [manifest](../hacs.json) naming the JavaScript entry point. Leave `content_in_root` and `zip_release` unset. Use a release with built assets. A source checkout without its ignored build directory cannot stand in for an installable branch. Branch discovery does not exercise the release ZIP.
 

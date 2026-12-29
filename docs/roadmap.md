@@ -1,6 +1,6 @@
 # Roadmap
 
-[Taplin 1.0.0](release.md) shipped on 21 December 2026. Start with the [installation guide](installation.md). The development stages below record how we tested the product. Follow-up work has no committed dates.
+[Taplin 1.0.0](release.md) shipped on 21 December 2026. Taplin is now in the [default Marketplace catalogue](https://github.com/hacs/default/pull/17138). Start with the [installation guide](installation.md). The development stages below record how we tested the product. Follow-up work has no committed dates.
 
 | Stage | Question | Exit evidence |
 | --- | --- | --- |
@@ -36,7 +36,7 @@ The [layout trial](validation.md#dashboard-layout-coverage) confirmed the revise
 
 [5.2c · Documentation and presentation](tour.md) introduced an illustrated guide, troubleshooting and the single-file rehearsal. The [installation guide](installation.md) covers the published ZIP.
 
-[5.2d · First installation and single-file trial](validation.md#single-file-lab-trial) introduces Taplin as a new product. The isolated host trial covered the check-to-chat flow, initial load, memory, saved choices and recovery. The measured cost applies to desktop browsers at two viewport sizes. The [installation guide](installation.md) describes the custom Marketplace route.
+[5.2d · First installation and single-file trial](validation.md#single-file-lab-trial) introduces Taplin as a new product. The isolated host trial covered the check-to-chat flow, initial load, memory, saved choices and recovery. The measured cost applies to desktop browsers at two viewport sizes. The [installation guide](installation.md) now covers the default Marketplace catalogue.
 
 [5.2e · Offline packaging comparison](packaging.md) tested four delivery options, ZIP sizes and two first-use concepts. The [released ZIP](marketplace-zip.md) installs artwork on Home Assistant so browsers can load just the selected pet.
 
@@ -128,5 +128,7 @@ A read-only browser projection helps test layout compatibility. It cannot establ
 - **5.33–5.34 · Catalogue requirements.** The hosted check requires an accessible script. The [two formats](compatibility.md#installer-differences) address the earlier ZIP-only limitation.
 - **5.35 · Marketplace shortcut and 1.0.1.** Published a direct Marketplace button and [two installer formats](marketplace-zip.md#catalogue-validation).
 - **5.36 · [Lab verification](validation.md#101-pre-release-lab-check).** Verified both installers in isolated browsers. The owner checked the floating layout on iPhone and the card on iPad. The [published upgrade](compatibility.md#taplin-101) passed from 1.0.0 to 1.0.1.
-- Repeat the signed-in Marketplace upgrade with the next published version.
-- [HACS validation](marketplace-zip.md#catalogue-validation) passed after 1.0.1 shipped. Publish a subsequent stable release before submitting the catalogue entry. Keep the custom link available.
+- **1.0.2 · [Marketplace upgrade](compatibility.md#taplin-102).** The signed-in upgrade from 1.0.1 passed on Core 2026.12.2. [All eight HACS checks](marketplace-zip.md#catalogue-validation) passed against the published release.
+- **29 December 2026 · [Catalogue inclusion](https://github.com/hacs/default/pull/17138).** Marketplace [recognised two existing installations](validation.md#catalogue-recognition-on-29-december-2026) without a reinstall.
+
+The [isolated installer check](validation.md#catalogue-recognition-on-29-december-2026) passed with saved downloads. Next, test a fresh installation through search and the direct link in a browser using the live catalogue. When the next stable version ships, check the update offer, saved assignments and single resource registration.

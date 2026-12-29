@@ -1,5 +1,10 @@
 # Changes
 
+## Marketplace listing · 29 December 2026
+
+- Taplin [joined Home Assistant’s default Marketplace catalogue](https://github.com/hacs/default/pull/17138). [Search for Taplin](docs/installation.md#install-from-marketplace) to install it. Existing Marketplace users can [keep their installation](docs/migration.md#managed-updates-and-rollback) and use **Settings → Updates**.
+- The listing changed how people find Taplin. The [1.0.2 release](https://github.com/senyo888/taplin/releases/tag/1.0.2) and its files are unchanged.
+
 ## 1.0.2
 
 - The README and installation guide point to the latest stable version and explain how to update an existing Taplin without adding another resource.
@@ -8,7 +13,7 @@
 
 ## [1.0.1](https://github.com/senyo888/taplin/releases/tag/1.0.1) · 24 December 2026
 
-- **Open in Marketplace** takes you to Taplin in your Home Assistant instance. You still confirm installation there. **Add from link** remains available.
+- **Open in Marketplace** takes you to Taplin in your Home Assistant instance. You still confirm installation there. At launch, **Add from link** was also available.
 - A self-contained JavaScript file now supports installers that need a single file. Marketplace prefers the ZIP. Install once and keep one Taplin resource.
 - Standalone setup allows extra time to verify the larger file over a slow connection.
 - Setup rechecks the dashboard and installer before saving if a reinstall changes the file at the same address.
@@ -25,7 +30,7 @@
 
 ### Installation and recovery
 
-- The Marketplace branch preview has ended. Use [Add from link](docs/installation.md#custom-marketplace-repository) on Home Assistant 2026.12.2 or later. [Keep an existing preview installed](docs/migration.md#backup-and-recovery-for-both-builds) and skip updates labelled with a commit ID.
+- The Marketplace branch preview has ended. The first release used **Add from link** on Home Assistant 2026.12.2 or later. [Keep an existing preview installed](docs/migration.md#backup-and-recovery-for-both-builds) and skip updates labelled with a commit ID.
 - Fixed a card that could stay paused after **Save → Done**. It now resumes once Home Assistant confirms the current session.
 
 ## Preview changes

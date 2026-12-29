@@ -1,6 +1,6 @@
 # Maintaining the public repository
 
-**Stable releases only.** The public repository serves [the latest stable release](https://github.com/senyo888/taplin/releases/latest) through the [custom Marketplace route](installation.md#custom-marketplace-repository). Use the [distribution sequence](distribution.md#promotion-sequence) for later versions and any catalogue submission.
+**Stable releases only.** Taplin is [listed in the default Marketplace catalogue](https://github.com/hacs/default/pull/17138). Keep the [installation guide](installation.md#install-from-marketplace) aligned with the [latest stable release](https://github.com/senyo888/taplin/releases/latest). Use the [distribution sequence](distribution.md#promotion-sequence) for subsequent versions.
 
 ## Public repository details
 
@@ -47,7 +47,7 @@ The [Marketplace workflow](../.github/workflows/marketplace.yml) checks the bran
 
 **Verify published installers** starts a separate job on the exact tag. It runs the tagged build and compares each installer and checksum with the published files byte for byte. This checks what users can download even when the PR changes the next version. Repeat the [signed-in test](validation.md#public-marketplace-installation) to verify the actual installer.
 
-Run [HACS diagnostic](../.github/workflows/hacs.yml) manually in Actions to validate the release for the shared catalogue. Record the full result and validator image digest. The [ZIP-only 1.0.0 release failed](compatibility.md#installer-differences) and [1.0.1 passed](marketplace-zip.md#catalogue-validation). Publish a full stable release after the successful run before submitting the catalogue PR. A green Marketplace workflow does not establish HACS compatibility or catalogue eligibility.
+Run [HACS diagnostic](../.github/workflows/hacs.yml) manually in Actions to validate the release for the shared catalogue. Record the full result and validator image digest. The [ZIP-only 1.0.0 release failed](compatibility.md#installer-differences) and [1.0.1 passed](marketplace-zip.md#catalogue-validation). The [1.0.2 validation and catalogue checks](marketplace-zip.md#catalogue-validation) record the listing. Verify the version offered in Marketplace separately. Passing automated checks alone does not establish live legacy HACS compatibility.
 
 ### CodeRabbit
 
@@ -141,4 +141,4 @@ No fallback address has been verified. Before listing one, designate a monitor a
 
 - **After promotion**, compare the exact public tree, support links, history, installer assets and validation results with the reviewed revision. Include artwork and attachment checks. Recheck the [reporting settings](#private-reporting) and retain the previous working package.
 - **Before a release**, obtain the separate decisions in the [promotion sequence](distribution.md#promotion-sequence). Recheck the current installer requirements, published ZIP checks and separate HACS results and [recovery guide](migration.md). Keep the public branch trial separate from the tagged release test.
-- **Before announcing installation**, repeat the [signed-in trial](validation.md#public-marketplace-installation) against the version users actually receive. Include first-run delivery, saved card activation, floating permissions, uninstall and recovery. Check real update offers once there is a published predecessor. Align the version and availability notices in the README, installation, contribution, support, security and release pages. Default catalogue submission is a later decision.
+- **Before announcing installation**, repeat the [signed-in trial](validation.md#public-marketplace-installation) against the version users actually receive. Include first-run delivery, saved card activation, floating permissions, uninstall and recovery. Check real update offers once there is a published predecessor. Align the version and availability notices in the README, installation, contribution, support, security and release pages. Confirm the existing catalogue entry offers the new release.

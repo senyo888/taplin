@@ -1,6 +1,6 @@
 # Taplin 1.0.0 · A pet is for dashboards, not just for Christmas
 
-[Published on 21 December 2026](https://github.com/senyo888/taplin/releases/tag/1.0.0) · [Installation guide](installation.md#custom-marketplace-repository) · [Update and recovery](migration.md)
+[Published on 21 December 2026](https://github.com/senyo888/taplin/releases/tag/1.0.0) · [Installation guide](installation.md#install-from-marketplace) · [Update and recovery](migration.md)
 
 ## Short description
 
@@ -20,7 +20,7 @@ Choose **Bubble**, a quiet house spirit, **Sprout**, a curious seedling, or **Em
 - Preview a compatible custom pet from two local files. Save it for this account and view or try it temporarily.
 - Choose a text assistant available to you. Cards and floating pets both support built-in Assist and configured AI agents. Administrators can choose which assistants a resident sees.
 
-[Feature tour](tour.md) · [Custom repository guide](installation.md#custom-marketplace-repository) · [Compatibility](compatibility.md)
+[Feature tour](tour.md) · [Marketplace installation](installation.md#install-from-marketplace) · [Compatibility](compatibility.md)
 
 ## Before using Assist
 
