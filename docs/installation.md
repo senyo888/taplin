@@ -24,7 +24,7 @@ Both routes open the same **Dashboard** listing for `senyo888/taplin`. On your f
 - **[Open in Marketplace](https://my.home-assistant.io/redirect/marketplace_repository/?owner=senyo888&repository=taplin&category=plugin)** uses [My Home Assistant](https://www.home-assistant.io/integrations/my/), enabled by default. If prompted, choose your instance and select **Open link**. If the button returns **404** before you see the listing, use search.
 
 1. Choose **Install** and review the offered version. If you see only a commit ID, beta or release candidate, stop and [check the listing](troubleshooting.md#installation). For the [latest stable version](https://github.com/senyo888/taplin/releases/latest), confirm **Install**.
-2. If the `www` folder was missing when Home Assistant started, [restart Home Assistant once](troubleshooting.md#installation) after installation. Then reload each browser or app. If the folder already existed, just reload.
+2. Reload each browser or app. In our [Core 2026.12.2 tests](validation.md#live-catalogue-installation-on-29-december-2026), reloading was enough when the `www` folder already existed at startup. When it was missing, we had to [restart Home Assistant once](troubleshooting.md#installation) and reload again.
 3. [Open the Taplin editor](#open-the-taplin-editor) to choose a floating pet or a standalone card. Installation leaves your dashboards and sidebar unchanged.
 
 Home Assistant loads dashboard resources across dashboards. Choosing one view limits where the pet appears. Use a separate instance for an isolated trial.
