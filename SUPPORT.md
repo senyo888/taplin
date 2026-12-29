@@ -1,6 +1,6 @@
 # Get help with Taplin
 
-**Installing Taplin?** Follow the [Marketplace guide](docs/installation.md#custom-marketplace-repository) for the stable release. If you already have the preview, keep it installed, [back it up](docs/migration.md#backup-and-recovery-for-both-builds) and skip updates labelled with a commit ID.
+**Installing Taplin?** Search for **Taplin** in **Settings → Marketplace** and follow the [installation guide](docs/installation.md#install-from-marketplace). Already installed? [Update your existing copy](docs/migration.md#managed-updates-and-rollback). Keep any preview installed, [back it up](docs/migration.md#backup-and-recovery-for-both-builds) and skip updates labelled with a commit ID.
 
 **A chat, pet or account appeared where it shouldn’t?** Stop there and [report the concern privately](SECURITY.md). Keep the details out of public issues, comments and screenshots.
 

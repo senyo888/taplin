@@ -25,6 +25,19 @@ On an authorised iPhone or iPad trial, leave the configured dashboard open, swip
 
 ## Public Marketplace installation
 
+### Catalogue recognition on 29 December 2026
+
+After [catalogue inclusion](https://github.com/hacs/default/pull/17138), we checked two existing Taplin 1.0.2 installations originally added by link. On both Core 2026.12.2 and 2026.12.3, Marketplace reported a single installed Dashboard entry for `senyo888/taplin` with `custom=false`. The [catalogue refresh](https://github.com/home-assistant/core/blob/2026.12.3/homeassistant/components/marketplace/base.py#L1226-L1248) matched the existing repository.
+
+- Each installation retained its original module registration. The versioned launcher and all 19 served files matched the published ZIP. The saved settings passed their integrity check.
+- Each update entity was enabled and reported 1.0.2 as both installed and latest. No upgrade was pending. No reinstall or restart was needed.
+
+**Clean installation in isolation.** We also started Core 2026.12.2 on Linux with an empty dashboard resource list, no GitHub connection and no external network access. We replayed the [Dashboard catalogue](https://data-v2.hacs.xyz/plugin/data.json) captured that day, the tagged manifest, release metadata and the six [published assets](https://github.com/senyo888/taplin/releases/tag/1.0.2). We verified all six assets against the release digests.
+
+Marketplace listed Taplin as a default Dashboard item. The install request required the administrator to accept the community software warning. After acceptance, the Marketplace API installed 1.0.2, registered one module and served all 19 files byte for byte as packaged in the ZIP.
+
+This replay excluded the browser search and direct link flows, live downloads and any later upgrade. For the earlier signed-in upgrades, see [compatibility](compatibility.md#taplin-102).
+
 ### Taplin 1.0.0 on 21 December 2026
 
 On a clean, disposable macOS Core 2026.12.2 instance with frontend 20261125.5, an administrator connected GitHub and added the public repository through **Settings → Marketplace → Add from link**. Browse offered **Dashboard** version **1.0.0**. Marketplace installed [the tagged release](release.md#candidate-review) without creating a dashboard.
@@ -45,7 +58,7 @@ The Marketplace listing read the older README at the tag. The browser test block
 
 The 20 December 2026 trial used a disposable macOS Core 2026.12.2 instance with storage-managed dashboards, synthetic accounts and a simulated assistant list. Home Assistant’s built-in Marketplace connected to GitHub through its device flow. The installer read the public repository. Browser requests for external illustrations were blocked. No Assist requests or device commands were sent.
 
-1. **Install from the public link.** Start with no dashboard resources or web folder. Add the [custom repository](installation.md#custom-marketplace-repository). Marketplace detected Dashboard and offered `583c774`. Confirm that it adds one module and no dashboard. Compare all 19 files with the RC2 package, including the decoded gzip copy of the launcher.
+1. **Install from the public link.** Start with no dashboard resources or web folder. The trial used **Add from link**. Marketplace detected Dashboard and offered `583c774`. Confirm that it adds one module and no dashboard. Compare all 19 files with the RC2 package, including the decoded gzip copy of the launcher.
 2. **Check actual delivery.** On this first install, accepting Reload still left the module returning HTTP 404. No Marketplace repair appeared. After one disposable Core restart, all 19 HTTP responses matched the package. Check both disk and HTTP when repeating this trial.
 3. **Start without a card.** Back out of sidebar confirmation, check for zero writes, then create the manager and cancel the unsaved card. Verify native sidebar navigation in WebKit and Chromium. Check the administrator can remove and recreate the entry. A resident had no manager entry or write access but could read dashboard configuration. Keep secrets out of dashboard storage.
 4. **Assign one resident.** Verify the chosen pet is painted, the paw is usable, only the permitted assistant appears and the excluded account gets neither control. Check consent and unsent draft visibility in portrait, landscape and tablet sizes. Verify the original view remains unchanged.

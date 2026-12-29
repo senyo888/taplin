@@ -145,7 +145,7 @@ For sidebar setup the server can confirm a previously verified launcher using a 
 
 The [pre-publication HACS run](https://github.com/senyo888/taplin/actions/runs/51569940037) passed against 1.0.1, the latest public release at the time. After 1.0.2 was published, the [rerun](https://github.com/senyo888/taplin/actions/runs/51575084859) passed all eight checks against 1.0.2.
 
-As of 25 December 2026, [hacs/default#17138](https://github.com/hacs/default/pull/17138) is open and Taplin is absent from the [default catalogue](https://github.com/hacs/default/blob/master/plugin). Use the [custom Marketplace repository](installation.md#custom-marketplace-repository) while the submission is pending.
+[hacs/default#17138](https://github.com/hacs/default/pull/17138) merged on 29 December 2026, adding `senyo888/taplin` to the [default plugin list](https://github.com/hacs/default/blob/b45d5f8dc462772468f485ad100e892372f35d08/plugin). Both [existing installations](validation.md#catalogue-recognition-on-29-december-2026) were recognised by Marketplace. [Install from the catalogue](installation.md#install-from-marketplace).
 
 [Taplin 1.0.1](https://github.com/senyo888/taplin/releases/tag/1.0.1) passed [all eight HACS checks](https://github.com/senyo888/taplin/actions/runs/51553995683) after publication. The [catalogue process](https://hacs.xyz/docs/publish/include/) requires a release after a passing check.
 

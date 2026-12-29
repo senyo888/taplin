@@ -12,15 +12,15 @@
 
 **Tap a pet. Ask your home.** Taplin brings an animated companion to your Home Assistant dashboard. Ask which lights are still on, check another room and come back to finish the conversation. Your pet can live inside a card or float above your dashboard.
 
-Taplin is an independent community project for Home Assistant.
+**Taplin is now in [Home Assistant’s Marketplace](https://www.home-assistant.io/integrations/marketplace/).** It’s an independent community project for Home Assistant 2026.12.2 or later.
 
-> **[Get the latest stable Taplin release](https://github.com/senyo888/taplin/releases/latest)** for Home Assistant 2026.12.2 or later. [Take the tour](docs/tour.md) · [Try it offline](docs/development.md#build-and-inspect)
+[Take the tour](docs/tour.md) · [Latest stable release](https://github.com/senyo888/taplin/releases/latest) · [Try it offline](docs/development.md#build-and-inspect)
 
 <!-- ha-marketplace:exclude-start -->
 
 [![Open Taplin in Home Assistant Marketplace](docs/assets/open-in-marketplace.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=senyo888&repository=taplin&category=plugin)
 
-Choose your Home Assistant instance, then confirm the installation in Marketplace. [Prefer to add the link yourself?](#put-a-pet-on-your-dashboard)
+Choose your Home Assistant instance or search for **Taplin** in **Settings → Marketplace**. [Installation steps](#put-a-pet-on-your-dashboard)
 
 <!-- ha-marketplace:exclude-end -->
 
@@ -54,13 +54,13 @@ On a supported **iPhone or iPad**, open your dashboard over HTTPS and turn on [F
 
 <!-- ha-marketplace:exclude-start -->
 
-As a Home Assistant administrator, open **Settings → Marketplace → Add from link** and paste the repository address.
+1. As an administrator, open **Settings → Marketplace** and search for **Taplin**.
+2. Open the **Dashboard** result, choose **Install**, review the stable version and confirm.
+3. Reload Home Assistant in each browser or app. Catalogue installs [work without a GitHub account](https://www.home-assistant.io/integrations/marketplace/#connecting-github) or a separate HACS installation.
 
-```text
-https://github.com/senyo888/taplin
-```
+**Already installed through Marketplace?** Keep your existing copy. Future versions appear in **Settings → Updates**.
 
-Connect GitHub if prompted. Open **Taplin** in **Browse**, check for **Dashboard** and the latest stable version, then choose **Install** and **Reload**. [Full installation guide](docs/installation.md#custom-marketplace-repository) · [Updating Taplin?](docs/migration.md#managed-updates-and-rollback)
+[Full installation guide](docs/installation.md#install-from-marketplace) · [Updates and recovery](docs/migration.md#managed-updates-and-rollback)
 
 <!-- ha-marketplace:exclude-end -->
 
